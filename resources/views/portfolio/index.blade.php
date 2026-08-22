@@ -1,0 +1,662 @@
+@extends('layouts.app')
+
+@section('content')
+
+<!-- Alpine Master Component State -->
+<div x-data="{ 
+    activeCategory: 'All',
+    modalOpen: false,
+    selectedProject: null,
+    contactSubmitting: false,
+    contactSuccess: false,
+    contactMessage: '',
+    
+    // Typewriter State
+    roles: {{ json_encode($profile['roles']) }},
+    currentRole: '',
+    roleIndex: 0,
+    charIndex: 0,
+    isDeleting: false,
+    
+    initTypewriter() {
+        const typeSpeed = 100;
+        const deleteSpeed = 50;
+        const delayBetween = 2000;
+        
+        const type = () => {
+            const currentFull = this.roles[this.roleIndex];
+            
+            if (this.isDeleting) {
+                this.currentRole = currentFull.substring(0, this.charIndex - 1);
+                this.charIndex--;
+            } else {
+                this.currentRole = currentFull.substring(0, this.charIndex + 1);
+                this.charIndex++;
+            }
+            
+            let speed = this.isDeleting ? deleteSpeed : typeSpeed;
+            
+            if (!this.isDeleting && this.charIndex === currentFull.length) {
+                speed = delayBetween;
+                this.isDeleting = true;
+            } else if (this.isDeleting && this.charIndex === 0) {
+                this.isDeleting = false;
+                this.roleIndex = (this.roleIndex + 1) % this.roles.length;
+                speed = 500;
+            }
+            
+            setTimeout(type, speed);
+        };
+        type();
+    },
+    
+    openModal(project) {
+        this.selectedProject = project;
+        this.modalOpen = true;
+        document.body.classList.add('overflow-hidden');
+    },
+    
+    closeModal() {
+        this.modalOpen = false;
+        document.body.classList.remove('overflow-hidden');
+    },
+    
+    submitContact(e) {
+        e.preventDefault();
+        this.contactSubmitting = true;
+        
+        const formData = new FormData(e.target);
+        
+        fetch('{{ route('contact.submit') }}', {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
+                'Accept': 'application/json'
+            },
+            body: formData
+        })
+        .then(res => res.json())
+        .then(data => {
+            this.contactSubmitting = false;
+            if (data.status === 'success') {
+                this.contactSuccess = true;
+                this.contactMessage = data.message;
+                e.target.reset();
+                setTimeout(() => { this.contactSuccess = false; }, 8000);
+            }
+        })
+        .catch(err => {
+            this.contactSubmitting = false;
+            alert('Terjadi kesalahan. Silakan coba lagi.');
+        });
+    }
+}" x-init="initTypewriter()">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Hero Text Content -->
+                <div class="lg:col-span-7 space-y-6 text-left">
+                    <!-- Status Badge -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 text-xs font-mono tracking-wide shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 absolute"></span>
+                        <span class="pl-3">{{ $profile['status'] }}</span>
+                    </div>
+
+                    <!-- Main Name Heading -->
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-none">
+                        Halo, Saya <br/>
+                        <span class="text-gradient">{{ $profile['name'] }}</span>
+                    </h1>
+
+                    <!-- Typewriter Dynamic Role -->
+                    <div class="h-8 flex items-center font-mono text-lg sm:text-2xl text-slate-300">
+                        <span class="text-cyan-400 font-bold mr-2">&gt;</span>
+                        <span x-text="currentRole" class="text-slate-200"></span>
+                        <span class="w-2 h-6 bg-cyan-400 inline-block ml-1 animate-pulse"></span>
+                    </div>
+
+                    <!-- Summary Bio -->
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
+                        {{ $profile['bio'] }}
+                    </p>
+
+                    <!-- CTA Action Buttons -->
+                    <div class="pt-4 flex flex-wrap items-center gap-4">
+                        <a href="#projects" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold text-sm shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2.5">
+                            <i data-lucide="folder-git-2" class="w-4 h-4"></i> Lihat Portofolio
+                        </a>
+                        <a href="#contact" class="px-7 py-3.5 rounded-xl glass-panel text-slate-200 font-semibold text-sm hover:text-white hover:border-cyan-500/50 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-cyan-400"></i> Hubungi Saya
+                        </a>
+                    </div>
+
+                    <!-- Direct Social Link Badges -->
+                    <div class="pt-6 flex items-center gap-4 text-xs text-slate-400 font-mono">
+                        <span class="text-slate-500 uppercase tracking-widest text-[10px]">Connect:</span>
+                        <a href="{{ $profile['github'] }}" target="_blank" class="hover:text-cyan-400 transition-colors flex items-center gap-1">
+                            <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub
+                        </a>
+                        <span class="text-slate-700">&bull;</span>
+                        <a href="{{ $profile['linkedin'] }}" target="_blank" class="hover:text-cyan-400 transition-colors flex items-center gap-1">
+                            <i data-lucide="linkedin" class="w-3.5 h-3.5"></i> LinkedIn
+                        </a>
+                        <span class="text-slate-700">&bull;</span>
+                        <a href="mailto:{{ $profile['email'] }}" class="hover:text-cyan-400 transition-colors flex items-center gap-1">
+                            <i data-lucide="mail" class="w-3.5 h-3.5"></i> Email
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Hero Image Card (Dynamic 3D Hover Tilt) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative group w-full max-w-md">
+                        <!-- Ambient Glow Ring -->
+                        <div class="absolute -inset-1.5 bg-gradient-to-r from-cyan-500 via-indigo-500 to-violet-600 rounded-3xl blur-xl opacity-40 group-hover:opacity-75 transition duration-1000 group-hover:duration-200 animate-pulse-glow"></div>
+                        
+                        <!-- Main Card Container -->
+                        <div class="relative glass-panel rounded-3xl p-3 sm:p-4 border border-slate-700/60 overflow-hidden shadow-2xl">
+                            <!-- Image Canvas -->
+                            <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-slate-900">
+                                <img src="{{ $profile['profile_image'] }}" 
+                                     alt="{{ $profile['name'] }}" 
+                                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out">
+                                
+                                <!-- Dark Gradient Bottom Overlay -->
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#080c14] via-transparent to-transparent opacity-80"></div>
+
+                                <!-- Floating Badge Top Right -->
+                                <div class="absolute top-4 right-4 glass-panel px-3 py-1.5 rounded-xl border border-white/10 flex items-center gap-2 backdrop-blur-md">
+                                    <i data-lucide="shield-check" class="w-4 h-4 text-cyan-400"></i>
+                                    <span class="text-[11px] font-mono font-medium text-slate-200">Verified Dev</span>
+                                </div>
+
+                                <!-- Floating Bottom Card Overlay -->
+                                <div class="absolute bottom-4 left-4 right-4 glass-panel p-4 rounded-xl border border-white/10 backdrop-blur-md">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h3 class="text-sm font-bold text-white">{{ $profile['name'] }}</h3>
+                                            <p class="text-[11px] text-cyan-400 font-mono">Sekjen UKM LDK IKMI &bull; S1 Informatika</p>
+                                        </div>
+                                        <div class="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                                            <i data-lucide="terminal" class="w-4 h-4"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS METRICS COUNTER SECTION -->
+    <section class="py-10 border-y border-slate-800/60 bg-[#090e18]/80 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                @foreach($stats as $stat)
+                <div class="p-6 rounded-2xl glass-panel border border-slate-800/80 hover:border-cyan-500/30 transition-all duration-300">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-white font-mono flex items-center justify-center gap-1">
+                        <span class="text-gradient">{{ $stat['value'] }}</span>
+                        <span class="text-cyan-400 text-2xl sm:text-3xl">{{ $stat['suffix'] }}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2 font-medium">{{ $stat['label'] }}</p>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-cyan-400 font-mono text-xs uppercase tracking-wider">
+                    <i data-lucide="user" class="w-3.5 h-3.5"></i> Profil Singkat
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                    Tentang <span class="text-gradient">Fahmi Hartanto</span>
+                </h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-cyan-500 to-indigo-600 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Bio Card -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-8 border border-slate-800 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i data-lucide="book-open" class="w-5 h-5 text-cyan-400"></i> Latar Belakang & Passion
+                        </h3>
+                        <p class="text-slate-300 leading-relaxed text-sm sm:text-base font-light">
+                            Saya adalah Mahasiswa S1 Teknik Informatika yang berfokus pada penguasaan ekosistem pengembangan web modern. Sebagai seorang Junior Developer, saya memiliki ketertarikan kuat dalam membangun arsitektur aplikasi web yang rapi, efisien, dan berskala baik.
+                        </p>
+                        <p class="text-slate-300 leading-relaxed text-sm sm:text-base font-light">
+                            Selain aktif dalam pengodean dan pemecahan masalah teknis, saya juga terlatih dalam kepemimpinan dan manajerial organisasi. Pengalaman sebagai <strong class="text-cyan-400 font-semibold">Sekretaris Jenderal</strong> dan <strong class="text-indigo-400 font-semibold">Wakil Kepala Divisi Syiar UKM LDK IKMI</strong> mengasah kemampuan komunikasi, administrasi, dan koordinasi tim secara presisi.
+                        </p>
+                    </div>
+
+                    <!-- Highlight Badges -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4">
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <i data-lucide="code-2" class="w-4 h-4 text-cyan-400 mb-1"></i>
+                            <div class="text-xs font-bold text-slate-200">Clean Code</div>
+                            <div class="text-[10px] text-slate-400 font-mono">Laravel & PHP</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <i data-lucide="database" class="w-4 h-4 text-indigo-400 mb-1"></i>
+                            <div class="text-xs font-bold text-slate-200">Database Relational</div>
+                            <div class="text-[10px] text-slate-400 font-mono">MySQL Design</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <i data-lucide="users" class="w-4 h-4 text-violet-400 mb-1"></i>
+                            <div class="text-xs font-bold text-slate-200">Leadership</div>
+                            <div class="text-[10px] text-slate-400 font-mono">Sekjen LDK IKMI</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Info & Quick Facts Card -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-8 border border-slate-800 flex flex-col justify-between space-y-6">
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-indigo-400"></i> Rincian Informasi
+                    </h3>
+
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+                            <span class="text-slate-400 flex items-center gap-2"><i data-lucide="user-check" class="w-4 h-4 text-cyan-400"></i> Nama Lengkap</span>
+                            <span class="font-bold text-slate-100">Fahmi Hartanto</span>
+                        </div>
+                        <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+                            <span class="text-slate-400 flex items-center gap-2"><i data-lucide="graduation-cap" class="w-4 h-4 text-indigo-400"></i> Pendidikan</span>
+                            <span class="font-bold text-slate-100">S1 Teknik Informatika</span>
+                        </div>
+                        <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+                            <span class="text-slate-400 flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-violet-400"></i> Peran Organisasi</span>
+                            <span class="font-bold text-slate-100">Sekretaris Jenderal LDK</span>
+                        </div>
+                        <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+                            <span class="text-slate-400 flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i> Lokasi</span>
+                            <span class="font-bold text-slate-100">{{ $profile['location'] }}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-amber-400"></i> Email</span>
+                            <span class="font-mono text-xs text-cyan-400">{{ $profile['email'] }}</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="#contact" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700 text-xs font-mono font-semibold uppercase tracking-wider text-center flex items-center justify-center gap-2 transition-all">
+                            <i data-lucide="message-square" class="w-4 h-4 text-cyan-400"></i> Diskusi Kerja Sama
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="py-24 bg-[#060a12]/80 border-t border-slate-800/60 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-indigo-400 font-mono text-xs uppercase tracking-wider">
+                    <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Tech Stack & Competencies
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                    Keahlian & <span class="text-gradient">Teknologi</span>
+                </h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-indigo-500 to-cyan-500 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Skill Categories Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                @foreach($skills as $category => $items)
+                <div class="glass-panel rounded-3xl p-6 border border-slate-800 space-y-6">
+                    <div class="flex items-center gap-3 pb-4 border-b border-slate-800">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                            @if($loop->index == 0)
+                                <i data-lucide="server" class="w-5 h-5"></i>
+                            @elseif($loop->index == 1)
+                                <i data-lucide="layout" class="w-5 h-5"></i>
+                            @else
+                                <i data-lucide="wrench" class="w-5 h-5"></i>
+                            @endif
+                        </div>
+                        <h3 class="font-bold text-base text-white">{{ $category }}</h3>
+                    </div>
+
+                    <div class="space-y-4">
+                        @foreach($items as $skill)
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-medium text-slate-300 flex items-center gap-2">
+                                    <i data-lucide="{{ $skill['icon'] }}" class="w-3.5 h-3.5 text-cyan-400"></i>
+                                    {{ $skill['name'] }}
+                                </span>
+                                <span class="font-mono text-cyan-400">{{ $skill['level'] }}%</span>
+                            </div>
+                            <div class="h-2 w-full bg-slate-900 rounded-full overflow-hidden p-0.5 border border-slate-800">
+                                <div class="h-full bg-gradient-to-r from-cyan-500 to-indigo-600 rounded-full transition-all duration-1000" style="width: {{ $skill['level'] }}%"></div>
+                            </div>
+                        </div>
+                        @endforeach
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-violet-400 font-mono text-xs uppercase tracking-wider">
+                    <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Track Record & Milestones
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                    Pengalaman & <span class="text-gradient">Organisasi</span>
+                </h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-violet-500 to-indigo-500 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Vertical Timeline Layout -->
+            <div class="max-w-4xl mx-auto relative pl-6 sm:pl-8 border-l-2 border-slate-800 space-y-12">
+                @foreach($experiences as $exp)
+                <div class="relative group">
+                    <!-- Timeline Node Glow Dot -->
+                    <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-6 h-6 rounded-full bg-[#080c14] border-2 border-cyan-400 group-hover:bg-cyan-400 group-hover:border-cyan-300 transition-all duration-300 flex items-center justify-center shadow-lg shadow-cyan-500/50">
+                        <div class="w-1.5 h-1.5 rounded-full bg-cyan-400 group-hover:bg-[#080c14]"></div>
+                    </div>
+
+                    <!-- Timeline Card -->
+                    <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 card-hover space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">
+                                    {{ $exp['role'] }}
+                                </h3>
+                                <p class="text-sm text-indigo-400 font-semibold flex items-center gap-1.5 mt-0.5">
+                                    <i data-lucide="building" class="w-3.5 h-3.5"></i> {{ $exp['organization'] }}
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300 font-mono text-xs">
+                                    {{ $exp['period'] }}
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 text-xs font-medium">
+                                    {{ $exp['type'] }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-300 text-sm leading-relaxed font-light">
+                            {{ $exp['description'] }}
+                        </p>
+
+                        <!-- Highlight Bullets -->
+                        <div class="pt-2">
+                            <h4 class="text-xs font-mono font-semibold text-slate-400 uppercase tracking-wider mb-2.5">Poin Utama Tanggung Jawab:</h4>
+                            <ul class="space-y-2">
+                                @foreach($exp['highlights'] as $highlight)
+                                <li class="text-xs text-slate-300 flex items-start gap-2.5">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
+                                    <span>{{ $highlight }}</span>
+                                </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="py-24 bg-[#060a12]/80 border-t border-slate-800/60 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-emerald-400 font-mono text-xs uppercase tracking-wider">
+                    <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> Portfolio Showcase
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                    Project & <span class="text-gradient">Karya Web Utama</span>
+                </h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-emerald-500 to-cyan-500 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Projects Grid (Featured 2 Projects) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                @foreach($projects as $project)
+                <div class="glass-panel rounded-3xl border border-slate-800 overflow-hidden card-hover flex flex-col justify-between group">
+                    
+                    <div>
+                        <!-- Project Cover Banner -->
+                        <div class="relative aspect-video w-full overflow-hidden bg-slate-900 border-b border-slate-800">
+                            <img src="{{ $project['image'] }}" alt="{{ $project['title'] }}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+
+                            <div class="absolute top-4 right-4">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] uppercase tracking-wider">
+                                    {{ $project['category'] }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-6 space-y-4">
+                            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">
+                                {{ $project['title'] }}
+                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed line-clamp-3 font-light">
+                                {{ $project['description'] }}
+                            </p>
+
+                            <!-- Tech Stack Pills -->
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                @foreach($project['tech'] as $tech)
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">
+                                    {{ $tech }}
+                                </span>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Trigger -->
+                    <div class="p-6 pt-0">
+                        <button @click="openModal({{ json_encode($project) }})" 
+                                type="button"
+                                class="w-full py-3 rounded-xl bg-slate-900 hover:bg-cyan-500 hover:text-slate-950 text-slate-200 border border-slate-800 font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300">
+                            <i data-lucide="external-link" class="w-4 h-4"></i> Detail Project
+                        </button>
+                    </div>
+
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div x-show="modalOpen" 
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 backdrop-blur-xl bg-black/80">
+        
+        <div @click.away="closeModal()" 
+             class="glass-panel max-w-2xl w-full rounded-3xl border border-slate-700 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col justify-between">
+            
+            <!-- Modal Header -->
+            <div class="p-6 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                        <i data-lucide="folder" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 x-text="selectedProject?.title" class="font-bold text-lg text-white"></h3>
+                        <span x-text="selectedProject?.category_label" class="text-xs font-mono text-cyan-400"></span>
+                    </div>
+                </div>
+                <button @click="closeModal()" type="button" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 space-y-6 overflow-y-auto">
+                <template x-if="selectedProject?.image">
+                    <img :src="selectedProject?.image" :alt="selectedProject?.title" class="w-full aspect-video rounded-2xl object-cover object-top border border-slate-800">
+                </template>
+
+                <div class="space-y-2">
+                    <h4 class="text-xs font-mono font-semibold text-cyan-400 uppercase tracking-wider">Deskripsi Lengkap</h4>
+                    <p x-text="selectedProject?.long_description" class="text-slate-300 text-sm leading-relaxed font-light"></p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-xs font-mono font-semibold text-cyan-400 uppercase tracking-wider">Teknologi Digunakan</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <template x-for="t in selectedProject?.tech">
+                            <span x-text="t" class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 font-mono text-xs text-slate-200"></span>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center gap-3">
+                    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                    <span x-text="selectedProject?.metrics" class="text-xs font-mono text-slate-300"></span>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-6 border-t border-slate-800 bg-slate-950/60 flex items-center justify-end gap-3">
+                <button @click="closeModal()" type="button" class="px-5 py-2.5 rounded-xl bg-slate-900 text-slate-300 hover:text-white text-xs font-mono">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-amber-400 font-mono text-xs uppercase tracking-wider">
+                    <i data-lucide="mail" class="w-3.5 h-3.5"></i> Get In Touch
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                    Hubungi <span class="text-gradient">Fahmi Hartanto</span>
+                </h2>
+                <p class="text-slate-400 text-sm max-w-xl mx-auto">
+                    Tertarik berkolaborasi, diskusi proyek web, atau penawaran posisi Junior Developer? Silakan kirim pesan Anda melalui formulir di bawah ini.
+                </p>
+                <div class="w-16 h-1 bg-gradient-to-r from-amber-500 to-cyan-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Direct Contact Information -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-8 border border-slate-800 space-y-6">
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                        <i data-lucide="message-square" class="w-5 h-5 text-cyan-400"></i> Kontak Langsung
+                    </h3>
+
+                    <div class="space-y-4">
+                        <a href="mailto:{{ $profile['email'] }}" class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 flex items-center gap-4 transition-all group">
+                            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-mono text-slate-400 uppercase">Email Resmi</div>
+                                <div class="text-sm font-bold text-white group-hover:text-cyan-400 transition-colors">{{ $profile['email'] }}</div>
+                            </div>
+                        </a>
+
+                        <a href="{{ $profile['whatsapp'] }}" target="_blank" class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/40 flex items-center gap-4 transition-all group">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-mono text-slate-400 uppercase">WhatsApp Chat</div>
+                                <div class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">{{ $profile['phone'] }}</div>
+                            </div>
+                        </a>
+
+                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/30 flex items-center justify-center text-violet-400">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-mono text-slate-400 uppercase">Lokasi Domisili</div>
+                                <div class="text-sm font-bold text-white">{{ $profile['location'] }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AJAX Interactive Contact Form -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-8 border border-slate-800">
+                    <form @submit="submitContact($event)" class="space-y-5">
+                        
+                        <!-- Success Banner -->
+                        <div x-show="contactSuccess" 
+                             x-transition 
+                             class="p-4 rounded-2xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-sm flex items-center gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>
+                            <span x-text="contactMessage"></span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div class="space-y-1.5">
+                                <label class="text-xs font-mono text-slate-300 uppercase tracking-wider">Nama Anda</label>
+                                <input type="text" name="name" required placeholder="Masukkan nama..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 text-sm">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="text-xs font-mono text-slate-300 uppercase tracking-wider">Email Anda</label>
+                                <input type="email" name="email" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-mono text-slate-300 uppercase tracking-wider">Subjek / Topik</label>
+                            <input type="text" name="subject" required placeholder="Topik diskusi atau penawaran..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 text-sm">
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-mono text-slate-300 uppercase tracking-wider">Pesan</label>
+                            <textarea name="message" rows="4" required placeholder="Tuliskan detail pesan Anda..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 text-sm resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" 
+                                :disabled="contactSubmitting"
+                                class="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold text-sm tracking-wider uppercase shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.01] transition-all duration-300 flex items-center justify-center gap-2">
+                            <span x-show="!contactSubmitting" class="flex items-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i> Kirim Pesan Now
+                            </span>
+                            <span x-show="contactSubmitting" class="flex items-center gap-2">
+                                <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Memproses...
+                            </span>
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+@endsection
