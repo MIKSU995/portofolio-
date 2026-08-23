@@ -15,16 +15,13 @@
                     Mahasiswa S1 Teknik Informatika & Junior Web Developer. Berdomisili di Bekasi Utara, Indonesia.
                 </p>
                 <div class="flex items-center gap-3 pt-2">
-                    <a href="https://github.com" target="_blank" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 transition-all duration-300">
+                    <a href="https://github.com/MIKSU995/portofolio-" target="_blank" title="GitHub Repository" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 transition-all duration-300">
                         <i data-lucide="github" class="w-4 h-4"></i>
                     </a>
-                    <a href="https://linkedin.com" target="_blank" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 transition-all duration-300">
-                        <i data-lucide="linkedin" class="w-4 h-4"></i>
-                    </a>
-                    <a href="mailto:fahmihartanto@gmail.com" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 transition-all duration-300">
+                    <a href="mailto:fahmihartanto@gmail.com" title="Send Email" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 transition-all duration-300">
                         <i data-lucide="mail" class="w-4 h-4"></i>
                     </a>
-                    <a href="https://wa.me/6285283905537" target="_blank" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/40 transition-all duration-300">
+                    <a href="https://wa.me/6285283905537" target="_blank" title="WhatsApp Chat" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/40 transition-all duration-300">
                         <i data-lucide="message-circle" class="w-4 h-4"></i>
                     </a>
                 </div>

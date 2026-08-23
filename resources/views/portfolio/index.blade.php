@@ -134,19 +134,13 @@
                         </a>
                     </div>
 
-                    <!-- Direct Social Link Badges -->
-                    <div class="pt-6 flex items-center gap-4 text-xs text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500 font-mono">
-                        <span class="text-slate-500 uppercase tracking-widest text-[10px]">Connect:</span>
-                        <a href="{{ $profile['github'] }}" target="_blank" class="hover:text-cyan-400 transition-colors flex items-center gap-1">
-                            <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub
+                    <!-- Direct GitHub Profile Badge -->
+                    <div class="pt-6 flex items-center gap-4 text-xs font-mono">
+                        <a href="https://github.com/MIKSU995/portofolio-" target="_blank" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-700 dark:border-slate-700 html:not(.dark):border-slate-300 text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 hover:text-cyan-400 dark:hover:text-cyan-400 hover:border-cyan-500/50 transition-all duration-300 flex items-center gap-2 font-medium">
+                            <i data-lucide="github" class="w-4 h-4 text-cyan-400"></i> GitHub Repository
                         </a>
-                        <span class="text-slate-700 dark:text-slate-700 html:not(.dark):text-slate-300">&bull;</span>
-                        <a href="{{ $profile['linkedin'] }}" target="_blank" class="hover:text-cyan-400 transition-colors flex items-center gap-1">
-                            <i data-lucide="linkedin" class="w-3.5 h-3.5"></i> LinkedIn
-                        </a>
-                        <span class="text-slate-700 dark:text-slate-700 html:not(.dark):text-slate-300">&bull;</span>
-                        <a href="mailto:{{ $profile['email'] }}" class="hover:text-cyan-400 transition-colors flex items-center gap-1">
-                            <i data-lucide="mail" class="w-3.5 h-3.5"></i> Email
+                        <a href="mailto:{{ $profile['email'] }}" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-700 dark:border-slate-700 html:not(.dark):border-slate-300 text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 hover:text-cyan-400 dark:hover:text-cyan-400 hover:border-cyan-500/50 transition-all duration-300 flex items-center gap-2 font-medium">
+                            <i data-lucide="mail" class="w-4 h-4 text-amber-400"></i> {{ $profile['email'] }}
                         </a>
                     </div>
                 </div>
@@ -567,6 +561,16 @@
                             <div>
                                 <div class="text-[11px] font-mono text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500 uppercase">WhatsApp Chat</div>
                                 <div class="text-sm font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-emerald-400 transition-colors">{{ $profile['phone'] }}</div>
+                            </div>
+                        </a>
+
+                        <a href="https://github.com/MIKSU995/portofolio-" target="_blank" class="p-4 rounded-2xl bg-slate-900/80 dark:bg-slate-900/80 html:not(.dark):bg-slate-100 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 hover:border-cyan-500/40 flex items-center gap-4 transition-all group">
+                            <div class="w-10 h-10 rounded-xl bg-slate-800 dark:bg-slate-800 html:not(.dark):bg-slate-200 border border-slate-700 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+                                <i data-lucide="github" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-mono text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500 uppercase">GitHub Profile</div>
+                                <div class="text-sm font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors">MIKSU995/portofolio-</div>
                             </div>
                         </a>
 
