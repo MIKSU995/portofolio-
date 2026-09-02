@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Fahmi Hartanto | Junior Web Developer & Informatics Student</title>
-    <meta name="description" content="Portofolio resmi Fahmi Hartanto - Mahasiswa S1 Teknik Informatika & Junior Web Developer berpengalaman dalam Laravel, PHP, MySQL, & Tailwind CSS.">
+    <meta name="description" content="Portofolio resmi Fahmi Hartanto - Mahasiswa S1 Teknik Informatika & Junior Web Developer berpengalaman dalam Laravel, PHP, MySQL, GIS, & 3D Web UI.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,15 +27,16 @@
                 extend: {
                     colors: {
                         dark: {
-                            base: '#080c14',
-                            surface: '#0f172a',
-                            card: 'rgba(15, 23, 42, 0.75)',
-                            border: 'rgba(255, 255, 255, 0.08)'
+                            base: '#040711',
+                            surface: '#0d1424',
+                            card: 'rgba(13, 20, 36, 0.75)',
+                            border: 'rgba(255, 255, 255, 0.09)'
                         },
                         brand: {
                             cyan: '#38bdf8',
                             indigo: '#6366f1',
-                            violet: '#a855f7'
+                            violet: '#a855f7',
+                            emerald: '#10b981'
                         }
                     },
                     fontFamily: {
@@ -63,34 +64,34 @@
             transition: background-color 0.4s ease, color 0.4s ease;
         }
 
-        /* Dark Mode Glass */
+        /* Dark Mode Glass 3D */
         .dark .glass-panel {
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+            background: rgba(13, 20, 36, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
         }
         .dark .glass-nav {
-            background: rgba(8, 12, 20, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(4, 7, 17, 0.85);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
         }
 
-        /* Light Mode Glass */
+        /* Light Mode Glass 3D */
         html:not(.dark) .glass-panel {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            box-shadow: 0 20px 40px -15px rgba(148, 163, 184, 0.25);
-        }
-        html:not(.dark) .glass-nav {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 25px 50px -12px rgba(148, 163, 184, 0.3);
+        }
+        html:not(.dark) .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.9);
         }
 
         .dark .text-gradient {
@@ -104,25 +105,28 @@
             -webkit-text-fill-color: transparent;
         }
 
-        .dark .card-hover:hover {
-            transform: translateY(-5px);
-            border-color: rgba(56, 189, 248, 0.35);
-            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7), 0 0 25px -5px rgba(56, 189, 248, 0.15);
-        }
-        html:not(.dark) .card-hover:hover {
-            transform: translateY(-5px);
-            border-color: rgba(2, 132, 199, 0.4);
-            box-shadow: 0 20px 40px -10px rgba(148, 163, 184, 0.3), 0 0 25px -5px rgba(2, 132, 199, 0.15);
+        /* 3D Canvas Background */
+        #canvas3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
         }
     </style>
 </head>
-<body class="bg-[#080c14] dark:bg-[#080c14] html:not(.dark):bg-slate-50 text-slate-100 dark:text-slate-100 html:not(.dark):text-slate-800 antialiased selection:bg-cyan-500 selection:text-slate-950">
+<body class="bg-[#040711] dark:bg-[#040711] html:not(.dark):bg-slate-50 text-slate-100 dark:text-slate-100 html:not(.dark):text-slate-800 antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- Interactive 3D Particle Canvas Background -->
+    <canvas id="canvas3d"></canvas>
 
     <!-- Ambient Glowing Orbs Background -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div class="absolute -top-40 -left-40 w-96 h-96 bg-cyan-500/10 dark:bg-cyan-500/10 html:not(.dark):bg-cyan-500/15 rounded-full blur-3xl animate-pulse-glow"></div>
-        <div class="absolute top-1/3 -right-40 w-[30rem] h-[30rem] bg-indigo-600/10 dark:bg-indigo-600/10 html:not(.dark):bg-indigo-500/15 rounded-full blur-3xl animate-pulse-glow" style="animation-delay: 2s;"></div>
-        <div class="absolute bottom-10 left-1/4 w-96 h-96 bg-violet-600/10 dark:bg-violet-600/10 html:not(.dark):bg-violet-500/15 rounded-full blur-3xl animate-pulse-glow" style="animation-delay: 4s;"></div>
+        <div class="absolute -top-40 -left-40 w-[30rem] h-[30rem] bg-cyan-500/10 dark:bg-cyan-500/10 html:not(.dark):bg-cyan-500/15 rounded-full blur-3xl animate-pulse-glow-3d"></div>
+        <div class="absolute top-1/3 -right-40 w-[35rem] h-[35rem] bg-indigo-600/10 dark:bg-indigo-600/10 html:not(.dark):bg-indigo-500/15 rounded-full blur-3xl animate-pulse-glow-3d" style="animation-delay: 3s;"></div>
+        <div class="absolute bottom-10 left-1/4 w-[30rem] h-[30rem] bg-emerald-500/10 dark:bg-emerald-500/10 html:not(.dark):bg-emerald-500/15 rounded-full blur-3xl animate-pulse-glow-3d" style="animation-delay: 6s;"></div>
         <div class="absolute inset-0 bg-grid-pattern opacity-30 dark:opacity-30 html:not(.dark):opacity-20"></div>
     </div>
 
@@ -140,10 +144,90 @@
         @include('components.footer')
     </div>
 
-    <!-- Initialize Lucide Icons -->
+    <!-- 3D Particle Canvas & Icon Initializers -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
+
+            // 3D Canvas Interactive Node Constellation
+            const canvas = document.getElementById('canvas3d');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                let width = canvas.width = window.innerWidth;
+                let height = canvas.height = window.innerHeight;
+
+                window.addEventListener('resize', () => {
+                    width = canvas.width = window.innerWidth;
+                    height = canvas.height = window.innerHeight;
+                });
+
+                const particles = [];
+                const particleCount = Math.min(Math.floor(width / 25), 60);
+
+                let mouseX = width / 2;
+                let mouseY = height / 2;
+
+                window.addEventListener('mousemove', (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                });
+
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        z: Math.random() * 2 + 0.5,
+                        radius: Math.random() * 1.8 + 1,
+                        vx: (Math.random() - 0.5) * 0.4,
+                        vy: (Math.random() - 0.5) * 0.4,
+                        color: ['#38bdf8', '#818cf8', '#34d399', '#c084fc'][Math.floor(Math.random() * 4)]
+                    });
+                }
+
+                function animate() {
+                    ctx.clearRect(0, 0, width, height);
+
+                    particles.forEach((p, index) => {
+                        p.x += p.vx;
+                        p.y += p.vy;
+
+                        if (p.x < 0 || p.x > width) p.vx *= -1;
+                        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                        // Mouse Parallax Influence
+                        const dx = mouseX - p.x;
+                        const dy = mouseY - p.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.radius * p.z, 0, Math.PI * 2);
+                        ctx.fillStyle = p.color;
+                        ctx.globalAlpha = Math.min(0.6, p.z / 2);
+                        ctx.fill();
+
+                        // Connect close particles with 3D lines
+                        for (let j = index + 1; j < particles.length; j++) {
+                            const p2 = particles[j];
+                            const pdx = p.x - p2.x;
+                            const pdy = p.y - p2.y;
+                            const pdist = Math.sqrt(pdx * pdx + pdy * pdy);
+
+                            if (pdist < 130) {
+                                ctx.beginPath();
+                                ctx.moveTo(p.x, p.y);
+                                ctx.lineTo(p2.x, p2.y);
+                                ctx.strokeStyle = p.color;
+                                ctx.globalAlpha = (1 - pdist / 130) * 0.25;
+                                ctx.lineWidth = 0.8;
+                                ctx.stroke();
+                            }
+                        }
+                    });
+
+                    requestAnimationFrame(animate);
+                }
+                animate();
+            }
         });
     </script>
 </body>

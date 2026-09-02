@@ -17,39 +17,38 @@ class PortfolioController extends Controller
             'location' => 'Bekasi Utara, Indonesia',
             'email' => 'fahmihartanto@gmail.com',
             'phone' => '085283905537',
-            'github' => 'https://github.com',
-            'linkedin' => 'https://linkedin.com',
+            'github' => 'https://github.com/MIKSU995/portofolio-',
             'whatsapp' => 'https://wa.me/6285283905537',
             'status' => 'Open for Junior Developer & Internship Opportunities',
             'roles' => ['Junior Web Developer', 'Informatics Student', 'Laravel Enthusiast', 'Organization Leader']
         ];
 
         $stats = [
-            ['label' => 'Project Unggulan', 'value' => 2, 'suffix' => ' Major Apps'],
-            ['label' => 'Teknologi dikuasai', 'value' => 10, 'suffix' => '+'],
+            ['label' => 'Project Unggulan', 'value' => 3, 'suffix' => ' Major Apps'],
+            ['label' => 'Teknologi Dikuasai', 'value' => 12, 'suffix' => '+'],
             ['label' => 'Pengalaman Organisasi', 'value' => 2, 'suffix' => ' Peran Utama'],
             ['label' => 'Komitmen & Presisi', 'value' => 100, 'suffix' => '%']
         ];
 
         $skills = [
             'Backend & Database' => [
-                ['name' => 'PHP', 'level' => 90, 'icon' => 'code'],
-                ['name' => 'Laravel Framework', 'level' => 88, 'icon' => 'layers'],
+                ['name' => 'PHP 8.x', 'level' => 92, 'icon' => 'code'],
+                ['name' => 'Laravel Framework', 'level' => 90, 'icon' => 'layers'],
+                ['name' => 'MySQL Database', 'level' => 88, 'icon' => 'database'],
+                ['name' => 'RESTful API & Integration', 'level' => 86, 'icon' => 'cpu'],
                 ['name' => 'CodeIgniter', 'level' => 82, 'icon' => 'server'],
-                ['name' => 'MySQL Database', 'level' => 85, 'icon' => 'database'],
-                ['name' => 'RESTful API Integration', 'level' => 85, 'icon' => 'cpu'],
             ],
             'Frontend & Styling' => [
-                ['name' => 'JavaScript (ES6+)', 'level' => 84, 'icon' => 'zap'],
-                ['name' => 'Tailwind CSS', 'level' => 90, 'icon' => 'feather'],
-                ['name' => 'Alpine.js', 'level' => 82, 'icon' => 'activity'],
-                ['name' => 'HTML5 / CSS3 Minimalist', 'level' => 95, 'icon' => 'layout'],
-                ['name' => 'Responsive Web Design', 'level' => 92, 'icon' => 'smartphone'],
+                ['name' => 'JavaScript (ES6+)', 'level' => 85, 'icon' => 'zap'],
+                ['name' => 'Tailwind CSS v4', 'level' => 92, 'icon' => 'feather'],
+                ['name' => 'Alpine.js & 3D Interactive UI', 'level' => 85, 'icon' => 'activity'],
+                ['name' => 'HTML5 / CSS3 Modern', 'level' => 95, 'icon' => 'layout'],
+                ['name' => 'Responsive & Spatial Design', 'level' => 92, 'icon' => 'smartphone'],
             ],
             'Tools & Methodology' => [
+                ['name' => 'GIS Mapping & Spatial Data', 'level' => 84, 'icon' => 'map-pin'],
                 ['name' => 'Git & GitHub Version Control', 'level' => 88, 'icon' => 'git-branch'],
                 ['name' => 'VS Code & Web Tools', 'level' => 92, 'icon' => 'terminal'],
-                ['name' => 'Problem Solving & Debugging', 'level' => 90, 'icon' => 'shield-check'],
                 ['name' => 'Leadership & Administration', 'level' => 95, 'icon' => 'users'],
             ]
         ];
@@ -84,16 +83,30 @@ class PortfolioController extends Controller
                 'organization' => 'Freelance & Academic Projects',
                 'period' => '2023 - Sekarang',
                 'type' => 'Pengembangan Software',
-                'description' => 'Mengembangkan aplikasi web interaktif berbasis Laravel. Berfokus pada arsitektur kode yang rapi, performa responsif, integrasi database MySQL, dan pemecahan masalah teknis.',
+                'description' => 'Mengembangkan aplikasi web interaktif berbasis Laravel. Berfokus pada arsitektur kode yang rapi, performa responsif, integrasi GIS & database MySQL, serta pemecahan masalah teknis.',
                 'highlights' => [
+                    'Membangun System Command Center Tanggap Bencana Berbasis GIS & Real-Time Logistics Matching',
                     'Membangun platform portal streaming & rekomendasi film "Bukan Cuma Nonton (Flixora)"',
                     'Merancang sistem portal informasi & edukasi "Palestine Knowledge Hub"',
-                    'Mengintegrasikan arsitektur database relational & RESTful API'
                 ]
             ]
         ];
 
         $projects = [
+            [
+                'id' => 'disaster-response-gis',
+                'title' => 'System Command Center Tanggap Bencana Berbasis GIS & Real-Time Logistics Matching',
+                'category' => 'Laravel / GIS / AI',
+                'category_label' => 'Command Center & GIS Logistics',
+                'image' => asset('images/projects/disaster-response.png'),
+                'description' => 'Aplikasi web Command Center tanggap bencana end-to-end yang mengintegrasikan pemetaan wilayah GIS secara real-time, alokasi otomatis bantuan logistik (Auto-Matching Engine), serta sistem peringatan dini (Early Warning System). Sistem ini dirancang untuk mempercepat distribusi bantuan posko dan mempermudah pemantauan darurat dari satu dashboard terpadu.',
+                'long_description' => 'Command Center Tanggap Bencana Berbasis GIS & Real-Time Logistics Matching dirancang sebagai solusi penanggulangan bencana skala besar. Fitur unggulan meliputi pemetaan wilayah darurat berbasis GIS, algoritma Auto-Matching Engine untuk alokasi logistik otomatis dari donatur ke posko kritis, integrasi sistem peringatan dini BMKG (Early Warning System), Demand Forecasting 7-Hari berbasis AI Predictor, Fleet Tracking bantuan, serta portal crowdsourcing laporan kerusakan warga.',
+                'tech' => ['Laravel', 'GIS Pemetaan', 'Auto-Matching Engine', 'AI Demand Forecasting', 'BMKG EWS API', 'Tailwind CSS', 'MySQL'],
+                'demo_url' => '#',
+                'github_url' => 'https://github.com/MIKSU995/portofolio-',
+                'featured' => true,
+                'metrics' => 'Real-Time GIS Mapping & AI Logistics Demand Forecasting'
+            ],
             [
                 'id' => 'bukan-cuma-nonton',
                 'title' => 'Bukan Cuma Nonton (Flixora)',
@@ -104,7 +117,7 @@ class PortfolioController extends Controller
                 'long_description' => 'Aplikasi web "Bukan Cuma Nonton (Flixora)" dibangun untuk memberikan pengalaman navigasi sinematik yang mulus. Menggunakan arsitektur Laravel untuk pengolahan data backend, integrasi API eksternal (TMDB API) untuk metadata film real-time, serta komponen UI responsif dengan Tailwind CSS dan Alpine.js.',
                 'tech' => ['Laravel 10', 'PHP 8.2', 'Tailwind CSS', 'Alpine.js', 'REST API', 'MySQL'],
                 'demo_url' => '#',
-                'github_url' => '#',
+                'github_url' => 'https://github.com/MIKSU995/portofolio-',
                 'featured' => true,
                 'metrics' => 'Real-Time Movie Search & Dynamic Trailer Player'
             ],
@@ -118,7 +131,7 @@ class PortfolioController extends Controller
                 'long_description' => 'Platform edukasi berbasis web yang dirancang khusus untuk mempublikasikan pengetahuan dan wawasan secara terstruktur. Fitur utama mencakup manajemen berita terintegrasi, resources repository, modul kuis interaktif, sitemap SEO otomatis, dan tampilan responsive.',
                 'tech' => ['Laravel', 'Blade Components', 'Tailwind CSS', 'MySQL', 'REST API'],
                 'demo_url' => '#',
-                'github_url' => '#',
+                'github_url' => 'https://github.com/MIKSU995/portofolio-',
                 'featured' => true,
                 'metrics' => 'Interactive Quizzes & Real-Time News Updates'
             ]
