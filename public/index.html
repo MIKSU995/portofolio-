@@ -9,7 +9,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="xJz06k6fejpcFvsRReXAsXiHQvTzWXtp9HMZvWxk">
+    <meta name="csrf-token" content="IbhaY1cX37DWct9PQZC8B7KAxTDHkVBZfUSfKY1v">
     <title>Fahmi Hartanto | 3D Web Developer & Informatics Student</title>
     <meta name="description" content="Portofolio 3D resmi Fahmi Hartanto - Mahasiswa S1 Teknik Informatika & Junior Web Developer berpengalaman dalam Laravel, PHP, MySQL, GIS, & 3D Interactive Web UI.">
     
@@ -341,7 +341,7 @@
         
         const formData = new FormData(e.target);
         
-        fetch('contact', {
+        fetch('http://127.0.0.1:8080/contact', {
             method: 'POST',
             headers: {
                 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
@@ -435,7 +435,7 @@
                         <!-- 3D Spatial Frame -->
                         <div class="relative glass-panel rounded-3xl p-4 border-2 border-cyan-400/40 overflow-hidden shadow-2xl preserve-3d">
                             <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-slate-950">
-                                <img src="images/profile.jpg" 
+                                <img src="http://127.0.0.1:8080/images/profile.jpg" 
                                      alt="Fahmi Hartanto" 
                                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out">
                                 
@@ -853,7 +853,7 @@
                     <div>
                         <!-- Image Showcase -->
                         <div class="relative aspect-video w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
-                            <img src="images/projects/disaster-response.png" alt="System Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching" class="w-full h-full object-cover object-top group-hover:scale-108 transition-transform duration-700">
+                            <img src="http://127.0.0.1:8080/images/projects/disaster-response.png" alt="System Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching" class="w-full h-full object-cover object-top group-hover:scale-108 transition-transform duration-700">
 
                             <!-- Category Badge -->
                             <div class="absolute top-4 right-4">
@@ -907,7 +907,7 @@
 
                     <!-- Action Button -->
                     <div class="p-6 pt-0">
-                        <button @click="openModal({&quot;id&quot;:&quot;disaster-response-gis&quot;,&quot;title&quot;:&quot;System Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching&quot;,&quot;category&quot;:&quot;Laravel \/ GIS \/ AI&quot;,&quot;category_label&quot;:&quot;Command Center &amp; GIS Logistics&quot;,&quot;image&quot;:&quot;images\/projects\/disaster-response.png&quot;,&quot;description&quot;:&quot;Aplikasi web Command Center tanggap bencana end-to-end yang mengintegrasikan pemetaan wilayah GIS secara real-time, alokasi otomatis bantuan logistik (Auto-Matching Engine), serta sistem peringatan dini (Early Warning System). Sistem ini dirancang untuk mempercepat distribusi bantuan posko dan mempermudah pemantauan darurat dari satu dashboard terpadu.&quot;,&quot;long_description&quot;:&quot;Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching dirancang sebagai solusi penanggulangan bencana skala besar. Fitur unggulan meliputi pemetaan wilayah darurat berbasis GIS, algoritma Auto-Matching Engine untuk alokasi logistik otomatis dari donatur ke posko kritis, integrasi sistem peringatan dini BMKG (Early Warning System), Demand Forecasting 7-Hari berbasis AI Predictor, Fleet Tracking bantuan, serta portal crowdsourcing laporan kerusakan warga.&quot;,&quot;tech&quot;:[&quot;Laravel&quot;,&quot;GIS Pemetaan&quot;,&quot;Auto-Matching Engine&quot;,&quot;AI Demand Forecasting&quot;,&quot;BMKG EWS API&quot;,&quot;Tailwind CSS&quot;,&quot;MySQL&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Real-Time GIS Mapping &amp; AI Logistics Demand Forecasting&quot;})" 
+                        <button @click="openModal({&quot;id&quot;:&quot;disaster-response-gis&quot;,&quot;title&quot;:&quot;System Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching&quot;,&quot;category&quot;:&quot;Laravel \/ GIS \/ AI&quot;,&quot;category_label&quot;:&quot;Command Center &amp; GIS Logistics&quot;,&quot;image&quot;:&quot;http:\/\/127.0.0.1:8080\/images\/projects\/disaster-response.png&quot;,&quot;description&quot;:&quot;Aplikasi web Command Center tanggap bencana end-to-end yang mengintegrasikan pemetaan wilayah GIS secara real-time, alokasi otomatis bantuan logistik (Auto-Matching Engine), serta sistem peringatan dini (Early Warning System). Sistem ini dirancang untuk mempercepat distribusi bantuan posko dan mempermudah pemantauan darurat dari satu dashboard terpadu.&quot;,&quot;long_description&quot;:&quot;Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching dirancang sebagai solusi penanggulangan bencana skala besar. Fitur unggulan meliputi pemetaan wilayah darurat berbasis GIS, algoritma Auto-Matching Engine untuk alokasi logistik otomatis dari donatur ke posko kritis, integrasi sistem peringatan dini BMKG (Early Warning System), Demand Forecasting 7-Hari berbasis AI Predictor, Fleet Tracking bantuan, serta portal crowdsourcing laporan kerusakan warga.&quot;,&quot;tech&quot;:[&quot;Laravel&quot;,&quot;GIS Pemetaan&quot;,&quot;Auto-Matching Engine&quot;,&quot;AI Demand Forecasting&quot;,&quot;BMKG EWS API&quot;,&quot;Tailwind CSS&quot;,&quot;MySQL&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Real-Time GIS Mapping &amp; AI Logistics Demand Forecasting&quot;})" 
                                 type="button"
                                 class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
                             <i data-lucide="external-link" class="w-4 h-4"></i> Detail Project 3D
@@ -922,7 +922,7 @@
                     <div>
                         <!-- Image Showcase -->
                         <div class="relative aspect-video w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
-                            <img src="images/projects/bukan-cuma-nonton.png" alt="Bukan Cuma Nonton (Flixora)" class="w-full h-full object-cover object-top group-hover:scale-108 transition-transform duration-700">
+                            <img src="http://127.0.0.1:8080/images/projects/bukan-cuma-nonton.png" alt="Bukan Cuma Nonton (Flixora)" class="w-full h-full object-cover object-top group-hover:scale-108 transition-transform duration-700">
 
                             <!-- Category Badge -->
                             <div class="absolute top-4 right-4">
@@ -968,7 +968,7 @@
 
                     <!-- Action Button -->
                     <div class="p-6 pt-0">
-                        <button @click="openModal({&quot;id&quot;:&quot;bukan-cuma-nonton&quot;,&quot;title&quot;:&quot;Bukan Cuma Nonton (Flixora)&quot;,&quot;category&quot;:&quot;Laravel&quot;,&quot;category_label&quot;:&quot;Web App \/ Laravel&quot;,&quot;image&quot;:&quot;images\/projects\/bukan-cuma-nonton.png&quot;,&quot;description&quot;:&quot;Platform katalog, pencarian, dan rekomendasi film modern dengan tampilan dark mode minimalist. Dilengkapi sistem pencarian cepat, rating interaktif, trailer viewer, dan detail rincian film.&quot;,&quot;long_description&quot;:&quot;Aplikasi web \&quot;Bukan Cuma Nonton (Flixora)\&quot; dibangun untuk memberikan pengalaman navigasi sinematik yang mulus. Menggunakan arsitektur Laravel untuk pengolahan data backend, integrasi API eksternal (TMDB API) untuk metadata film real-time, serta komponen UI responsif dengan Tailwind CSS dan Alpine.js.&quot;,&quot;tech&quot;:[&quot;Laravel 10&quot;,&quot;PHP 8.2&quot;,&quot;Tailwind CSS&quot;,&quot;Alpine.js&quot;,&quot;REST API&quot;,&quot;MySQL&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Real-Time Movie Search &amp; Dynamic Trailer Player&quot;})" 
+                        <button @click="openModal({&quot;id&quot;:&quot;bukan-cuma-nonton&quot;,&quot;title&quot;:&quot;Bukan Cuma Nonton (Flixora)&quot;,&quot;category&quot;:&quot;Laravel&quot;,&quot;category_label&quot;:&quot;Web App \/ Laravel&quot;,&quot;image&quot;:&quot;http:\/\/127.0.0.1:8080\/images\/projects\/bukan-cuma-nonton.png&quot;,&quot;description&quot;:&quot;Platform katalog, pencarian, dan rekomendasi film modern dengan tampilan dark mode minimalist. Dilengkapi sistem pencarian cepat, rating interaktif, trailer viewer, dan detail rincian film.&quot;,&quot;long_description&quot;:&quot;Aplikasi web \&quot;Bukan Cuma Nonton (Flixora)\&quot; dibangun untuk memberikan pengalaman navigasi sinematik yang mulus. Menggunakan arsitektur Laravel untuk pengolahan data backend, integrasi API eksternal (TMDB API) untuk metadata film real-time, serta komponen UI responsif dengan Tailwind CSS dan Alpine.js.&quot;,&quot;tech&quot;:[&quot;Laravel 10&quot;,&quot;PHP 8.2&quot;,&quot;Tailwind CSS&quot;,&quot;Alpine.js&quot;,&quot;REST API&quot;,&quot;MySQL&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Real-Time Movie Search &amp; Dynamic Trailer Player&quot;})" 
                                 type="button"
                                 class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
                             <i data-lucide="external-link" class="w-4 h-4"></i> Detail Project 3D
@@ -983,7 +983,7 @@
                     <div>
                         <!-- Image Showcase -->
                         <div class="relative aspect-video w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
-                            <img src="images/projects/palestine-hub.png" alt="Palestine Knowledge Hub" class="w-full h-full object-cover object-top group-hover:scale-108 transition-transform duration-700">
+                            <img src="http://127.0.0.1:8080/images/projects/palestine-hub.png" alt="Palestine Knowledge Hub" class="w-full h-full object-cover object-top group-hover:scale-108 transition-transform duration-700">
 
                             <!-- Category Badge -->
                             <div class="absolute top-4 right-4">
@@ -1026,7 +1026,7 @@
 
                     <!-- Action Button -->
                     <div class="p-6 pt-0">
-                        <button @click="openModal({&quot;id&quot;:&quot;palestine-hub&quot;,&quot;title&quot;:&quot;Palestine Knowledge Hub&quot;,&quot;category&quot;:&quot;Laravel&quot;,&quot;category_label&quot;:&quot;Educational &amp; Real-Time Portal&quot;,&quot;image&quot;:&quot;images\/projects\/palestine-hub.png&quot;,&quot;description&quot;:&quot;Portal edukasi &amp; berita terpadu yang mempublikasikan materi sejarah, artikel edukatif, peta berita interaktif, gallery multimedia, serta modul quiz interaktif.&quot;,&quot;long_description&quot;:&quot;Platform edukasi berbasis web yang dirancang khusus untuk mempublikasikan pengetahuan dan wawasan secara terstruktur. Fitur utama mencakup manajemen berita terintegrasi, resources repository, modul kuis interaktif, sitemap SEO otomatis, dan tampilan responsive.&quot;,&quot;tech&quot;:[&quot;Laravel&quot;,&quot;Blade Components&quot;,&quot;Tailwind CSS&quot;,&quot;MySQL&quot;,&quot;REST API&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Interactive Quizzes &amp; Real-Time News Updates&quot;})" 
+                        <button @click="openModal({&quot;id&quot;:&quot;palestine-hub&quot;,&quot;title&quot;:&quot;Palestine Knowledge Hub&quot;,&quot;category&quot;:&quot;Laravel&quot;,&quot;category_label&quot;:&quot;Educational &amp; Real-Time Portal&quot;,&quot;image&quot;:&quot;http:\/\/127.0.0.1:8080\/images\/projects\/palestine-hub.png&quot;,&quot;description&quot;:&quot;Portal edukasi &amp; berita terpadu yang mempublikasikan materi sejarah, artikel edukatif, peta berita interaktif, gallery multimedia, serta modul quiz interaktif.&quot;,&quot;long_description&quot;:&quot;Platform edukasi berbasis web yang dirancang khusus untuk mempublikasikan pengetahuan dan wawasan secara terstruktur. Fitur utama mencakup manajemen berita terintegrasi, resources repository, modul kuis interaktif, sitemap SEO otomatis, dan tampilan responsive.&quot;,&quot;tech&quot;:[&quot;Laravel&quot;,&quot;Blade Components&quot;,&quot;Tailwind CSS&quot;,&quot;MySQL&quot;,&quot;REST API&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Interactive Quizzes &amp; Real-Time News Updates&quot;})" 
                                 type="button"
                                 class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
                             <i data-lucide="external-link" class="w-4 h-4"></i> Detail Project 3D
@@ -1403,5 +1403,4 @@
     </script>
 </body>
 </html>
-
 
