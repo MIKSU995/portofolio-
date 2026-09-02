@@ -9,14 +9,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="J4KlMdKTYVADbQfCxxm1KR85x5HOA5I3XqW5lzQ4">
-    <title>Fahmi Hartanto | Junior Web Developer & Informatics Student</title>
-    <meta name="description" content="Portofolio resmi Fahmi Hartanto - Mahasiswa S1 Teknik Informatika & Junior Web Developer berpengalaman dalam Laravel, PHP, MySQL, GIS, & 3D Web UI.">
+    <meta name="csrf-token" content="xJz06k6fejpcFvsRReXAsXiHQvTzWXtp9HMZvWxk">
+    <title>Fahmi Hartanto | 3D Web Developer & Informatics Student</title>
+    <meta name="description" content="Portofolio 3D resmi Fahmi Hartanto - Mahasiswa S1 Teknik Informatika & Junior Web Developer berpengalaman dalam Laravel, PHP, MySQL, GIS, & 3D Interactive Web UI.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -27,10 +27,10 @@
                 extend: {
                     colors: {
                         dark: {
-                            base: '#040711',
-                            surface: '#0d1424',
-                            card: 'rgba(13, 20, 36, 0.75)',
-                            border: 'rgba(255, 255, 255, 0.09)'
+                            base: '#030712',
+                            surface: '#0b1120',
+                            card: 'rgba(11, 17, 32, 0.8)',
+                            border: 'rgba(56, 189, 248, 0.15)'
                         },
                         brand: {
                             cyan: '#38bdf8',
@@ -48,46 +48,60 @@
         }
     </script>
     
-    <!-- Lucide Icons -->
+    <!-- Three.js 3D Engine CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@latest"></script>
     
-    <!-- Alpine.js -->
+    <!-- Alpine.js CDN -->
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
     <!-- Custom CSS -->
     <script type="module" src="http://[::1]:5174/@vite/client"></script><link rel="stylesheet" href="http://[::1]:5174/resources/css/app.css" /><script type="module" src="http://[::1]:5174/resources/js/app.js"></script>    <style>
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
         
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             transition: background-color 0.4s ease, color 0.4s ease;
         }
 
+        /* 3D WebGL Canvas Layer */
+        #webgl3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+
         /* Dark Mode Glass 3D */
         .dark .glass-panel {
-            background: rgba(13, 20, 36, 0.7);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
-        }
-        .dark .glass-nav {
-            background: rgba(4, 7, 17, 0.85);
+            background: rgba(11, 17, 32, 0.75);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8), 0 0 30px -5px rgba(56, 189, 248, 0.15);
+        }
+        .dark .glass-nav {
+            background: rgba(3, 7, 18, 0.88);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
         }
 
         /* Light Mode Glass 3D */
         html:not(.dark) .glass-panel {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
             border: 1px solid rgba(226, 232, 240, 0.9);
-            box-shadow: 0 25px 50px -12px rgba(148, 163, 184, 0.3);
+            box-shadow: 0 30px 60px -15px rgba(148, 163, 184, 0.35);
         }
         html:not(.dark) .glass-nav {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
             border-bottom: 1px solid rgba(226, 232, 240, 0.9);
@@ -103,30 +117,19 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-
-        /* 3D Canvas Background */
-        #canvas3d {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 1;
-        }
     </style>
 </head>
-<body class="bg-[#040711] dark:bg-[#040711] html:not(.dark):bg-slate-50 text-slate-100 dark:text-slate-100 html:not(.dark):text-slate-800 antialiased selection:bg-cyan-500 selection:text-slate-950">
+<body class="bg-[#030712] dark:bg-[#030712] html:not(.dark):bg-slate-50 text-slate-100 dark:text-slate-100 html:not(.dark):text-slate-800 antialiased selection:bg-cyan-500 selection:text-slate-950">
 
-    <!-- Interactive 3D Particle Canvas Background -->
-    <canvas id="canvas3d"></canvas>
+    <!-- Three.js 3D Interactive WebGL Canvas -->
+    <canvas id="webgl3d"></canvas>
 
     <!-- Ambient Glowing Orbs Background -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div class="absolute -top-40 -left-40 w-[30rem] h-[30rem] bg-cyan-500/10 dark:bg-cyan-500/10 html:not(.dark):bg-cyan-500/15 rounded-full blur-3xl animate-pulse-glow-3d"></div>
-        <div class="absolute top-1/3 -right-40 w-[35rem] h-[35rem] bg-indigo-600/10 dark:bg-indigo-600/10 html:not(.dark):bg-indigo-500/15 rounded-full blur-3xl animate-pulse-glow-3d" style="animation-delay: 3s;"></div>
-        <div class="absolute bottom-10 left-1/4 w-[30rem] h-[30rem] bg-emerald-500/10 dark:bg-emerald-500/10 html:not(.dark):bg-emerald-500/15 rounded-full blur-3xl animate-pulse-glow-3d" style="animation-delay: 6s;"></div>
-        <div class="absolute inset-0 bg-grid-pattern opacity-30 dark:opacity-30 html:not(.dark):opacity-20"></div>
+        <div class="absolute -top-40 -left-40 w-[35rem] h-[35rem] bg-cyan-500/15 dark:bg-cyan-500/15 html:not(.dark):bg-cyan-500/20 rounded-full blur-3xl animate-pulse-glow-3d"></div>
+        <div class="absolute top-1/3 -right-40 w-[40rem] h-[40rem] bg-indigo-600/15 dark:bg-indigo-600/15 html:not(.dark):bg-indigo-500/20 rounded-full blur-3xl animate-pulse-glow-3d" style="animation-delay: 3s;"></div>
+        <div class="absolute bottom-10 left-1/4 w-[35rem] h-[35rem] bg-emerald-500/15 dark:bg-emerald-500/15 html:not(.dark):bg-emerald-500/20 rounded-full blur-3xl animate-pulse-glow-3d" style="animation-delay: 6s;"></div>
+        <div class="absolute inset-0 bg-grid-pattern opacity-40 dark:opacity-40 html:not(.dark):opacity-25"></div>
     </div>
 
     <!-- Main Content Container -->
@@ -299,7 +302,7 @@
         type();
     },
     
-    // 3D Card Tilt Handler
+    // Enhanced 3D Card Tilt Handler
     handleTilt(e) {
         const card = e.currentTarget;
         const rect = card.getBoundingClientRect();
@@ -308,10 +311,10 @@
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
         
-        const rotateX = ((y - centerY) / centerY) * -10;
-        const rotateY = ((x - centerX) / centerX) * 10;
+        const rotateX = ((y - centerY) / centerY) * -15;
+        const rotateY = ((x - centerX) / centerX) * 15;
         
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
         card.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
         card.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
     },
@@ -338,7 +341,7 @@
         
         const formData = new FormData(e.target);
         
-        fetch('http://127.0.0.1:8080/contact', {
+        fetch('contact', {
             method: 'POST',
             headers: {
                 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
@@ -370,11 +373,12 @@
                 
                 <!-- Left Hero Text Content -->
                 <div class="lg:col-span-7 space-y-6 text-left">
-                    <!-- Status Badge -->
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-950/70 dark:bg-cyan-950/70 html:not(.dark):bg-cyan-100/90 border border-cyan-500/40 text-cyan-300 dark:text-cyan-300 html:not(.dark):text-cyan-800 text-xs font-mono tracking-wide shadow-lg shadow-cyan-500/20">
-                        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
-                        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 absolute"></span>
-                        <span class="pl-4 font-semibold">Open for Junior Developer &amp; Internship Opportunities</span>
+                    
+                    <!-- 3D Environment Indicator Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-cyan-950/80 dark:bg-cyan-950/80 html:not(.dark):bg-cyan-100/90 border border-cyan-400/50 text-cyan-300 dark:text-cyan-300 html:not(.dark):text-cyan-800 text-xs font-mono tracking-wide shadow-xl shadow-cyan-500/25 backdrop-blur-md">
+                        <i data-lucide="box" class="w-4 h-4 text-cyan-400 animate-spin" style="animation-duration: 8s;"></i>
+                        <span class="font-bold uppercase tracking-wider">Interactive 3D Web Environment</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                     </div>
 
                     <!-- Main Name Heading -->
@@ -386,7 +390,7 @@
                     <!-- Typewriter Dynamic Role -->
                     <div class="h-9 flex items-center font-mono text-lg sm:text-2xl text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                         <span class="text-cyan-400 font-bold mr-2">&gt;</span>
-                        <span x-text="currentRole" class="text-slate-100 dark:text-slate-100 html:not(.dark):text-slate-900 font-semibold"></span>
+                        <span x-text="currentRole" class="text-slate-100 dark:text-slate-100 html:not(.dark):text-slate-900 font-bold"></span>
                         <span class="w-2.5 h-7 bg-cyan-400 inline-block ml-1 animate-pulse"></span>
                     </div>
 
@@ -397,15 +401,15 @@
 
                     <!-- CTA Action Buttons -->
                     <div class="pt-4 flex flex-wrap items-center gap-4">
-                        <a href="#projects" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-violet-600 text-white font-bold text-sm shadow-2xl shadow-cyan-500/30 hover:shadow-cyan-500/50 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3 group">
-                            <i data-lucide="folder-git-2" class="w-5 h-5 group-hover:rotate-12 transition-transform"></i> Lihat Portofolio 3D
+                        <a href="#projects" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-violet-600 text-white font-extrabold text-sm shadow-2xl shadow-cyan-500/40 hover:shadow-cyan-500/60 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3 group">
+                            <i data-lucide="layers" class="w-5 h-5 group-hover:rotate-45 transition-transform"></i> Jelajahi Project 3D (3 Project)
                         </a>
                         <a href="#contact" class="px-8 py-4 rounded-2xl glass-panel text-slate-100 dark:text-slate-100 html:not(.dark):text-slate-800 font-bold text-sm hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3">
                             <i data-lucide="mail" class="w-5 h-5 text-cyan-400"></i> Hubungi Saya
                         </a>
                     </div>
 
-                    <!-- Direct GitHub & Contact Profile Badge -->
+                    <!-- Direct GitHub Profile Badge -->
                     <div class="pt-4 flex items-center gap-4 text-xs font-mono">
                         <a href="https://github.com/MIKSU995/portofolio-" target="_blank" class="px-4 py-2.5 rounded-xl bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-700/80 dark:border-slate-700/80 html:not(.dark):border-slate-300 text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 hover:text-cyan-400 dark:hover:text-cyan-400 hover:border-cyan-500/50 transition-all duration-300 flex items-center gap-2.5 font-medium">
                             <svg class="w-4 h-4 fill-current text-cyan-400" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -419,39 +423,39 @@
                     </div>
                 </div>
 
-                <!-- Right Hero Image Card (3D Tilt Card) -->
+                <!-- Right Hero Image Card (Exaggerated 3D Tilt Card) -->
                 <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative group w-full max-w-md tilt-card rounded-3xl"
+                    <div class="relative group w-full max-w-md tilt-card rounded-3xl cursor-pointer"
                          @mousemove="handleTilt($event)" 
                          @mouseleave="resetTilt($event)">
                         
                         <!-- Glowing Neon Aura -->
-                        <div class="absolute -inset-2 bg-gradient-to-r from-cyan-500 via-indigo-500 to-emerald-500 rounded-3xl blur-2xl opacity-50 group-hover:opacity-85 transition duration-500 animate-pulse-glow-3d"></div>
+                        <div class="absolute -inset-3 bg-gradient-to-r from-cyan-500 via-indigo-500 to-emerald-500 rounded-3xl blur-2xl opacity-60 group-hover:opacity-100 transition duration-500 animate-pulse-glow-3d"></div>
                         
                         <!-- 3D Spatial Frame -->
-                        <div class="relative glass-panel rounded-3xl p-4 border border-cyan-500/30 overflow-hidden shadow-2xl preserve-3d">
+                        <div class="relative glass-panel rounded-3xl p-4 border-2 border-cyan-400/40 overflow-hidden shadow-2xl preserve-3d">
                             <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-slate-950">
-                                <img src="http://127.0.0.1:8080/images/profile.jpg" 
+                                <img src="images/profile.jpg" 
                                      alt="Fahmi Hartanto" 
                                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out">
                                 
-                                <div class="absolute inset-0 bg-gradient-to-t from-[#040711] via-transparent to-transparent opacity-85"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#030712] via-transparent to-transparent opacity-85"></div>
 
                                 <!-- Floating 3D Badge Top -->
-                                <div class="absolute top-4 right-4 glass-panel px-3.5 py-1.5 rounded-xl border border-white/20 flex items-center gap-2 backdrop-blur-md shadow-lg translate-z-20">
+                                <div class="absolute top-4 right-4 glass-panel px-3.5 py-1.5 rounded-xl border border-cyan-400/40 flex items-center gap-2 backdrop-blur-md shadow-2xl translate-z-30">
                                     <i data-lucide="shield-check" class="w-4 h-4 text-cyan-400"></i>
-                                    <span class="text-[11px] font-mono font-bold text-slate-100">Verified Dev</span>
+                                    <span class="text-[11px] font-mono font-bold text-slate-100">3D Interactive UI</span>
                                 </div>
 
                                 <!-- Floating 3D Badge Bottom -->
-                                <div class="absolute bottom-4 left-4 right-4 glass-panel p-4 rounded-xl border border-white/20 backdrop-blur-md translate-z-30">
+                                <div class="absolute bottom-4 left-4 right-4 glass-panel p-4 rounded-xl border border-cyan-400/40 backdrop-blur-md translate-z-30 shadow-2xl">
                                     <div class="flex items-center justify-between">
                                         <div>
                                             <h3 class="text-sm font-extrabold text-white">Fahmi Hartanto</h3>
                                             <p class="text-[11px] text-cyan-400 font-mono">Sekjen UKM LDK IKMI &bull; S1 Informatika</p>
                                         </div>
-                                        <div class="w-9 h-9 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 shadow-md">
-                                            <i data-lucide="cpu" class="w-4 h-4"></i>
+                                        <div class="w-9 h-9 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 shadow-lg">
+                                            <i data-lucide="box" class="w-5 h-5"></i>
                                         </div>
                                     </div>
                                 </div>
@@ -465,10 +469,10 @@
     </section>
 
     <!-- STATS METRICS COUNTER SECTION -->
-    <section class="py-12 border-y border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 bg-[#070b18]/90 dark:bg-[#070b18]/90 html:not(.dark):bg-slate-100/90 backdrop-blur-md">
+    <section class="py-12 border-y border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 bg-[#060c1d]/95 dark:bg-[#060c1d]/95 html:not(.dark):bg-slate-100/90 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-                                <div class="p-6 rounded-2xl glass-panel border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card"
+                                <div class="p-6 rounded-2xl glass-panel border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card cursor-pointer"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     <div class="text-3xl sm:text-4xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 font-mono flex items-center justify-center gap-1">
@@ -477,7 +481,7 @@
                     </div>
                     <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-600 mt-2 font-medium">Project Unggulan</p>
                 </div>
-                                <div class="p-6 rounded-2xl glass-panel border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card"
+                                <div class="p-6 rounded-2xl glass-panel border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card cursor-pointer"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     <div class="text-3xl sm:text-4xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 font-mono flex items-center justify-center gap-1">
@@ -486,7 +490,7 @@
                     </div>
                     <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-600 mt-2 font-medium">Teknologi Dikuasai</p>
                 </div>
-                                <div class="p-6 rounded-2xl glass-panel border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card"
+                                <div class="p-6 rounded-2xl glass-panel border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card cursor-pointer"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     <div class="text-3xl sm:text-4xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 font-mono flex items-center justify-center gap-1">
@@ -495,7 +499,7 @@
                     </div>
                     <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-600 mt-2 font-medium">Pengalaman Organisasi</p>
                 </div>
-                                <div class="p-6 rounded-2xl glass-panel border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card"
+                                <div class="p-6 rounded-2xl glass-panel border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card cursor-pointer"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     <div class="text-3xl sm:text-4xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 font-mono flex items-center justify-center gap-1">
@@ -523,7 +527,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                 <!-- Bio Card -->
-                <div class="lg:col-span-7 glass-panel rounded-3xl p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 flex flex-col justify-between space-y-6 tilt-card"
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 flex flex-col justify-between space-y-6 tilt-card cursor-pointer"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     <div class="space-y-4">
@@ -559,7 +563,7 @@
                 </div>
 
                 <!-- Personal Info Card -->
-                <div class="lg:col-span-5 glass-panel rounded-3xl p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 flex flex-col justify-between space-y-6 tilt-card"
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 flex flex-col justify-between space-y-6 tilt-card cursor-pointer"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     <h3 class="text-xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 flex items-center gap-2">
@@ -600,7 +604,7 @@
     </section>
 
     <!-- SKILLS SECTION -->
-    <section id="skills" class="py-24 bg-[#060a15]/90 dark:bg-[#060a15]/90 html:not(.dark):bg-slate-100/70 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 relative">
+    <section id="skills" class="py-24 bg-[#060c1d]/90 dark:bg-[#060c1d]/90 html:not(.dark):bg-slate-100/70 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-white border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 text-indigo-400 font-mono text-xs uppercase tracking-wider shadow-md">
@@ -613,7 +617,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                                <div class="glass-panel rounded-3xl p-6 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 space-y-6 tilt-card"
+                                <div class="glass-panel rounded-3xl p-6 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 space-y-6 tilt-card cursor-pointer"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     <div class="flex items-center gap-3 pb-4 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
@@ -686,7 +690,7 @@
                         </div>
                                             </div>
                 </div>
-                                <div class="glass-panel rounded-3xl p-6 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 space-y-6 tilt-card"
+                                <div class="glass-panel rounded-3xl p-6 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 space-y-6 tilt-card cursor-pointer"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     <div class="flex items-center gap-3 pb-4 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
@@ -759,7 +763,7 @@
                         </div>
                                             </div>
                 </div>
-                                <div class="glass-panel rounded-3xl p-6 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 space-y-6 tilt-card"
+                                <div class="glass-panel rounded-3xl p-6 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 space-y-6 tilt-card cursor-pointer"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     <div class="flex items-center gap-3 pb-4 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
@@ -824,381 +828,209 @@
         </div>
     </section>
 
-    <!-- EXPERIENCE SECTION -->
-    <section id="experience" class="py-24 relative">
+    <!-- FEATURED PROJECTS SECTION (ALL 3 PROJECTS DISPLAYED IN 3D CARDS) -->
+    <section id="projects" class="py-24 bg-[#060c1d]/95 dark:bg-[#060c1d]/95 html:not(.dark):bg-slate-100/70 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-white border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 text-violet-400 font-mono text-xs uppercase tracking-wider shadow-md">
-                    <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Milestone & Track Record
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-white border border-cyan-500/40 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider shadow-lg">
+                    <i data-lucide="layers" class="w-4 h-4 text-emerald-400"></i> 3 Major Featured Projects
                 </div>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 tracking-tight">
-                    Pengalaman & <span class="text-gradient">Organisasi</span>
-                </h2>
-                <div class="w-20 h-1 bg-gradient-to-r from-violet-500 to-indigo-500 mx-auto rounded-full"></div>
-            </div>
-
-            <div class="max-w-4xl mx-auto relative pl-6 sm:pl-8 border-l-2 border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 space-y-12">
-                                <div class="relative group">
-                    <div class="absolute -left-[31px] sm:-left-[39px] top-2 w-6 h-6 rounded-full bg-[#040711] dark:bg-[#040711] html:not(.dark):bg-white border-2 border-cyan-400 group-hover:bg-cyan-400 group-hover:border-cyan-300 transition-all duration-300 flex items-center justify-center shadow-lg shadow-cyan-500/50">
-                        <div class="w-2 h-2 rounded-full bg-cyan-400 group-hover:bg-[#040711]"></div>
-                    </div>
-
-                    <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card space-y-4"
-                         @mousemove="handleTilt($event)" 
-                         @mouseleave="resetTilt($event)">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 pb-4">
-                            <div>
-                                <h3 class="text-xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors">
-                                    Sekretaris Jenderal
-                                </h3>
-                                <p class="text-sm text-indigo-400 font-semibold flex items-center gap-1.5 mt-0.5">
-                                    <i data-lucide="building" class="w-3.5 h-3.5"></i> UKM LDK IKMI
-                                </p>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="px-3.5 py-1 rounded-full bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 font-mono text-xs">
-                                    2024 - Sekarang
-                                </span>
-                                <span class="px-3.5 py-1 rounded-full bg-cyan-950/70 dark:bg-cyan-950/70 html:not(.dark):bg-cyan-100 text-cyan-400 dark:text-cyan-400 html:not(.dark):text-cyan-800 text-xs font-semibold">
-                                    Kepemimpinan &amp; Administrasi
-                                </span>
-                            </div>
-                        </div>
-
-                        <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-sm leading-relaxed font-light">
-                            Memimpin tata kelola administrasi organisasi secara menyeluruh, mengoordinasikan antar divisi internal, menyusun dokumen strategis dan proposal program kerja, serta mengawal pencapaian target organisasi.
-                        </p>
-
-                        <div class="pt-2">
-                            <h4 class="text-xs font-mono font-semibold text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500 uppercase tracking-wider mb-2.5">Poin Utama Tanggung Jawab:</h4>
-                            <ul class="space-y-2">
-                                                                <li class="text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 flex items-start gap-2.5">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                                    <span>Mengoordinasikan alur kerja seluruh divisi internal organisasi</span>
-                                </li>
-                                                                <li class="text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 flex items-start gap-2.5">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                                    <span>Mengelola arsip, legalitas, dan standarisasi surat-menyurat resmi</span>
-                                </li>
-                                                                <li class="text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 flex items-start gap-2.5">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                                    <span>Fasilitator utama komunikasi antara pengurus harian dan pembina</span>
-                                </li>
-                                                            </ul>
-                        </div>
-                    </div>
-                </div>
-                                <div class="relative group">
-                    <div class="absolute -left-[31px] sm:-left-[39px] top-2 w-6 h-6 rounded-full bg-[#040711] dark:bg-[#040711] html:not(.dark):bg-white border-2 border-cyan-400 group-hover:bg-cyan-400 group-hover:border-cyan-300 transition-all duration-300 flex items-center justify-center shadow-lg shadow-cyan-500/50">
-                        <div class="w-2 h-2 rounded-full bg-cyan-400 group-hover:bg-[#040711]"></div>
-                    </div>
-
-                    <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card space-y-4"
-                         @mousemove="handleTilt($event)" 
-                         @mouseleave="resetTilt($event)">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 pb-4">
-                            <div>
-                                <h3 class="text-xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors">
-                                    Wakil Kepala Divisi Syiar
-                                </h3>
-                                <p class="text-sm text-indigo-400 font-semibold flex items-center gap-1.5 mt-0.5">
-                                    <i data-lucide="building" class="w-3.5 h-3.5"></i> UKM LDK IKMI
-                                </p>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="px-3.5 py-1 rounded-full bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 font-mono text-xs">
-                                    2023 - 2024
-                                </span>
-                                <span class="px-3.5 py-1 rounded-full bg-cyan-950/70 dark:bg-cyan-950/70 html:not(.dark):bg-cyan-100 text-cyan-400 dark:text-cyan-400 html:not(.dark):text-cyan-800 text-xs font-semibold">
-                                    Manajemen Divisi &amp; Media
-                                </span>
-                            </div>
-                        </div>
-
-                        <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-sm leading-relaxed font-light">
-                            Mendampingi Kepala Divisi dalam merancang, mempublikasikan, dan mengoordinasikan kegiatan penyiaran informasi edukatif, keagamaan, serta event sosial bagi mahasiswa.
-                        </p>
-
-                        <div class="pt-2">
-                            <h4 class="text-xs font-mono font-semibold text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500 uppercase tracking-wider mb-2.5">Poin Utama Tanggung Jawab:</h4>
-                            <ul class="space-y-2">
-                                                                <li class="text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 flex items-start gap-2.5">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                                    <span>Mengonsep kampanye edukasi digital &amp; event webinar mahasiswa</span>
-                                </li>
-                                                                <li class="text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 flex items-start gap-2.5">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                                    <span>Mengkoordinasi tim publikasi, visual media, dan kepanitiaan acara</span>
-                                </li>
-                                                                <li class="text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 flex items-start gap-2.5">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                                    <span>Meningkatkan engagement pesan syiar di platform media organisasi</span>
-                                </li>
-                                                            </ul>
-                        </div>
-                    </div>
-                </div>
-                                <div class="relative group">
-                    <div class="absolute -left-[31px] sm:-left-[39px] top-2 w-6 h-6 rounded-full bg-[#040711] dark:bg-[#040711] html:not(.dark):bg-white border-2 border-cyan-400 group-hover:bg-cyan-400 group-hover:border-cyan-300 transition-all duration-300 flex items-center justify-center shadow-lg shadow-cyan-500/50">
-                        <div class="w-2 h-2 rounded-full bg-cyan-400 group-hover:bg-[#040711]"></div>
-                    </div>
-
-                    <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card space-y-4"
-                         @mousemove="handleTilt($event)" 
-                         @mouseleave="resetTilt($event)">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 pb-4">
-                            <div>
-                                <h3 class="text-xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors">
-                                    Junior Web Developer
-                                </h3>
-                                <p class="text-sm text-indigo-400 font-semibold flex items-center gap-1.5 mt-0.5">
-                                    <i data-lucide="building" class="w-3.5 h-3.5"></i> Freelance &amp; Academic Projects
-                                </p>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="px-3.5 py-1 rounded-full bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 font-mono text-xs">
-                                    2023 - Sekarang
-                                </span>
-                                <span class="px-3.5 py-1 rounded-full bg-cyan-950/70 dark:bg-cyan-950/70 html:not(.dark):bg-cyan-100 text-cyan-400 dark:text-cyan-400 html:not(.dark):text-cyan-800 text-xs font-semibold">
-                                    Pengembangan Software
-                                </span>
-                            </div>
-                        </div>
-
-                        <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-sm leading-relaxed font-light">
-                            Mengembangkan aplikasi web interaktif berbasis Laravel. Berfokus pada arsitektur kode yang rapi, performa responsif, integrasi GIS &amp; database MySQL, serta pemecahan masalah teknis.
-                        </p>
-
-                        <div class="pt-2">
-                            <h4 class="text-xs font-mono font-semibold text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500 uppercase tracking-wider mb-2.5">Poin Utama Tanggung Jawab:</h4>
-                            <ul class="space-y-2">
-                                                                <li class="text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 flex items-start gap-2.5">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                                    <span>Membangun System Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching</span>
-                                </li>
-                                                                <li class="text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 flex items-start gap-2.5">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                                    <span>Membangun platform portal streaming &amp; rekomendasi film &quot;Bukan Cuma Nonton (Flixora)&quot;</span>
-                                </li>
-                                                                <li class="text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 flex items-start gap-2.5">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                                    <span>Merancang sistem portal informasi &amp; edukasi &quot;Palestine Knowledge Hub&quot;</span>
-                                </li>
-                                                            </ul>
-                        </div>
-                    </div>
-                </div>
-                            </div>
-        </div>
-    </section>
-
-    <!-- FEATURED PROJECTS SECTION (3D SHOWCASE) -->
-    <section id="projects" class="py-24 bg-[#060a15]/90 dark:bg-[#060a15]/90 html:not(.dark):bg-slate-100/70 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-white border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 text-emerald-400 font-mono text-xs uppercase tracking-wider shadow-md">
-                    <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> Featured 3D Portfolio
-                </div>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 tracking-tight">
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 tracking-tight">
                     Project Utama & <span class="text-gradient-emerald">Aplikasi Web</span>
                 </h2>
-                <p class="text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-600 text-sm max-w-xl mx-auto">
-                    Koleksi aplikasi web end-to-end yang dibangun menggunakan Laravel, GIS real-time, arsitektur database relasional, dan integrasi API.
+                <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-light">
+                    Koleksi 3 aplikasi web unggulan yang dibangun menggunakan Laravel, pemetaan GIS real-time, arsitektur database relasional MySQL, dan integrasi API.
                 </p>
-                <div class="w-20 h-1 bg-gradient-to-r from-emerald-500 to-cyan-500 mx-auto rounded-full"></div>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-emerald-500 via-cyan-500 to-indigo-500 mx-auto rounded-full"></div>
             </div>
 
-            <!-- Project Cards Layout -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-                                <div class="glass-panel rounded-3xl border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group  lg:col-span-3 lg:grid lg:grid-cols-12 lg:gap-8 border-cyan-500/40 shadow-2xl shadow-cyan-500/10 "
+            <!-- Project Cards Grid (3 Projects) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+                                <div class="glass-panel rounded-3xl border-2 border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer  border-cyan-400/50 shadow-2xl shadow-cyan-500/20 "
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     
-                    <!-- Image Showcase Section -->
-                    <div class=" lg:col-span-7 ">
+                    <div>
+                        <!-- Image Showcase -->
                         <div class="relative aspect-video w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
-                            <img src="http://127.0.0.1:8080/images/projects/disaster-response.png" alt="System Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                            <img src="images/projects/disaster-response.png" alt="System Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching" class="w-full h-full object-cover object-top group-hover:scale-108 transition-transform duration-700">
 
                             <!-- Category Badge -->
                             <div class="absolute top-4 right-4">
-                                <span class="px-3.5 py-1.5 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[11px] font-bold uppercase tracking-wider shadow-lg">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
                                     Laravel / GIS / AI
                                 </span>
                             </div>
 
-                                                        <!-- Special Badge for Flagship GIS Project -->
-                            <div class="absolute top-4 left-4">
-                                <span class="px-3.5 py-1.5 rounded-full bg-emerald-950/90 backdrop-blur-md border border-emerald-500/50 text-emerald-400 font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-lg">
-                                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Flagship GIS Project
+                                                        <div class="absolute top-4 left-4">
+                                <span class="px-3 py-1 rounded-full bg-emerald-950/90 backdrop-blur-md border border-emerald-500/60 text-emerald-300 font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-lg">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-400"></i> Project Terbaru (GIS)
                                 </span>
                             </div>
                                                     </div>
-                    </div>
 
-                    <!-- Content Section -->
-                    <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6  lg:col-span-5 ">
-                        <div class="space-y-4">
-                            <h3 class="text-xl sm:text-2xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
+                        <!-- Details Section -->
+                        <div class="p-6 space-y-4">
+                            <h3 class="text-xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
                                 System Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching
                             </h3>
-                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-sm leading-relaxed font-light">
+                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-sm leading-relaxed line-clamp-4 font-light">
                                 Aplikasi web Command Center tanggap bencana end-to-end yang mengintegrasikan pemetaan wilayah GIS secara real-time, alokasi otomatis bantuan logistik (Auto-Matching Engine), serta sistem peringatan dini (Early Warning System). Sistem ini dirancang untuk mempercepat distribusi bantuan posko dan mempermudah pemantauan darurat dari satu dashboard terpadu.
                             </p>
 
                             <!-- Tech Stack Pills -->
-                            <div class="flex flex-wrap gap-2 pt-2">
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                            <div class="flex flex-wrap gap-1.5 pt-2">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     Laravel
                                 </span>
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     GIS Pemetaan
                                 </span>
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     Auto-Matching Engine
                                 </span>
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     AI Demand Forecasting
                                 </span>
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     BMKG EWS API
                                 </span>
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     Tailwind CSS
                                 </span>
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     MySQL
                                 </span>
                                                             </div>
                         </div>
+                    </div>
 
-                        <div class="pt-4 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200">
-                            <button @click="openModal({&quot;id&quot;:&quot;disaster-response-gis&quot;,&quot;title&quot;:&quot;System Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching&quot;,&quot;category&quot;:&quot;Laravel \/ GIS \/ AI&quot;,&quot;category_label&quot;:&quot;Command Center &amp; GIS Logistics&quot;,&quot;image&quot;:&quot;http:\/\/127.0.0.1:8080\/images\/projects\/disaster-response.png&quot;,&quot;description&quot;:&quot;Aplikasi web Command Center tanggap bencana end-to-end yang mengintegrasikan pemetaan wilayah GIS secara real-time, alokasi otomatis bantuan logistik (Auto-Matching Engine), serta sistem peringatan dini (Early Warning System). Sistem ini dirancang untuk mempercepat distribusi bantuan posko dan mempermudah pemantauan darurat dari satu dashboard terpadu.&quot;,&quot;long_description&quot;:&quot;Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching dirancang sebagai solusi penanggulangan bencana skala besar. Fitur unggulan meliputi pemetaan wilayah darurat berbasis GIS, algoritma Auto-Matching Engine untuk alokasi logistik otomatis dari donatur ke posko kritis, integrasi sistem peringatan dini BMKG (Early Warning System), Demand Forecasting 7-Hari berbasis AI Predictor, Fleet Tracking bantuan, serta portal crowdsourcing laporan kerusakan warga.&quot;,&quot;tech&quot;:[&quot;Laravel&quot;,&quot;GIS Pemetaan&quot;,&quot;Auto-Matching Engine&quot;,&quot;AI Demand Forecasting&quot;,&quot;BMKG EWS API&quot;,&quot;Tailwind CSS&quot;,&quot;MySQL&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Real-Time GIS Mapping &amp; AI Logistics Demand Forecasting&quot;})" 
-                                    type="button"
-                                    class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
-                                <i data-lucide="external-link" class="w-4 h-4"></i> Detail Project 3D
-                            </button>
-                        </div>
+                    <!-- Action Button -->
+                    <div class="p-6 pt-0">
+                        <button @click="openModal({&quot;id&quot;:&quot;disaster-response-gis&quot;,&quot;title&quot;:&quot;System Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching&quot;,&quot;category&quot;:&quot;Laravel \/ GIS \/ AI&quot;,&quot;category_label&quot;:&quot;Command Center &amp; GIS Logistics&quot;,&quot;image&quot;:&quot;images\/projects\/disaster-response.png&quot;,&quot;description&quot;:&quot;Aplikasi web Command Center tanggap bencana end-to-end yang mengintegrasikan pemetaan wilayah GIS secara real-time, alokasi otomatis bantuan logistik (Auto-Matching Engine), serta sistem peringatan dini (Early Warning System). Sistem ini dirancang untuk mempercepat distribusi bantuan posko dan mempermudah pemantauan darurat dari satu dashboard terpadu.&quot;,&quot;long_description&quot;:&quot;Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching dirancang sebagai solusi penanggulangan bencana skala besar. Fitur unggulan meliputi pemetaan wilayah darurat berbasis GIS, algoritma Auto-Matching Engine untuk alokasi logistik otomatis dari donatur ke posko kritis, integrasi sistem peringatan dini BMKG (Early Warning System), Demand Forecasting 7-Hari berbasis AI Predictor, Fleet Tracking bantuan, serta portal crowdsourcing laporan kerusakan warga.&quot;,&quot;tech&quot;:[&quot;Laravel&quot;,&quot;GIS Pemetaan&quot;,&quot;Auto-Matching Engine&quot;,&quot;AI Demand Forecasting&quot;,&quot;BMKG EWS API&quot;,&quot;Tailwind CSS&quot;,&quot;MySQL&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Real-Time GIS Mapping &amp; AI Logistics Demand Forecasting&quot;})" 
+                                type="button"
+                                class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
+                            <i data-lucide="external-link" class="w-4 h-4"></i> Detail Project 3D
+                        </button>
                     </div>
 
                 </div>
-                                <div class="glass-panel rounded-3xl border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group "
+                                <div class="glass-panel rounded-3xl border-2 border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer "
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     
-                    <!-- Image Showcase Section -->
-                    <div class="">
+                    <div>
+                        <!-- Image Showcase -->
                         <div class="relative aspect-video w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
-                            <img src="http://127.0.0.1:8080/images/projects/bukan-cuma-nonton.png" alt="Bukan Cuma Nonton (Flixora)" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                            <img src="images/projects/bukan-cuma-nonton.png" alt="Bukan Cuma Nonton (Flixora)" class="w-full h-full object-cover object-top group-hover:scale-108 transition-transform duration-700">
 
                             <!-- Category Badge -->
                             <div class="absolute top-4 right-4">
-                                <span class="px-3.5 py-1.5 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[11px] font-bold uppercase tracking-wider shadow-lg">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
                                     Laravel
                                 </span>
                             </div>
 
                                                     </div>
-                    </div>
 
-                    <!-- Content Section -->
-                    <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6 ">
-                        <div class="space-y-4">
-                            <h3 class="text-xl sm:text-2xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
+                        <!-- Details Section -->
+                        <div class="p-6 space-y-4">
+                            <h3 class="text-xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
                                 Bukan Cuma Nonton (Flixora)
                             </h3>
-                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-sm leading-relaxed font-light">
+                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-sm leading-relaxed line-clamp-4 font-light">
                                 Platform katalog, pencarian, dan rekomendasi film modern dengan tampilan dark mode minimalist. Dilengkapi sistem pencarian cepat, rating interaktif, trailer viewer, dan detail rincian film.
                             </p>
 
                             <!-- Tech Stack Pills -->
-                            <div class="flex flex-wrap gap-2 pt-2">
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                            <div class="flex flex-wrap gap-1.5 pt-2">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     Laravel 10
                                 </span>
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     PHP 8.2
                                 </span>
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     Tailwind CSS
                                 </span>
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     Alpine.js
                                 </span>
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     REST API
                                 </span>
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     MySQL
                                 </span>
                                                             </div>
                         </div>
+                    </div>
 
-                        <div class="pt-4 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200">
-                            <button @click="openModal({&quot;id&quot;:&quot;bukan-cuma-nonton&quot;,&quot;title&quot;:&quot;Bukan Cuma Nonton (Flixora)&quot;,&quot;category&quot;:&quot;Laravel&quot;,&quot;category_label&quot;:&quot;Web App \/ Laravel&quot;,&quot;image&quot;:&quot;http:\/\/127.0.0.1:8080\/images\/projects\/bukan-cuma-nonton.png&quot;,&quot;description&quot;:&quot;Platform katalog, pencarian, dan rekomendasi film modern dengan tampilan dark mode minimalist. Dilengkapi sistem pencarian cepat, rating interaktif, trailer viewer, dan detail rincian film.&quot;,&quot;long_description&quot;:&quot;Aplikasi web \&quot;Bukan Cuma Nonton (Flixora)\&quot; dibangun untuk memberikan pengalaman navigasi sinematik yang mulus. Menggunakan arsitektur Laravel untuk pengolahan data backend, integrasi API eksternal (TMDB API) untuk metadata film real-time, serta komponen UI responsif dengan Tailwind CSS dan Alpine.js.&quot;,&quot;tech&quot;:[&quot;Laravel 10&quot;,&quot;PHP 8.2&quot;,&quot;Tailwind CSS&quot;,&quot;Alpine.js&quot;,&quot;REST API&quot;,&quot;MySQL&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Real-Time Movie Search &amp; Dynamic Trailer Player&quot;})" 
-                                    type="button"
-                                    class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
-                                <i data-lucide="external-link" class="w-4 h-4"></i> Detail Project 3D
-                            </button>
-                        </div>
+                    <!-- Action Button -->
+                    <div class="p-6 pt-0">
+                        <button @click="openModal({&quot;id&quot;:&quot;bukan-cuma-nonton&quot;,&quot;title&quot;:&quot;Bukan Cuma Nonton (Flixora)&quot;,&quot;category&quot;:&quot;Laravel&quot;,&quot;category_label&quot;:&quot;Web App \/ Laravel&quot;,&quot;image&quot;:&quot;images\/projects\/bukan-cuma-nonton.png&quot;,&quot;description&quot;:&quot;Platform katalog, pencarian, dan rekomendasi film modern dengan tampilan dark mode minimalist. Dilengkapi sistem pencarian cepat, rating interaktif, trailer viewer, dan detail rincian film.&quot;,&quot;long_description&quot;:&quot;Aplikasi web \&quot;Bukan Cuma Nonton (Flixora)\&quot; dibangun untuk memberikan pengalaman navigasi sinematik yang mulus. Menggunakan arsitektur Laravel untuk pengolahan data backend, integrasi API eksternal (TMDB API) untuk metadata film real-time, serta komponen UI responsif dengan Tailwind CSS dan Alpine.js.&quot;,&quot;tech&quot;:[&quot;Laravel 10&quot;,&quot;PHP 8.2&quot;,&quot;Tailwind CSS&quot;,&quot;Alpine.js&quot;,&quot;REST API&quot;,&quot;MySQL&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Real-Time Movie Search &amp; Dynamic Trailer Player&quot;})" 
+                                type="button"
+                                class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
+                            <i data-lucide="external-link" class="w-4 h-4"></i> Detail Project 3D
+                        </button>
                     </div>
 
                 </div>
-                                <div class="glass-panel rounded-3xl border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group "
+                                <div class="glass-panel rounded-3xl border-2 border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer "
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     
-                    <!-- Image Showcase Section -->
-                    <div class="">
+                    <div>
+                        <!-- Image Showcase -->
                         <div class="relative aspect-video w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
-                            <img src="http://127.0.0.1:8080/images/projects/palestine-hub.png" alt="Palestine Knowledge Hub" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                            <img src="images/projects/palestine-hub.png" alt="Palestine Knowledge Hub" class="w-full h-full object-cover object-top group-hover:scale-108 transition-transform duration-700">
 
                             <!-- Category Badge -->
                             <div class="absolute top-4 right-4">
-                                <span class="px-3.5 py-1.5 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[11px] font-bold uppercase tracking-wider shadow-lg">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
                                     Laravel
                                 </span>
                             </div>
 
                                                     </div>
-                    </div>
 
-                    <!-- Content Section -->
-                    <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6 ">
-                        <div class="space-y-4">
-                            <h3 class="text-xl sm:text-2xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
+                        <!-- Details Section -->
+                        <div class="p-6 space-y-4">
+                            <h3 class="text-xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
                                 Palestine Knowledge Hub
                             </h3>
-                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-sm leading-relaxed font-light">
+                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-sm leading-relaxed line-clamp-4 font-light">
                                 Portal edukasi &amp; berita terpadu yang mempublikasikan materi sejarah, artikel edukatif, peta berita interaktif, gallery multimedia, serta modul quiz interaktif.
                             </p>
 
                             <!-- Tech Stack Pills -->
-                            <div class="flex flex-wrap gap-2 pt-2">
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                            <div class="flex flex-wrap gap-1.5 pt-2">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     Laravel
                                 </span>
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     Blade Components
                                 </span>
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     Tailwind CSS
                                 </span>
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     MySQL
                                 </span>
-                                                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     REST API
                                 </span>
                                                             </div>
                         </div>
+                    </div>
 
-                        <div class="pt-4 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200">
-                            <button @click="openModal({&quot;id&quot;:&quot;palestine-hub&quot;,&quot;title&quot;:&quot;Palestine Knowledge Hub&quot;,&quot;category&quot;:&quot;Laravel&quot;,&quot;category_label&quot;:&quot;Educational &amp; Real-Time Portal&quot;,&quot;image&quot;:&quot;http:\/\/127.0.0.1:8080\/images\/projects\/palestine-hub.png&quot;,&quot;description&quot;:&quot;Portal edukasi &amp; berita terpadu yang mempublikasikan materi sejarah, artikel edukatif, peta berita interaktif, gallery multimedia, serta modul quiz interaktif.&quot;,&quot;long_description&quot;:&quot;Platform edukasi berbasis web yang dirancang khusus untuk mempublikasikan pengetahuan dan wawasan secara terstruktur. Fitur utama mencakup manajemen berita terintegrasi, resources repository, modul kuis interaktif, sitemap SEO otomatis, dan tampilan responsive.&quot;,&quot;tech&quot;:[&quot;Laravel&quot;,&quot;Blade Components&quot;,&quot;Tailwind CSS&quot;,&quot;MySQL&quot;,&quot;REST API&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Interactive Quizzes &amp; Real-Time News Updates&quot;})" 
-                                    type="button"
-                                    class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
-                                <i data-lucide="external-link" class="w-4 h-4"></i> Detail Project 3D
-                            </button>
-                        </div>
+                    <!-- Action Button -->
+                    <div class="p-6 pt-0">
+                        <button @click="openModal({&quot;id&quot;:&quot;palestine-hub&quot;,&quot;title&quot;:&quot;Palestine Knowledge Hub&quot;,&quot;category&quot;:&quot;Laravel&quot;,&quot;category_label&quot;:&quot;Educational &amp; Real-Time Portal&quot;,&quot;image&quot;:&quot;images\/projects\/palestine-hub.png&quot;,&quot;description&quot;:&quot;Portal edukasi &amp; berita terpadu yang mempublikasikan materi sejarah, artikel edukatif, peta berita interaktif, gallery multimedia, serta modul quiz interaktif.&quot;,&quot;long_description&quot;:&quot;Platform edukasi berbasis web yang dirancang khusus untuk mempublikasikan pengetahuan dan wawasan secara terstruktur. Fitur utama mencakup manajemen berita terintegrasi, resources repository, modul kuis interaktif, sitemap SEO otomatis, dan tampilan responsive.&quot;,&quot;tech&quot;:[&quot;Laravel&quot;,&quot;Blade Components&quot;,&quot;Tailwind CSS&quot;,&quot;MySQL&quot;,&quot;REST API&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Interactive Quizzes &amp; Real-Time News Updates&quot;})" 
+                                type="button"
+                                class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
+                            <i data-lucide="external-link" class="w-4 h-4"></i> Detail Project 3D
+                        </button>
                     </div>
 
                 </div>
@@ -1287,7 +1119,7 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div class="lg:col-span-5 glass-panel rounded-3xl p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 space-y-6 tilt-card"
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 space-y-6 tilt-card cursor-pointer"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     <h3 class="text-xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 flex items-center gap-2">
@@ -1341,7 +1173,7 @@
                 </div>
 
                 <!-- AJAX Contact Form -->
-                <div class="lg:col-span-7 glass-panel rounded-3xl p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card"
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card cursor-pointer"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     <form @submit="submitContact($event)" class="space-y-5">
@@ -1461,92 +1293,115 @@
 </footer>
     </div>
 
-    <!-- 3D Particle Canvas & Icon Initializers -->
+    <!-- Three.js 3D WebGL Engine Initialization -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
 
-            // 3D Canvas Interactive Node Constellation
-            const canvas = document.getElementById('canvas3d');
-            if (canvas) {
-                const ctx = canvas.getContext('2d');
-                let width = canvas.width = window.innerWidth;
-                let height = canvas.height = window.innerHeight;
+            // Three.js 3D WebGL Scene Setup
+            const canvas = document.getElementById('webgl3d');
+            if (canvas && typeof THREE !== 'undefined') {
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                camera.position.z = 30;
 
-                window.addEventListener('resize', () => {
-                    width = canvas.width = window.innerWidth;
-                    height = canvas.height = window.innerHeight;
+                const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+                // 3D Geometry Objects: Floating Wireframe Shapes
+                const geometries = [
+                    new THREE.IcosahedronGeometry(4, 1),
+                    new THREE.TorusGeometry(3.5, 0.8, 16, 100),
+                    new THREE.OctahedronGeometry(3, 0),
+                    new THREE.TorusKnotGeometry(2.5, 0.6, 64, 16)
+                ];
+
+                const materials = [
+                    new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.35 }),
+                    new THREE.MeshBasicMaterial({ color: 0x818cf8, wireframe: true, transparent: true, opacity: 0.3 }),
+                    new THREE.MeshBasicMaterial({ color: 0x34d399, wireframe: true, transparent: true, opacity: 0.35 }),
+                    new THREE.MeshBasicMaterial({ color: 0xc084fc, wireframe: true, transparent: true, opacity: 0.3 })
+                ];
+
+                const meshes = [];
+                const positions = [
+                    { x: -18, y: 10, z: -10 },
+                    { x: 18, y: -8, z: -5 },
+                    { x: -15, y: -12, z: -12 },
+                    { x: 16, y: 14, z: -8 }
+                ];
+
+                for (let i = 0; i < 4; i++) {
+                    const mesh = new THREE.Mesh(geometries[i], materials[i]);
+                    mesh.position.set(positions[i].x, positions[i].y, positions[i].z);
+                    scene.add(mesh);
+                    meshes.push(mesh);
+                }
+
+                // 3D Particles Field
+                const particlesGeometry = new THREE.BufferGeometry();
+                const particlesCount = 250;
+                const posArray = new Float32Array(particlesCount * 3);
+
+                for (let i = 0; i < particlesCount * 3; i++) {
+                    posArray[i] = (Math.random() - 0.5) * 80;
+                }
+
+                particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+                const particlesMaterial = new THREE.PointsMaterial({
+                    size: 0.25,
+                    color: 0x38bdf8,
+                    transparent: true,
+                    opacity: 0.7
                 });
+                const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+                scene.add(particlesMesh);
 
-                const particles = [];
-                const particleCount = Math.min(Math.floor(width / 25), 60);
-
-                let mouseX = width / 2;
-                let mouseY = height / 2;
+                // Mouse Parallax Interaction
+                let targetX = 0;
+                let targetY = 0;
+                let mouseX = 0;
+                let mouseY = 0;
 
                 window.addEventListener('mousemove', (e) => {
-                    mouseX = e.clientX;
-                    mouseY = e.clientY;
+                    mouseX = (e.clientX - window.innerWidth / 2) * 0.02;
+                    mouseY = (e.clientY - window.innerHeight / 2) * 0.02;
                 });
 
-                for (let i = 0; i < particleCount; i++) {
-                    particles.push({
-                        x: Math.random() * width,
-                        y: Math.random() * height,
-                        z: Math.random() * 2 + 0.5,
-                        radius: Math.random() * 1.8 + 1,
-                        vx: (Math.random() - 0.5) * 0.4,
-                        vy: (Math.random() - 0.5) * 0.4,
-                        color: ['#38bdf8', '#818cf8', '#34d399', '#c084fc'][Math.floor(Math.random() * 4)]
-                    });
-                }
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                });
 
-                function animate() {
-                    ctx.clearRect(0, 0, width, height);
+                // Animation Loop
+                function animate3D() {
+                    requestAnimationFrame(animate3D);
 
-                    particles.forEach((p, index) => {
-                        p.x += p.vx;
-                        p.y += p.vy;
+                    targetX += (mouseX - targetX) * 0.05;
+                    targetY += (mouseY - targetY) * 0.05;
 
-                        if (p.x < 0 || p.x > width) p.vx *= -1;
-                        if (p.y < 0 || p.y > height) p.vy *= -1;
+                    camera.position.x = targetX * 0.5;
+                    camera.position.y = -targetY * 0.5;
+                    camera.lookAt(scene.position);
 
-                        // Mouse Parallax Influence
-                        const dx = mouseX - p.x;
-                        const dy = mouseY - p.y;
-                        const dist = Math.sqrt(dx * dx + dy * dy);
-
-                        ctx.beginPath();
-                        ctx.arc(p.x, p.y, p.radius * p.z, 0, Math.PI * 2);
-                        ctx.fillStyle = p.color;
-                        ctx.globalAlpha = Math.min(0.6, p.z / 2);
-                        ctx.fill();
-
-                        // Connect close particles with 3D lines
-                        for (let j = index + 1; j < particles.length; j++) {
-                            const p2 = particles[j];
-                            const pdx = p.x - p2.x;
-                            const pdy = p.y - p2.y;
-                            const pdist = Math.sqrt(pdx * pdx + pdy * pdy);
-
-                            if (pdist < 130) {
-                                ctx.beginPath();
-                                ctx.moveTo(p.x, p.y);
-                                ctx.lineTo(p2.x, p2.y);
-                                ctx.strokeStyle = p.color;
-                                ctx.globalAlpha = (1 - pdist / 130) * 0.25;
-                                ctx.lineWidth = 0.8;
-                                ctx.stroke();
-                            }
-                        }
+                    meshes.forEach((mesh, idx) => {
+                        mesh.rotation.x += 0.005 * (idx % 2 === 0 ? 1 : -1);
+                        mesh.rotation.y += 0.008 * (idx % 2 === 0 ? -1 : 1);
+                        mesh.position.y += Math.sin(Date.now() * 0.001 + idx) * 0.02;
                     });
 
-                    requestAnimationFrame(animate);
+                    particlesMesh.rotation.y += 0.001;
+                    particlesMesh.rotation.x += 0.0005;
+
+                    renderer.render(scene, camera);
                 }
-                animate();
+                animate3D();
             }
         });
     </script>
 </body>
 </html>
+
 

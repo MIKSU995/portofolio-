@@ -49,7 +49,7 @@
         type();
     },
     
-    // 3D Card Tilt Handler
+    // Enhanced 3D Card Tilt Handler
     handleTilt(e) {
         const card = e.currentTarget;
         const rect = card.getBoundingClientRect();
@@ -58,10 +58,10 @@
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
         
-        const rotateX = ((y - centerY) / centerY) * -10;
-        const rotateY = ((x - centerX) / centerX) * 10;
+        const rotateX = ((y - centerY) / centerY) * -15;
+        const rotateY = ((x - centerX) / centerX) * 15;
         
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
         card.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
         card.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
     },
@@ -120,11 +120,12 @@
                 
                 <!-- Left Hero Text Content -->
                 <div class="lg:col-span-7 space-y-6 text-left">
-                    <!-- Status Badge -->
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-950/70 dark:bg-cyan-950/70 html:not(.dark):bg-cyan-100/90 border border-cyan-500/40 text-cyan-300 dark:text-cyan-300 html:not(.dark):text-cyan-800 text-xs font-mono tracking-wide shadow-lg shadow-cyan-500/20">
-                        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
-                        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 absolute"></span>
-                        <span class="pl-4 font-semibold">{{ $profile['status'] }}</span>
+                    
+                    <!-- 3D Environment Indicator Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-cyan-950/80 dark:bg-cyan-950/80 html:not(.dark):bg-cyan-100/90 border border-cyan-400/50 text-cyan-300 dark:text-cyan-300 html:not(.dark):text-cyan-800 text-xs font-mono tracking-wide shadow-xl shadow-cyan-500/25 backdrop-blur-md">
+                        <i data-lucide="box" class="w-4 h-4 text-cyan-400 animate-spin" style="animation-duration: 8s;"></i>
+                        <span class="font-bold uppercase tracking-wider">Interactive 3D Web Environment</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                     </div>
 
                     <!-- Main Name Heading -->
@@ -136,7 +137,7 @@
                     <!-- Typewriter Dynamic Role -->
                     <div class="h-9 flex items-center font-mono text-lg sm:text-2xl text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                         <span class="text-cyan-400 font-bold mr-2">&gt;</span>
-                        <span x-text="currentRole" class="text-slate-100 dark:text-slate-100 html:not(.dark):text-slate-900 font-semibold"></span>
+                        <span x-text="currentRole" class="text-slate-100 dark:text-slate-100 html:not(.dark):text-slate-900 font-bold"></span>
                         <span class="w-2.5 h-7 bg-cyan-400 inline-block ml-1 animate-pulse"></span>
                     </div>
 
@@ -147,15 +148,15 @@
 
                     <!-- CTA Action Buttons -->
                     <div class="pt-4 flex flex-wrap items-center gap-4">
-                        <a href="#projects" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-violet-600 text-white font-bold text-sm shadow-2xl shadow-cyan-500/30 hover:shadow-cyan-500/50 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3 group">
-                            <i data-lucide="folder-git-2" class="w-5 h-5 group-hover:rotate-12 transition-transform"></i> Lihat Portofolio 3D
+                        <a href="#projects" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-violet-600 text-white font-extrabold text-sm shadow-2xl shadow-cyan-500/40 hover:shadow-cyan-500/60 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3 group">
+                            <i data-lucide="layers" class="w-5 h-5 group-hover:rotate-45 transition-transform"></i> Jelajahi Project 3D (3 Project)
                         </a>
                         <a href="#contact" class="px-8 py-4 rounded-2xl glass-panel text-slate-100 dark:text-slate-100 html:not(.dark):text-slate-800 font-bold text-sm hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3">
                             <i data-lucide="mail" class="w-5 h-5 text-cyan-400"></i> Hubungi Saya
                         </a>
                     </div>
 
-                    <!-- Direct GitHub & Contact Profile Badge -->
+                    <!-- Direct GitHub Profile Badge -->
                     <div class="pt-4 flex items-center gap-4 text-xs font-mono">
                         <a href="https://github.com/MIKSU995/portofolio-" target="_blank" class="px-4 py-2.5 rounded-xl bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-700/80 dark:border-slate-700/80 html:not(.dark):border-slate-300 text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 hover:text-cyan-400 dark:hover:text-cyan-400 hover:border-cyan-500/50 transition-all duration-300 flex items-center gap-2.5 font-medium">
                             <svg class="w-4 h-4 fill-current text-cyan-400" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -169,39 +170,39 @@
                     </div>
                 </div>
 
-                <!-- Right Hero Image Card (3D Tilt Card) -->
+                <!-- Right Hero Image Card (Exaggerated 3D Tilt Card) -->
                 <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative group w-full max-w-md tilt-card rounded-3xl"
+                    <div class="relative group w-full max-w-md tilt-card rounded-3xl cursor-pointer"
                          @mousemove="handleTilt($event)" 
                          @mouseleave="resetTilt($event)">
                         
                         <!-- Glowing Neon Aura -->
-                        <div class="absolute -inset-2 bg-gradient-to-r from-cyan-500 via-indigo-500 to-emerald-500 rounded-3xl blur-2xl opacity-50 group-hover:opacity-85 transition duration-500 animate-pulse-glow-3d"></div>
+                        <div class="absolute -inset-3 bg-gradient-to-r from-cyan-500 via-indigo-500 to-emerald-500 rounded-3xl blur-2xl opacity-60 group-hover:opacity-100 transition duration-500 animate-pulse-glow-3d"></div>
                         
                         <!-- 3D Spatial Frame -->
-                        <div class="relative glass-panel rounded-3xl p-4 border border-cyan-500/30 overflow-hidden shadow-2xl preserve-3d">
+                        <div class="relative glass-panel rounded-3xl p-4 border-2 border-cyan-400/40 overflow-hidden shadow-2xl preserve-3d">
                             <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-slate-950">
                                 <img src="{{ $profile['profile_image'] }}" 
                                      alt="{{ $profile['name'] }}" 
                                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out">
                                 
-                                <div class="absolute inset-0 bg-gradient-to-t from-[#040711] via-transparent to-transparent opacity-85"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#030712] via-transparent to-transparent opacity-85"></div>
 
                                 <!-- Floating 3D Badge Top -->
-                                <div class="absolute top-4 right-4 glass-panel px-3.5 py-1.5 rounded-xl border border-white/20 flex items-center gap-2 backdrop-blur-md shadow-lg translate-z-20">
+                                <div class="absolute top-4 right-4 glass-panel px-3.5 py-1.5 rounded-xl border border-cyan-400/40 flex items-center gap-2 backdrop-blur-md shadow-2xl translate-z-30">
                                     <i data-lucide="shield-check" class="w-4 h-4 text-cyan-400"></i>
-                                    <span class="text-[11px] font-mono font-bold text-slate-100">Verified Dev</span>
+                                    <span class="text-[11px] font-mono font-bold text-slate-100">3D Interactive UI</span>
                                 </div>
 
                                 <!-- Floating 3D Badge Bottom -->
-                                <div class="absolute bottom-4 left-4 right-4 glass-panel p-4 rounded-xl border border-white/20 backdrop-blur-md translate-z-30">
+                                <div class="absolute bottom-4 left-4 right-4 glass-panel p-4 rounded-xl border border-cyan-400/40 backdrop-blur-md translate-z-30 shadow-2xl">
                                     <div class="flex items-center justify-between">
                                         <div>
                                             <h3 class="text-sm font-extrabold text-white">{{ $profile['name'] }}</h3>
                                             <p class="text-[11px] text-cyan-400 font-mono">Sekjen UKM LDK IKMI &bull; S1 Informatika</p>
                                         </div>
-                                        <div class="w-9 h-9 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 shadow-md">
-                                            <i data-lucide="cpu" class="w-4 h-4"></i>
+                                        <div class="w-9 h-9 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 shadow-lg">
+                                            <i data-lucide="box" class="w-5 h-5"></i>
                                         </div>
                                     </div>
                                 </div>
@@ -215,11 +216,11 @@
     </section>
 
     <!-- STATS METRICS COUNTER SECTION -->
-    <section class="py-12 border-y border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 bg-[#070b18]/90 dark:bg-[#070b18]/90 html:not(.dark):bg-slate-100/90 backdrop-blur-md">
+    <section class="py-12 border-y border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 bg-[#060c1d]/95 dark:bg-[#060c1d]/95 html:not(.dark):bg-slate-100/90 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
                 @foreach($stats as $stat)
-                <div class="p-6 rounded-2xl glass-panel border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card"
+                <div class="p-6 rounded-2xl glass-panel border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card cursor-pointer"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     <div class="text-3xl sm:text-4xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 font-mono flex items-center justify-center gap-1">
@@ -248,7 +249,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                 <!-- Bio Card -->
-                <div class="lg:col-span-7 glass-panel rounded-3xl p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 flex flex-col justify-between space-y-6 tilt-card"
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 flex flex-col justify-between space-y-6 tilt-card cursor-pointer"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     <div class="space-y-4">
@@ -284,7 +285,7 @@
                 </div>
 
                 <!-- Personal Info Card -->
-                <div class="lg:col-span-5 glass-panel rounded-3xl p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 flex flex-col justify-between space-y-6 tilt-card"
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 flex flex-col justify-between space-y-6 tilt-card cursor-pointer"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     <h3 class="text-xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 flex items-center gap-2">
@@ -325,7 +326,7 @@
     </section>
 
     <!-- SKILLS SECTION -->
-    <section id="skills" class="py-24 bg-[#060a15]/90 dark:bg-[#060a15]/90 html:not(.dark):bg-slate-100/70 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 relative">
+    <section id="skills" class="py-24 bg-[#060c1d]/90 dark:bg-[#060c1d]/90 html:not(.dark):bg-slate-100/70 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-white border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 text-indigo-400 font-mono text-xs uppercase tracking-wider shadow-md">
@@ -339,7 +340,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 @foreach($skills as $category => $items)
-                <div class="glass-panel rounded-3xl p-6 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 space-y-6 tilt-card"
+                <div class="glass-panel rounded-3xl p-6 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 space-y-6 tilt-card cursor-pointer"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     <div class="flex items-center gap-3 pb-4 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
@@ -377,143 +378,77 @@
         </div>
     </section>
 
-    <!-- EXPERIENCE SECTION -->
-    <section id="experience" class="py-24 relative">
+    <!-- FEATURED PROJECTS SECTION (ALL 3 PROJECTS DISPLAYED IN 3D CARDS) -->
+    <section id="projects" class="py-24 bg-[#060c1d]/95 dark:bg-[#060c1d]/95 html:not(.dark):bg-slate-100/70 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-white border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 text-violet-400 font-mono text-xs uppercase tracking-wider shadow-md">
-                    <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Milestone & Track Record
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-white border border-cyan-500/40 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider shadow-lg">
+                    <i data-lucide="layers" class="w-4 h-4 text-emerald-400"></i> 3 Major Featured Projects
                 </div>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 tracking-tight">
-                    Pengalaman & <span class="text-gradient">Organisasi</span>
-                </h2>
-                <div class="w-20 h-1 bg-gradient-to-r from-violet-500 to-indigo-500 mx-auto rounded-full"></div>
-            </div>
-
-            <div class="max-w-4xl mx-auto relative pl-6 sm:pl-8 border-l-2 border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 space-y-12">
-                @foreach($experiences as $exp)
-                <div class="relative group">
-                    <div class="absolute -left-[31px] sm:-left-[39px] top-2 w-6 h-6 rounded-full bg-[#040711] dark:bg-[#040711] html:not(.dark):bg-white border-2 border-cyan-400 group-hover:bg-cyan-400 group-hover:border-cyan-300 transition-all duration-300 flex items-center justify-center shadow-lg shadow-cyan-500/50">
-                        <div class="w-2 h-2 rounded-full bg-cyan-400 group-hover:bg-[#040711]"></div>
-                    </div>
-
-                    <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card space-y-4"
-                         @mousemove="handleTilt($event)" 
-                         @mouseleave="resetTilt($event)">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 pb-4">
-                            <div>
-                                <h3 class="text-xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors">
-                                    {{ $exp['role'] }}
-                                </h3>
-                                <p class="text-sm text-indigo-400 font-semibold flex items-center gap-1.5 mt-0.5">
-                                    <i data-lucide="building" class="w-3.5 h-3.5"></i> {{ $exp['organization'] }}
-                                </p>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="px-3.5 py-1 rounded-full bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 font-mono text-xs">
-                                    {{ $exp['period'] }}
-                                </span>
-                                <span class="px-3.5 py-1 rounded-full bg-cyan-950/70 dark:bg-cyan-950/70 html:not(.dark):bg-cyan-100 text-cyan-400 dark:text-cyan-400 html:not(.dark):text-cyan-800 text-xs font-semibold">
-                                    {{ $exp['type'] }}
-                                </span>
-                            </div>
-                        </div>
-
-                        <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-sm leading-relaxed font-light">
-                            {{ $exp['description'] }}
-                        </p>
-
-                        <div class="pt-2">
-                            <h4 class="text-xs font-mono font-semibold text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500 uppercase tracking-wider mb-2.5">Poin Utama Tanggung Jawab:</h4>
-                            <ul class="space-y-2">
-                                @foreach($exp['highlights'] as $highlight)
-                                <li class="text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 flex items-start gap-2.5">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                                    <span>{{ $highlight }}</span>
-                                </li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    <!-- FEATURED PROJECTS SECTION (3D SHOWCASE) -->
-    <section id="projects" class="py-24 bg-[#060a15]/90 dark:bg-[#060a15]/90 html:not(.dark):bg-slate-100/70 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-white border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 text-emerald-400 font-mono text-xs uppercase tracking-wider shadow-md">
-                    <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> Featured 3D Portfolio
-                </div>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 tracking-tight">
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 tracking-tight">
                     Project Utama & <span class="text-gradient-emerald">Aplikasi Web</span>
                 </h2>
-                <p class="text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-600 text-sm max-w-xl mx-auto">
-                    Koleksi aplikasi web end-to-end yang dibangun menggunakan Laravel, GIS real-time, arsitektur database relasional, dan integrasi API.
+                <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-light">
+                    Koleksi 3 aplikasi web unggulan yang dibangun menggunakan Laravel, pemetaan GIS real-time, arsitektur database relasional MySQL, dan integrasi API.
                 </p>
-                <div class="w-20 h-1 bg-gradient-to-r from-emerald-500 to-cyan-500 mx-auto rounded-full"></div>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-emerald-500 via-cyan-500 to-indigo-500 mx-auto rounded-full"></div>
             </div>
 
-            <!-- Project Cards Layout -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+            <!-- Project Cards Grid (3 Projects) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
                 @foreach($projects as $index => $project)
-                <div class="glass-panel rounded-3xl border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group @if($index == 0) lg:col-span-3 lg:grid lg:grid-cols-12 lg:gap-8 border-cyan-500/40 shadow-2xl shadow-cyan-500/10 @endif"
+                <div class="glass-panel rounded-3xl border-2 border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer @if($index == 0) border-cyan-400/50 shadow-2xl shadow-cyan-500/20 @endif"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     
-                    <!-- Image Showcase Section -->
-                    <div class="@if($index == 0) lg:col-span-7 @endif">
+                    <div>
+                        <!-- Image Showcase -->
                         <div class="relative aspect-video w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
-                            <img src="{{ $project['image'] }}" alt="{{ $project['title'] }}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                            <img src="{{ $project['image'] }}" alt="{{ $project['title'] }}" class="w-full h-full object-cover object-top group-hover:scale-108 transition-transform duration-700">
 
                             <!-- Category Badge -->
                             <div class="absolute top-4 right-4">
-                                <span class="px-3.5 py-1.5 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[11px] font-bold uppercase tracking-wider shadow-lg">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
                                     {{ $project['category'] }}
                                 </span>
                             </div>
 
                             @if($index == 0)
-                            <!-- Special Badge for Flagship GIS Project -->
                             <div class="absolute top-4 left-4">
-                                <span class="px-3.5 py-1.5 rounded-full bg-emerald-950/90 backdrop-blur-md border border-emerald-500/50 text-emerald-400 font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-lg">
-                                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Flagship GIS Project
+                                <span class="px-3 py-1 rounded-full bg-emerald-950/90 backdrop-blur-md border border-emerald-500/60 text-emerald-300 font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-lg">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-400"></i> Project Terbaru (GIS)
                                 </span>
                             </div>
                             @endif
                         </div>
-                    </div>
 
-                    <!-- Content Section -->
-                    <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6 @if($index == 0) lg:col-span-5 @endif">
-                        <div class="space-y-4">
-                            <h3 class="text-xl sm:text-2xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
+                        <!-- Details Section -->
+                        <div class="p-6 space-y-4">
+                            <h3 class="text-xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
                                 {{ $project['title'] }}
                             </h3>
-                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-sm leading-relaxed font-light">
+                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-sm leading-relaxed line-clamp-4 font-light">
                                 {{ $project['description'] }}
                             </p>
 
                             <!-- Tech Stack Pills -->
-                            <div class="flex flex-wrap gap-2 pt-2">
+                            <div class="flex flex-wrap gap-1.5 pt-2">
                                 @foreach($project['tech'] as $tech)
-                                <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
                                     {{ $tech }}
                                 </span>
                                 @endforeach
                             </div>
                         </div>
+                    </div>
 
-                        <div class="pt-4 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200">
-                            <button @click="openModal({{ json_encode($project) }})" 
-                                    type="button"
-                                    class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
-                                <i data-lucide="external-link" class="w-4 h-4"></i> Detail Project 3D
-                            </button>
-                        </div>
+                    <!-- Action Button -->
+                    <div class="p-6 pt-0">
+                        <button @click="openModal({{ json_encode($project) }})" 
+                                type="button"
+                                class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
+                            <i data-lucide="external-link" class="w-4 h-4"></i> Detail Project 3D
+                        </button>
                     </div>
 
                 </div>
@@ -603,7 +538,7 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div class="lg:col-span-5 glass-panel rounded-3xl p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 space-y-6 tilt-card"
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 space-y-6 tilt-card cursor-pointer"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     <h3 class="text-xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 flex items-center gap-2">
@@ -657,7 +592,7 @@
                 </div>
 
                 <!-- AJAX Contact Form -->
-                <div class="lg:col-span-7 glass-panel rounded-3xl p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card"
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 tilt-card cursor-pointer"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     <form @submit="submitContact($event)" class="space-y-5">
