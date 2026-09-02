@@ -20,7 +20,7 @@ class PortfolioController extends Controller
             'github' => 'https://github.com/MIKSU995/portofolio-',
             'whatsapp' => 'https://wa.me/6285283905537',
             'status' => 'Open for Junior Developer & Internship Opportunities',
-            'roles' => ['Junior Web Developer', 'Informatics Student', 'Laravel Enthusiast', 'Organization Leader']
+            'roles' => ['Junior Web Developer', 'Informatics Student', 'GIS & Web Developer', 'Organization Leader']
         ];
 
         $stats = [
@@ -83,7 +83,7 @@ class PortfolioController extends Controller
                 'organization' => 'Freelance & Academic Projects',
                 'period' => '2023 - Sekarang',
                 'type' => 'Pengembangan Software',
-                'description' => 'Mengembangkan aplikasi web interaktif berbasis Laravel. Berfokus pada arsitektur kode yang rapi, performa responsif, integrasi GIS & database MySQL, serta pemecahan masalah teknis.',
+                'description' => 'Mengembangkan aplikasi web interaktif. Berfokus pada arsitektur kode yang rapi, performa responsif, integrasi GIS & database MySQL, serta pemecahan masalah teknis.',
                 'highlights' => [
                     'Membangun System Command Center Tanggap Bencana Berbasis GIS & Real-Time Logistics Matching',
                     'Membangun platform portal streaming & rekomendasi film "Bukan Cuma Nonton (Flixora)"',
@@ -96,12 +96,12 @@ class PortfolioController extends Controller
             [
                 'id' => 'disaster-response-gis',
                 'title' => 'System Command Center Tanggap Bencana Berbasis GIS & Real-Time Logistics Matching',
-                'category' => 'Laravel / GIS / AI',
+                'category' => 'GIS / AI / Web App',
                 'category_label' => 'Command Center & GIS Logistics',
                 'image' => asset('images/projects/disaster-response.png'),
                 'description' => 'Aplikasi web Command Center tanggap bencana end-to-end yang mengintegrasikan pemetaan wilayah GIS secara real-time, alokasi otomatis bantuan logistik (Auto-Matching Engine), serta sistem peringatan dini (Early Warning System). Sistem ini dirancang untuk mempercepat distribusi bantuan posko dan mempermudah pemantauan darurat dari satu dashboard terpadu.',
                 'long_description' => 'Command Center Tanggap Bencana Berbasis GIS & Real-Time Logistics Matching dirancang sebagai solusi penanggulangan bencana skala besar. Fitur unggulan meliputi pemetaan wilayah darurat berbasis GIS, algoritma Auto-Matching Engine untuk alokasi logistik otomatis dari donatur ke posko kritis, integrasi sistem peringatan dini BMKG (Early Warning System), Demand Forecasting 7-Hari berbasis AI Predictor, Fleet Tracking bantuan, serta portal crowdsourcing laporan kerusakan warga.',
-                'tech' => ['Laravel', 'GIS Pemetaan', 'Auto-Matching Engine', 'AI Demand Forecasting', 'BMKG EWS API', 'Tailwind CSS', 'MySQL'],
+                'tech' => ['GIS Pemetaan', 'Auto-Matching Engine', 'AI Demand Forecasting', 'BMKG EWS API', 'PHP / JavaScript', 'Tailwind CSS', 'MySQL'],
                 'demo_url' => '#',
                 'github_url' => 'https://github.com/MIKSU995/portofolio-',
                 'featured' => true,
