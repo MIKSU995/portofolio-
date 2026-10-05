@@ -125,7 +125,7 @@
                     <!-- 3D Environment Indicator Badge -->
                     <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-cyan-950/80 dark:bg-cyan-950/80 html:not(.dark):bg-cyan-100/90 border border-cyan-400/50 text-cyan-300 dark:text-cyan-300 html:not(.dark):text-cyan-800 text-xs font-mono tracking-wide shadow-xl shadow-cyan-500/25 backdrop-blur-md">
                         <i data-lucide="box" class="w-4 h-4 text-cyan-400 animate-spin" style="animation-duration: 8s;"></i>
-                        <span class="font-bold uppercase tracking-wider">Interactive 3D Web Environment</span>
+                        <span class="font-bold uppercase tracking-wider">3D WEB PORTOFOLIO</span>
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                     </div>
 
@@ -150,7 +150,7 @@
                     <!-- CTA Action Buttons -->
                     <div class="pt-4 flex flex-wrap items-center gap-4">
                         <a href="#projects" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-violet-600 text-white font-extrabold text-sm shadow-2xl shadow-cyan-500/40 hover:shadow-cyan-500/60 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3 group">
-                            <i data-lucide="layers" class="w-5 h-5 group-hover:rotate-45 transition-transform"></i> Jelajahi Project 3D (3 Project)
+                            <i data-lucide="layers" class="w-5 h-5 group-hover:rotate-45 transition-transform"></i> Jelajahi Project
                         </a>
                         <a href="#contact" class="px-8 py-4 rounded-2xl glass-panel text-slate-100 dark:text-slate-100 html:not(.dark):text-slate-800 font-bold text-sm hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3">
                             <i data-lucide="mail" class="w-5 h-5 text-cyan-400"></i> Hubungi Saya
@@ -200,7 +200,7 @@
                                     <div class="flex items-center justify-between">
                                         <div>
                                             <h3 class="text-sm font-extrabold text-white">{{ $profile['name'] }}</h3>
-                                            <p class="text-[11px] text-cyan-400 font-mono">Sekjen UKM LDK IKMI &bull; S1 Informatika</p>
+                                            <p class="text-[11px] text-cyan-400 font-mono">Seketaris Umum UKM LDK IKMI &bull; S1 Informatika</p>
                                         </div>
                                         <div class="w-9 h-9 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 shadow-lg">
                                             <i data-lucide="box" class="w-5 h-5"></i>
