@@ -261,7 +261,7 @@
                             Saya adalah Mahasiswa S1 Teknik Informatika yang berfokus pada penguasaan ekosistem pengembangan web modern, sistem informasi GIS real-time, dan arsitektur database relasional. Sebagai seorang Junior Web Developer, saya terbiasa membangun solusi web yang tidak hanya estetik namun juga andal secara teknis.
                         </p>
                         <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 leading-relaxed text-sm sm:text-base font-light">
-                            Selain aktif dalam pengembangan software, saya memegang amanah kepemimpinan sebagai <strong class="text-cyan-400 font-semibold">Sekretaris Jenderal</strong> dan mantan <strong class="text-indigo-400 font-semibold">Wakil Kepala Divisi Syiar UKM LDK IKMI</strong>. Pengalaman ini menggembleng ketelitian administrasi, manajemen tim, dan komunikasi pemangku kepentingan.
+                            Selain aktif dalam pengembangan software, saya memegang amanah kepemimpinan sebagai <strong class="text-cyan-400 font-semibold">Sekretaris Umum</strong> dan mantan <strong class="text-indigo-400 font-semibold">Wakil Kepala Divisi Syiar UKM LDK IKMI</strong>. Pengalaman ini menggembleng ketelitian administrasi, manajemen tim, dan komunikasi pemangku kepentingan.
                         </p>
                     </div>
 

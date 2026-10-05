@@ -12,7 +12,7 @@ class PortfolioController extends Controller
             'name' => 'Fahmi Hartanto',
             'title' => 'Mahasiswa S1 Teknik Informatika | Junior Web Developer',
             'tagline' => 'Building Sleek, High-Performance Web Applications & Relational Systems',
-            'bio' => 'Mahasiswa S1 Teknik Informatika dengan pengalaman sebagai Junior Developer dan minat pada pengembangan aplikasi web. Memiliki pengalaman dalam membangun project menggunakan framework pemrograman, mengelola database, serta mengimplementasikan fitur dan menyelesaikan masalah teknis. Aktif dalam organisasi dan memiliki pengalaman kepemimpinan, administrasi, serta koordinasi sebagai Sekretaris Jenderal dan Wakil Kepala Divisi Syiar UKM LDK IKMI. Memiliki kemampuan problem solving, komunikasi, kerja tim, dan kemauan untuk terus berkembang di bidang teknologi.',
+            'bio' => 'Mahasiswa S1 Teknik Informatika dengan pengalaman sebagai Junior Developer dan minat pada pengembangan aplikasi web. Memiliki pengalaman dalam membangun project menggunakan framework pemrograman, mengelola database, serta mengimplementasikan fitur dan menyelesaikan masalah teknis. Aktif dalam organisasi dan memiliki pengalaman kepemimpinan, administrasi, serta koordinasi sebagai Sekretaris Umum dan Wakil Kepala Divisi Syiar UKM LDK IKMI. Memiliki kemampuan problem solving, komunikasi, kerja tim, dan kemauan untuk terus berkembang di bidang teknologi.',
             'profile_image' => asset('images/profile.jpg'),
             'location' => 'Bekasi Utara, Indonesia',
             'email' => 'fahmihartanto@gmail.com',
@@ -55,7 +55,7 @@ class PortfolioController extends Controller
 
         $experiences = [
             [
-                'role' => 'Sekretaris Jenderal',
+                'role' => 'Sekretaris Umum',
                 'organization' => 'UKM LDK IKMI',
                 'period' => '2024 - Sekarang',
                 'type' => 'Kepemimpinan & Administrasi',
