@@ -9,6 +9,7 @@
     contactSubmitting: false,
     contactSuccess: false,
     contactMessage: '',
+    projectFilter: 'all',
     
     // Typewriter State
     roles: {{ json_encode($profile['roles']) }},
@@ -378,6 +379,91 @@
         </div>
     </section>
 
+    <!-- EXPERIENCE & LEADERSHIP SECTION -->
+    <section id="experience" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-white border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 text-violet-400 font-mono text-xs uppercase tracking-wider shadow-md">
+                    <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Track Record & Kepemimpinan
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 tracking-tight">
+                    Pengalaman & <span class="text-gradient">Organisasi</span>
+                </h2>
+                <p class="text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-600 text-sm max-w-xl mx-auto">
+                    Kombinasi pengalaman kepemimpinan organisasi, manajemen administrasi strategis, dan rekam jejak pengembangan software.
+                </p>
+                <div class="w-20 h-1 bg-gradient-to-r from-violet-500 to-indigo-500 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Experience Vertical Timeline -->
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Center Glowing Timeline Line -->
+                <div class="hidden md:block absolute left-1/2 top-4 bottom-4 w-1 -translate-x-1/2 bg-gradient-to-b from-cyan-500 via-indigo-500 to-violet-600 rounded-full opacity-40"></div>
+
+                <div class="space-y-10">
+                    @foreach($experiences as $index => $exp)
+                    <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                        
+                        <!-- Timeline Node Circle -->
+                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-10 h-10 rounded-2xl bg-slate-950 border-2 border-indigo-400/60 shadow-xl shadow-indigo-500/30 items-center justify-center text-cyan-400 z-10 group-hover:scale-125 transition-transform duration-300">
+                            @if($index == 0)
+                                <i data-lucide="crown" class="w-5 h-5 text-amber-400"></i>
+                            @elseif($index == 1)
+                                <i data-lucide="megaphone" class="w-5 h-5 text-indigo-400"></i>
+                            @else
+                                <i data-lucide="code-2" class="w-5 h-5 text-emerald-400"></i>
+                            @endif
+                        </div>
+
+                        <!-- Card Left or Right Slicing -->
+                        <div class="w-full md:w-[calc(50%-2.5rem)] @if($index % 2 == 0) md:mr-auto @else md:ml-auto @endif">
+                            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 space-y-4 tilt-card cursor-pointer group-hover:border-cyan-500/40 transition-all duration-300"
+                                 @mousemove="handleTilt($event)" 
+                                 @mouseleave="resetTilt($event)">
+                                
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="px-3 py-1 rounded-full bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-semibold text-cyan-400 dark:text-cyan-400 html:not(.dark):text-cyan-700">
+                                        {{ $exp['period'] }}
+                                    </span>
+                                    <span class="px-3 py-1 rounded-full bg-indigo-950/60 dark:bg-indigo-950/60 html:not(.dark):bg-indigo-100 border border-indigo-500/30 text-[11px] font-mono text-indigo-300 dark:text-indigo-300 html:not(.dark):text-indigo-800">
+                                        {{ $exp['type'] }}
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors">
+                                        {{ $exp['role'] }}
+                                    </h3>
+                                    <div class="text-sm font-semibold text-indigo-400 dark:text-indigo-400 html:not(.dark):text-indigo-600 font-mono mt-0.5">
+                                        {{ $exp['organization'] }}
+                                    </div>
+                                </div>
+
+                                <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-xs sm:text-sm leading-relaxed font-light">
+                                    {{ $exp['description'] }}
+                                </p>
+
+                                <div class="pt-2 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 space-y-2">
+                                    <h4 class="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-wider">Highlight Pencapaian:</h4>
+                                    <ul class="space-y-1.5">
+                                        @foreach($exp['highlights'] as $highlight)
+                                        <li class="flex items-start gap-2 text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                            <span>{{ $highlight }}</span>
+                                        </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- FEATURED PROJECTS SECTION (ALL 3 PROJECTS DISPLAYED IN 3D CARDS) -->
     <section id="projects" class="py-24 bg-[#060c1d]/95 dark:bg-[#060c1d]/95 html:not(.dark):bg-slate-100/70 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -394,10 +480,41 @@
                 <div class="w-24 h-1.5 bg-gradient-to-r from-emerald-500 via-cyan-500 to-indigo-500 mx-auto rounded-full"></div>
             </div>
 
+            <!-- Interactive Category Filter Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+                <button @click="projectFilter = 'all'" 
+                        :class="projectFilter === 'all' ? 'bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-extrabold shadow-lg shadow-cyan-500/30 scale-105' : 'glass-panel text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400'"
+                        class="px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2">
+                    <i data-lucide="grid" class="w-4 h-4 text-cyan-400"></i> Semua Proyek (3)
+                </button>
+                <button @click="projectFilter = 'gis'" 
+                        :class="projectFilter === 'gis' ? 'bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-extrabold shadow-lg shadow-cyan-500/30 scale-105' : 'glass-panel text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400'"
+                        class="px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i> GIS & AI Logistics
+                </button>
+                <button @click="projectFilter = 'laravel'" 
+                        :class="projectFilter === 'laravel' ? 'bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-extrabold shadow-lg shadow-cyan-500/30 scale-105' : 'glass-panel text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400'"
+                        class="px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2">
+                    <i data-lucide="film" class="w-4 h-4 text-indigo-400"></i> Flixora (Laravel 10)
+                </button>
+                <button @click="projectFilter = 'edu'" 
+                        :class="projectFilter === 'edu' ? 'bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-extrabold shadow-lg shadow-cyan-500/30 scale-105' : 'glass-panel text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400'"
+                        class="px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2">
+                    <i data-lucide="globe" class="w-4 h-4 text-amber-400"></i> Palestine Knowledge Hub
+                </button>
+            </div>
+
             <!-- Project Cards Grid (3 Projects) -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
                 @foreach($projects as $index => $project)
-                <div class="glass-panel rounded-3xl border-2 border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer @if($index == 0) border-cyan-400/50 shadow-2xl shadow-cyan-500/20 @endif"
+                <div x-show="projectFilter === 'all' || 
+                            (projectFilter === 'gis' && '{{ $project['id'] }}' === 'disaster-response-gis') || 
+                            (projectFilter === 'laravel' && '{{ $project['id'] }}' === 'bukan-cuma-nonton') || 
+                            (projectFilter === 'edu' && '{{ $project['id'] }}' === 'palestine-hub')"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     class="glass-panel rounded-3xl border-2 border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer @if($index == 0) border-cyan-400/50 shadow-2xl shadow-cyan-500/20 @endif"
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     
@@ -513,9 +630,17 @@
             </div>
 
             <!-- Modal Footer -->
-            <div class="p-6 border-t border-slate-800 bg-slate-950/70 flex items-center justify-end gap-3">
+            <div class="p-6 border-t border-slate-800 bg-slate-950/70 flex items-center justify-between gap-3">
+                <template x-if="selectedProject?.github_url">
+                    <a :href="selectedProject?.github_url" target="_blank" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-400 border border-slate-700 font-mono text-xs font-semibold flex items-center gap-2 transition-colors">
+                        <svg class="w-4 h-4 fill-current text-cyan-400" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                        </svg>
+                        Lihat Code Repository
+                    </a>
+                </template>
                 <button @click="closeModal()" type="button" class="px-6 py-2.5 rounded-xl bg-slate-900 text-slate-300 hover:text-white text-xs font-mono font-semibold">
-                    Tutup
+                    Tutup Modal
                 </button>
             </div>
         </div>
