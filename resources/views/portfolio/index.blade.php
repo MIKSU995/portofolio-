@@ -280,7 +280,7 @@
                         <div class="p-3.5 rounded-2xl bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-100 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
                             <i data-lucide="users" class="w-4 h-4 text-emerald-400 mb-1"></i>
                             <div class="text-xs font-bold text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800">Leadership</div>
-                            <div class="text-[10px] text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500 font-mono">Sekjen LDK IKMI</div>
+                            <div class="text-[10px] text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500 font-mono">Seketaris Umum UKM LDK IKMI</div>
                         </div>
                     </div>
                 </div>
@@ -304,7 +304,7 @@
                         </div>
                         <div class="flex items-center justify-between pb-3 border-b border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200">
                             <span class="text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500 flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-violet-400"></i> Peran Organisasi</span>
-                            <span class="font-bold text-slate-100 dark:text-slate-100 html:not(.dark):text-slate-900">Sekretaris Jenderal LDK</span>
+                            <span class="font-bold text-slate-100 dark:text-slate-100 html:not(.dark):text-slate-900">Sekretaris Umum LDK</span>
                         </div>
                         <div class="flex items-center justify-between pb-3 border-b border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200">
                             <span class="text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500 flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i> Lokasi Domisili</span>
