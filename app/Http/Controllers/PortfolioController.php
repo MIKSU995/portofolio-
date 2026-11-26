@@ -137,6 +137,107 @@ class PortfolioController extends Controller
             ]
         ];
 
-        return view('portfolio.index', compact('profile', 'stats', 'skills', 'experiences', 'projects'));
+        $certificateCategories = [
+            'all' => ['label' => 'Semua Sertifikat', 'icon' => 'award'],
+            'leadership' => ['label' => 'Kepemimpinan & Organisasi', 'icon' => 'users'],
+            'development' => ['label' => 'Pengembangan Diri & Komunikasi', 'icon' => 'mic'],
+            'academic' => ['label' => 'Akademik & Kemahasiswaan', 'icon' => 'graduation-cap'],
+        ];
+
+        $certificates = [
+            [
+                'id' => 'bootcamp-bem-ueu-2025',
+                'title' => 'Bootcamp: Lead With Impact, Solve With Action',
+                'issuer' => 'BEM Wilayah Bekasi — Universitas Esa Unggul',
+                'date' => '04 Oktober 2025',
+                'role' => 'Peserta',
+                'category' => 'leadership',
+                'category_label' => 'Kepemimpinan & Organisasi',
+                'certificate_no' => '-',
+                'file_url' => asset('certificates/bootcamp-bem-ueu-2025.jpg'),
+                'is_pdf' => false,
+                'description' => 'Sertifikat penghargaan sebagai peserta dalam kegiatan Bootcamp bertema "Lead With Impact, Solve With Action" yang diselenggarakan oleh Badan Eksekutif Mahasiswa Universitas Esa Unggul Wilayah Bekasi.'
+            ],
+            [
+                'id' => 'sekolah-kastrat-vol2-2025',
+                'title' => 'Sekolah Kastrat Vol II: For The Voiceless, Against Injustice',
+                'issuer' => 'BEM Wilayah Bekasi — Universitas Esa Unggul',
+                'date' => '19 Juli 2025',
+                'role' => 'Peserta',
+                'category' => 'leadership',
+                'category_label' => 'Kepemimpinan & Organisasi',
+                'certificate_no' => '-',
+                'file_url' => asset('certificates/sekolah-kastrat-vol2-2025.jpg'),
+                'is_pdf' => false,
+                'description' => 'Sertifikat penghargaan sebagai peserta kegiatan Sekolah Kastrat Vol II bertema "For The Voiceless, Against Injustice" yang diselenggarakan oleh BEM Universitas Esa Unggul Kampus Bekasi.'
+            ],
+            [
+                'id' => 'nilai-kebangsaan-lemhannas-2024',
+                'title' => 'Sosialisasi Nilai Kebangsaan: Pemuda sebagai Garda Terdepan',
+                'issuer' => 'Alumni TOT Pemantapan Nilai Kebangsaan Angkatan 2 LEMHANNAS RI',
+                'date' => '26 Oktober 2024',
+                'role' => 'Peserta (3 Jam Pelatihan)',
+                'category' => 'leadership',
+                'category_label' => 'Kepemimpinan & Organisasi',
+                'certificate_no' => '02/SNB/TTL/2024',
+                'file_url' => asset('certificates/nilai-kebangsaan-lemhannas-2024.pdf'),
+                'is_pdf' => true,
+                'description' => 'Sertifikat Webinar Nasional Sosialisasi Nilai Kebangsaan bertema "Pemuda sebagai Garda Terdepan dalam Menguatkan Kebhinekaan Indonesia" selama 3 Jam Pelatihan.'
+            ],
+            [
+                'id' => 'public-speaking-2024',
+                'title' => 'Basic Public Speaking: Effective Communication Skill',
+                'issuer' => 'Speaking Official',
+                'date' => '23 - 25 Oktober 2024',
+                'role' => 'Peserta (30 JPL)',
+                'category' => 'development',
+                'category_label' => 'Pengembangan Diri & Komunikasi',
+                'certificate_no' => 'C4/SP/SO/X/2024',
+                'file_url' => asset('certificates/public-speaking-2024.pdf'),
+                'is_pdf' => true,
+                'description' => 'Sertifikat Webinar Nasional Basic Public Speaking (30 JPL) mencakup Pengantar Public Speaking, Teknik Pembukaan Presentasi, Content Mastery, Delivery Mastery, Ice Breaking, Profesional Public Speaker, dan Praktik.'
+            ],
+            [
+                'id' => 'kelas-literasi-ueu-2024',
+                'title' => 'Kelas Literasi: Pemanfaatan E-Resources Perpustakaan',
+                'issuer' => 'Perpustakaan Universitas Esa Unggul',
+                'date' => '09 November 2024',
+                'role' => 'Peserta',
+                'category' => 'development',
+                'category_label' => 'Pengembangan Diri & Komunikasi',
+                'certificate_no' => '001/Perp/KL/XI/2024',
+                'file_url' => asset('certificates/kelas-literasi-ueu-2024.png'),
+                'is_pdf' => false,
+                'description' => 'Sertifikat peserta Kelas Literasi dengan tema "Pemanfaatan e-resources Perpustakaan Universitas Esa Unggul" untuk mendukung riset dan literasi akademik.'
+            ],
+            [
+                'id' => 'pre-university-ueu-2024',
+                'title' => 'Pre University Program TA.2024/2025',
+                'issuer' => 'Universitas Esa Unggul',
+                'date' => '05 September 2024',
+                'role' => 'Peserta',
+                'category' => 'academic',
+                'category_label' => 'Akademik & Kemahasiswaan',
+                'certificate_no' => '-',
+                'file_url' => asset('certificates/pre-university-ueu-2024.png'),
+                'is_pdf' => false,
+                'description' => 'Sertifikat peserta Pre University Program TA.2024/2025 bertema "Enjoy Your Study With World Class University" bersama pembicara Sujiwo Tejo.'
+            ],
+            [
+                'id' => 'mtqmn-ueu-2025',
+                'title' => 'Seleksi Lomba MTQMN Tingkat Universitas 2025 (Tilawatil Qur\'an)',
+                'issuer' => 'Universitas Esa Unggul',
+                'date' => 'Juli 2025',
+                'role' => 'Peserta Tilawatil Qur\'an',
+                'category' => 'academic',
+                'category_label' => 'Akademik & Kemahasiswaan',
+                'certificate_no' => '009/Sert/Warek-III/PESERTA MTQMN-UEU/VII/2025',
+                'file_url' => asset('certificates/mtqmn-ueu-2025.jpg'),
+                'is_pdf' => false,
+                'description' => 'Sertifikat peserta cabang Tilawatil Qur\'an pada seleksi Lomba Musabaqah Tilawatil Qur\'an Mahasiswa Nasional (MTQMN) Tingkat Universitas Esa Unggul Tahun 2025.'
+            ]
+        ];
+
+        return view('portfolio.index', compact('profile', 'stats', 'skills', 'experiences', 'projects', 'certificates', 'certificateCategories'));
     }
 }

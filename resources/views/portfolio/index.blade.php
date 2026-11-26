@@ -6,6 +6,9 @@
 <div x-data="{ 
     modalOpen: false,
     selectedProject: null,
+    certModalOpen: false,
+    selectedCertificate: null,
+    certificateFilter: 'all',
     contactSubmitting: false,
     contactSuccess: false,
     contactMessage: '',
@@ -80,6 +83,17 @@
     
     closeModal() {
         this.modalOpen = false;
+        document.body.classList.remove('overflow-hidden');
+    },
+
+    openCertModal(cert) {
+        this.selectedCertificate = cert;
+        this.certModalOpen = true;
+        document.body.classList.add('overflow-hidden');
+    },
+
+    closeCertModal() {
+        this.certModalOpen = false;
         document.body.classList.remove('overflow-hidden');
     },
     
@@ -640,6 +654,195 @@
                     </a>
                 </template>
                 <button @click="closeModal()" type="button" class="px-6 py-2.5 rounded-xl bg-slate-900 text-slate-300 hover:text-white text-xs font-mono font-semibold">
+                    Tutup Modal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CERTIFICATES SECTION (CONSOLIDATED BY CATEGORY) -->
+    <section id="certificates" class="py-24 relative border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-white border border-amber-500/40 text-amber-400 font-mono text-xs font-bold uppercase tracking-wider shadow-lg">
+                    <i data-lucide="award" class="w-4 h-4 text-amber-400"></i> {{ count($certificates) }} Sertifikat Terverifikasi
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 tracking-tight">
+                    Sertifikat & <span class="text-gradient">Penghargaan</span>
+                </h2>
+                <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-light">
+                    Kumpulan sertifikat pelatihan, organisasi, seminar nasional, dan kompetisi akademik yang dikelompokkan berdasarkan kategori.
+                </p>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-amber-500 via-cyan-500 to-indigo-500 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Interactive Category Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+                @foreach($certificateCategories as $key => $cat)
+                @php
+                    $count = $key === 'all' ? count($certificates) : collect($certificates)->where('category', $key)->count();
+                @endphp
+                <button @click="certificateFilter = '{{ $key }}'"
+                        type="button"
+                        :class="certificateFilter === '{{ $key }}' ? 'bg-gradient-to-r from-amber-500 via-cyan-500 to-indigo-600 text-white font-extrabold shadow-lg shadow-cyan-500/30 scale-105' : 'glass-panel text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400'"
+                        class="px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2">
+                    <i data-lucide="{{ $cat['icon'] }}" class="w-4 h-4"></i>
+                    <span>{{ $cat['label'] }} ({{ $count }})</span>
+                </button>
+                @endforeach
+            </div>
+
+            <!-- Certificates Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+                @foreach($certificates as $cert)
+                <div x-show="certificateFilter === 'all' || certificateFilter === '{{ $cert['category'] }}'"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     class="glass-panel rounded-3xl border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer"
+                     @mousemove="handleTilt($event)"
+                     @mouseleave="resetTilt($event)"
+                     @click="openCertModal({{ json_encode($cert) }})">
+
+                    <div>
+                        <!-- Certificate Preview Thumbnail -->
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
+                            @if($cert['is_pdf'])
+                                <iframe src="{{ $cert['file_url'] }}#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
+                                        title="{{ $cert['title'] }}"
+                                        class="w-full h-full pointer-events-none bg-white"
+                                        loading="lazy"></iframe>
+                            @else
+                                <img src="{{ $cert['file_url'] }}"
+                                     alt="{{ $cert['title'] }}"
+                                     loading="lazy"
+                                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                            @endif
+
+                            <!-- Category Badge -->
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
+                                    {{ $cert['category_label'] }}
+                                </span>
+                            </div>
+
+                            <!-- Format / Date Badge -->
+                            <div class="absolute top-3 right-3">
+                                <span class="px-2.5 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-amber-300 font-mono text-[10px] font-bold uppercase shadow-lg">
+                                    {{ $cert['is_pdf'] ? 'PDF' : 'IMG' }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Certificate Info -->
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-cyan-400"></i> {{ $cert['date'] }}
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-semibold">
+                                    {{ $cert['role'] }}
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
+                                {{ $cert['title'] }}
+                            </h3>
+
+                            <p class="text-xs font-mono text-indigo-300 dark:text-indigo-300 html:not(.dark):text-indigo-600 flex items-start gap-1.5">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                                <span>{{ $cert['issuer'] }}</span>
+                            </p>
+
+                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-xs leading-relaxed line-clamp-3 font-light">
+                                {{ $cert['description'] }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Action -->
+                    <div class="p-6 pt-0">
+                        <button type="button"
+                                class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 group-hover:bg-gradient-to-r group-hover:from-amber-500 group-hover:to-cyan-600 group-hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
+                            <i data-lucide="eye" class="w-4 h-4"></i> Lihat Sertifikat
+                        </button>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATE PREVIEW MODAL -->
+    <div x-show="certModalOpen"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0 scale-95"
+         x-transition:enter-end="opacity-100 scale-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100 scale-100"
+         x-transition:leave-end="opacity-0 scale-95"
+         class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 backdrop-blur-2xl bg-black/85">
+
+        <div @click.away="closeCertModal()"
+             class="glass-panel max-w-4xl w-full rounded-3xl border border-slate-700 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col justify-between">
+
+            <!-- Modal Header -->
+            <div class="p-5 sm:p-6 border-b border-slate-800 flex items-center justify-between bg-slate-950/70 gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 x-text="selectedCertificate?.title" class="font-extrabold text-base sm:text-lg text-white leading-tight truncate"></h3>
+                        <span x-text="selectedCertificate?.category_label" class="text-xs font-mono text-cyan-400"></span>
+                    </div>
+                </div>
+                <button @click="closeCertModal()" type="button" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 sm:p-6 space-y-5 overflow-y-auto">
+                <template x-if="selectedCertificate && !selectedCertificate.is_pdf">
+                    <img :src="selectedCertificate.file_url"
+                         :alt="selectedCertificate.title"
+                         class="w-full max-h-[60vh] object-contain rounded-2xl border border-slate-800 bg-slate-950 shadow-xl">
+                </template>
+                <template x-if="selectedCertificate && selectedCertificate.is_pdf">
+                    <iframe :src="selectedCertificate.file_url"
+                            :title="selectedCertificate.title"
+                            class="w-full h-[60vh] rounded-2xl border border-slate-800 bg-white shadow-xl"></iframe>
+                </template>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
+                    <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
+                        <div class="text-slate-400 uppercase text-[10px]">Penyelenggara</div>
+                        <div x-text="selectedCertificate?.issuer" class="text-slate-100 font-semibold mt-1"></div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
+                        <div class="text-slate-400 uppercase text-[10px]">Tanggal & Peran</div>
+                        <div class="text-slate-100 font-semibold mt-1">
+                            <span x-text="selectedCertificate?.date"></span> • <span x-text="selectedCertificate?.role" class="text-emerald-400"></span>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
+                        <div class="text-slate-400 uppercase text-[10px]">Nomor Sertifikat</div>
+                        <div x-text="selectedCertificate?.certificate_no" class="text-cyan-300 font-semibold mt-1 break-all"></div>
+                    </div>
+                </div>
+
+                <p x-text="selectedCertificate?.description" class="text-slate-300 text-sm leading-relaxed font-light"></p>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-5 sm:p-6 border-t border-slate-800 bg-slate-950/70 flex items-center justify-between gap-3">
+                <a :href="selectedCertificate?.file_url"
+                   target="_blank"
+                   class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-400 border border-slate-700 font-mono text-xs font-semibold flex items-center gap-2 transition-colors">
+                    <i data-lucide="external-link" class="w-4 h-4"></i> Buka File Asli
+                </a>
+                <button @click="closeCertModal()" type="button" class="px-6 py-2.5 rounded-xl bg-slate-900 text-slate-300 hover:text-white text-xs font-mono font-semibold">
                     Tutup Modal
                 </button>
             </div>

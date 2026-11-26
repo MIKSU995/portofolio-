@@ -35,6 +35,9 @@
                 <a href="#projects" class="text-sm font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
                     <i data-lucide="folder-git-2" class="w-4 h-4 text-emerald-400"></i> Project
                 </a>
+                <a href="#certificates" class="text-sm font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                    <i data-lucide="award" class="w-4 h-4 text-amber-400"></i> Sertifikat
+                </a>
                 <a href="#contact" class="text-sm font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
                     <i data-lucide="mail" class="w-4 h-4 text-amber-400"></i> Kontak
                 </a>
@@ -102,6 +105,9 @@
             </a>
             <a href="#projects" @click="mobileOpen = false" class="flex items-center gap-3 text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 hover:text-cyan-400 font-medium text-sm py-2">
                 <i data-lucide="folder-git-2" class="w-4 h-4 text-emerald-400"></i> Project
+            </a>
+            <a href="#certificates" @click="mobileOpen = false" class="flex items-center gap-3 text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 hover:text-cyan-400 font-medium text-sm py-2">
+                <i data-lucide="award" class="w-4 h-4 text-amber-400"></i> Sertifikat
             </a>
             <a href="#contact" @click="mobileOpen = false" class="flex items-center gap-3 text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 hover:text-cyan-400 font-medium text-sm py-2">
                 <i data-lucide="mail" class="w-4 h-4 text-amber-400"></i> Kontak
