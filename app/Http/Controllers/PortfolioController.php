@@ -139,12 +139,78 @@ class PortfolioController extends Controller
 
         $certificateCategories = [
             'all' => ['label' => 'Semua Sertifikat', 'icon' => 'award'],
+            'tech' => ['label' => 'Teknologi & Pemrograman', 'icon' => 'code-2'],
             'leadership' => ['label' => 'Kepemimpinan & Organisasi', 'icon' => 'users'],
             'development' => ['label' => 'Pengembangan Diri & Komunikasi', 'icon' => 'mic'],
             'academic' => ['label' => 'Akademik & Kemahasiswaan', 'icon' => 'graduation-cap'],
         ];
 
         $certificates = [
+            [
+                'id' => 'komdigi-programming-fundamental-2026',
+                'title' => 'Programming Fundamental - Nasional (Digital Talent Academy)',
+                'issuer' => 'KOMDIGI — Pusat Pengembangan Talenta Digital (DTS 2026)',
+                'date' => '23 November 2026',
+                'role' => 'Peserta (102 JP)',
+                'category' => 'tech',
+                'category_label' => 'Teknologi & Pemrograman',
+                'certificate_no' => '21212094840-1228/DTA/BLSDM.Komdigi/2026',
+                'file_url' => asset('certificates/komdigi-programming-fundamental-2026.pdf'),
+                'is_pdf' => true,
+                'description' => 'Pelatihan intensif 102 Jam Pelatihan (26 Feb - 31 Des 2026) mencakup Introduction Full Stack Developers & Dasar Pemrograman, HTML Fundamentals, CSS Fundamentals, JavaScript Fundamentals, serta DOM Manipulation & Interactivity.'
+            ],
+            [
+                'id' => 'komdigi-assistant-web-dev-2026',
+                'title' => 'Fundamental of Assistant Web Developer - Nasional',
+                'issuer' => 'KOMDIGI — Pusat Pengembangan Talenta Digital (DTS 2026)',
+                'date' => '22 November 2026',
+                'role' => 'Peserta (11.5 JP)',
+                'category' => 'tech',
+                'category_label' => 'Teknologi & Pemrograman',
+                'certificate_no' => '21211988840-11675/DTA/BLSDM.Komdigi/2026',
+                'file_url' => asset('certificates/komdigi-assistant-web-dev-2026.pdf'),
+                'is_pdf' => true,
+                'description' => 'Pelatihan Digital Talent Academy (11.5 JP) mencakup implementasi User Interface, penerapan perintah eksekusi bahasa pemrograman berbasis teks, grafik, dan multimedia, serta pengorganisasian fungsi dan sumber daya pemrograman.'
+            ],
+            [
+                'id' => 'komdigi-keamanan-informasi-2026',
+                'title' => 'Keamanan Informasi Dasar: Mengamankan Akun Digital dari Peretasan',
+                'issuer' => 'BBLSDM Komdigi Medan — Micro Skill DTS 2026',
+                'date' => '22 November 2026',
+                'role' => 'Peserta (2 JP)',
+                'category' => 'tech',
+                'category_label' => 'Teknologi & Pemrograman',
+                'certificate_no' => '229123831040-2137/MS/BLSDM.Komdigi/2026',
+                'file_url' => asset('certificates/komdigi-keamanan-informasi-2026.pdf'),
+                'is_pdf' => true,
+                'description' => 'Pelatihan Micro Skill Digital Talent Scholarship 2026 mencakup Deteksi Dini & Mode Kunci, Prosedur Pemulihan Akun platform utama (Google, Instagram), serta Benteng Pertahanan Pasca-Serangan.'
+            ],
+            [
+                'id' => 'pekan-it-unsika-2024',
+                'title' => 'Webinar PEKAN IT 2024: The Future Of Mobile Technology',
+                'issuer' => 'HIMTIKA Fakultas Ilmu Komputer — UNSIKA',
+                'date' => '2024',
+                'role' => 'Peserta',
+                'category' => 'tech',
+                'category_label' => 'Teknologi & Pemrograman',
+                'certificate_no' => '-',
+                'file_url' => asset('certificates/pekan-it-unsika-2024.jpg'),
+                'is_pdf' => false,
+                'description' => 'Sertifikat penghargaan sebagai peserta Webinar PEKAN IT 2024 bertema "Beyond The Screen: The Future Of Mobile Technology and its Impact on Society" yang diselenggarakan oleh HIMTIKA Fakultas Ilmu Komputer.'
+            ],
+            [
+                'id' => 'takjil-ldk-ikmi-2025',
+                'title' => 'Kegiatan Pembagian Takjil Ramadhan 1446 H / 2025 M',
+                'issuer' => 'LDK IKMI Universitas Esa Unggul Kampus Bekasi',
+                'date' => 'Ramadhan 1446 H / 2025',
+                'role' => 'Peserta & Ketua Pelaksana',
+                'category' => 'leadership',
+                'category_label' => 'Kepemimpinan & Organisasi',
+                'certificate_no' => '-',
+                'file_url' => asset('certificates/takjil-ldk-ikmi-2025.jpg'),
+                'is_pdf' => false,
+                'description' => 'Sertifikat penghargaan dalam rangkaian Acara Bulan Ramadhan 1446 H / 2025 M yang diselenggarakan oleh UKM LDK IKMI Universitas Esa Unggul Kampus Bekasi.'
+            ],
             [
                 'id' => 'bootcamp-bem-ueu-2025',
                 'title' => 'Bootcamp: Lead With Impact, Solve With Action',

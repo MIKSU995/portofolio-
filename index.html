@@ -9,7 +9,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="m0EEDYtKOYUcwXsJgrTooUInsvzcibkoM4KGZLLr">
+    <meta name="csrf-token" content="tdYHawXEaFITV0Lo8V2g69MvI1KIIDO90gHrOYbb">
     <title>Fahmi Hartanto | 3D Web Developer & Informatics Student</title>
     <meta name="description" content="Portofolio 3D resmi Fahmi Hartanto - Mahasiswa S1 Teknik Informatika & Junior Web Developer berpengalaman dalam Laravel, PHP, MySQL, GIS, & 3D Interactive Web UI.">
     
@@ -1376,7 +1376,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-white border border-amber-500/40 text-amber-400 font-mono text-xs font-bold uppercase tracking-wider shadow-lg">
-                    <i data-lucide="award" class="w-4 h-4 text-amber-400"></i> 7 Sertifikat Terverifikasi
+                    <i data-lucide="award" class="w-4 h-4 text-amber-400"></i> 12 Sertifikat Terverifikasi
                 </div>
                 <h2 class="text-3xl sm:text-5xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 tracking-tight">
                     Sertifikat & <span class="text-gradient">Penghargaan</span>
@@ -1394,14 +1394,21 @@
                         :class="certificateFilter === 'all' ? 'bg-gradient-to-r from-amber-500 via-cyan-500 to-indigo-600 text-white font-extrabold shadow-lg shadow-cyan-500/30 scale-105' : 'glass-panel text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400'"
                         class="px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2">
                     <i data-lucide="award" class="w-4 h-4"></i>
-                    <span>Semua Sertifikat (7)</span>
+                    <span>Semua Sertifikat (12)</span>
+                </button>
+                                                <button @click="certificateFilter = 'tech'"
+                        type="button"
+                        :class="certificateFilter === 'tech' ? 'bg-gradient-to-r from-amber-500 via-cyan-500 to-indigo-600 text-white font-extrabold shadow-lg shadow-cyan-500/30 scale-105' : 'glass-panel text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400'"
+                        class="px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2">
+                    <i data-lucide="code-2" class="w-4 h-4"></i>
+                    <span>Teknologi &amp; Pemrograman (4)</span>
                 </button>
                                                 <button @click="certificateFilter = 'leadership'"
                         type="button"
                         :class="certificateFilter === 'leadership' ? 'bg-gradient-to-r from-amber-500 via-cyan-500 to-indigo-600 text-white font-extrabold shadow-lg shadow-cyan-500/30 scale-105' : 'glass-panel text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400'"
                         class="px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2">
                     <i data-lucide="users" class="w-4 h-4"></i>
-                    <span>Kepemimpinan &amp; Organisasi (3)</span>
+                    <span>Kepemimpinan &amp; Organisasi (4)</span>
                 </button>
                                                 <button @click="certificateFilter = 'development'"
                         type="button"
@@ -1421,6 +1428,334 @@
 
             <!-- Certificates Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+                                <div x-show="certificateFilter === 'all' || certificateFilter === 'tech'"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     class="glass-panel rounded-3xl border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer"
+                     @mousemove="handleTilt($event)"
+                     @mouseleave="resetTilt($event)"
+                     @click="openCertModal({&quot;id&quot;:&quot;komdigi-programming-fundamental-2026&quot;,&quot;title&quot;:&quot;Programming Fundamental - Nasional (Digital Talent Academy)&quot;,&quot;issuer&quot;:&quot;KOMDIGI \u2014 Pusat Pengembangan Talenta Digital (DTS 2026)&quot;,&quot;date&quot;:&quot;23 November 2026&quot;,&quot;role&quot;:&quot;Peserta (102 JP)&quot;,&quot;category&quot;:&quot;tech&quot;,&quot;category_label&quot;:&quot;Teknologi &amp; Pemrograman&quot;,&quot;certificate_no&quot;:&quot;21212094840-1228\/DTA\/BLSDM.Komdigi\/2026&quot;,&quot;file_url&quot;:&quot;certificates\/komdigi-programming-fundamental-2026.pdf&quot;,&quot;is_pdf&quot;:true,&quot;description&quot;:&quot;Pelatihan intensif 102 Jam Pelatihan (26 Feb - 31 Des 2026) mencakup Introduction Full Stack Developers &amp; Dasar Pemrograman, HTML Fundamentals, CSS Fundamentals, JavaScript Fundamentals, serta DOM Manipulation &amp; Interactivity.&quot;})">
+
+                    <div>
+                        <!-- Certificate Preview Thumbnail -->
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
+                                                            <iframe src="certificates/komdigi-programming-fundamental-2026.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
+                                        title="Programming Fundamental - Nasional (Digital Talent Academy)"
+                                        class="w-full h-full pointer-events-none bg-white"
+                                        loading="lazy"></iframe>
+                            
+                            <!-- Category Badge -->
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
+                                    Teknologi &amp; Pemrograman
+                                </span>
+                            </div>
+
+                            <!-- Format / Date Badge -->
+                            <div class="absolute top-3 right-3">
+                                <span class="px-2.5 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-amber-300 font-mono text-[10px] font-bold uppercase shadow-lg">
+                                    PDF
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Certificate Info -->
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-cyan-400"></i> 23 November 2026
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-semibold">
+                                    Peserta (102 JP)
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
+                                Programming Fundamental - Nasional (Digital Talent Academy)
+                            </h3>
+
+                            <p class="text-xs font-mono text-indigo-300 dark:text-indigo-300 html:not(.dark):text-indigo-600 flex items-start gap-1.5">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                                <span>KOMDIGI — Pusat Pengembangan Talenta Digital (DTS 2026)</span>
+                            </p>
+
+                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-xs leading-relaxed line-clamp-3 font-light">
+                                Pelatihan intensif 102 Jam Pelatihan (26 Feb - 31 Des 2026) mencakup Introduction Full Stack Developers &amp; Dasar Pemrograman, HTML Fundamentals, CSS Fundamentals, JavaScript Fundamentals, serta DOM Manipulation &amp; Interactivity.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Action -->
+                    <div class="p-6 pt-0">
+                        <button type="button"
+                                class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 group-hover:bg-gradient-to-r group-hover:from-amber-500 group-hover:to-cyan-600 group-hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
+                            <i data-lucide="eye" class="w-4 h-4"></i> Lihat Sertifikat
+                        </button>
+                    </div>
+                </div>
+                                <div x-show="certificateFilter === 'all' || certificateFilter === 'tech'"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     class="glass-panel rounded-3xl border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer"
+                     @mousemove="handleTilt($event)"
+                     @mouseleave="resetTilt($event)"
+                     @click="openCertModal({&quot;id&quot;:&quot;komdigi-assistant-web-dev-2026&quot;,&quot;title&quot;:&quot;Fundamental of Assistant Web Developer - Nasional&quot;,&quot;issuer&quot;:&quot;KOMDIGI \u2014 Pusat Pengembangan Talenta Digital (DTS 2026)&quot;,&quot;date&quot;:&quot;22 November 2026&quot;,&quot;role&quot;:&quot;Peserta (11.5 JP)&quot;,&quot;category&quot;:&quot;tech&quot;,&quot;category_label&quot;:&quot;Teknologi &amp; Pemrograman&quot;,&quot;certificate_no&quot;:&quot;21211988840-11675\/DTA\/BLSDM.Komdigi\/2026&quot;,&quot;file_url&quot;:&quot;certificates\/komdigi-assistant-web-dev-2026.pdf&quot;,&quot;is_pdf&quot;:true,&quot;description&quot;:&quot;Pelatihan Digital Talent Academy (11.5 JP) mencakup implementasi User Interface, penerapan perintah eksekusi bahasa pemrograman berbasis teks, grafik, dan multimedia, serta pengorganisasian fungsi dan sumber daya pemrograman.&quot;})">
+
+                    <div>
+                        <!-- Certificate Preview Thumbnail -->
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
+                                                            <iframe src="certificates/komdigi-assistant-web-dev-2026.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
+                                        title="Fundamental of Assistant Web Developer - Nasional"
+                                        class="w-full h-full pointer-events-none bg-white"
+                                        loading="lazy"></iframe>
+                            
+                            <!-- Category Badge -->
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
+                                    Teknologi &amp; Pemrograman
+                                </span>
+                            </div>
+
+                            <!-- Format / Date Badge -->
+                            <div class="absolute top-3 right-3">
+                                <span class="px-2.5 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-amber-300 font-mono text-[10px] font-bold uppercase shadow-lg">
+                                    PDF
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Certificate Info -->
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-cyan-400"></i> 22 November 2026
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-semibold">
+                                    Peserta (11.5 JP)
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
+                                Fundamental of Assistant Web Developer - Nasional
+                            </h3>
+
+                            <p class="text-xs font-mono text-indigo-300 dark:text-indigo-300 html:not(.dark):text-indigo-600 flex items-start gap-1.5">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                                <span>KOMDIGI — Pusat Pengembangan Talenta Digital (DTS 2026)</span>
+                            </p>
+
+                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-xs leading-relaxed line-clamp-3 font-light">
+                                Pelatihan Digital Talent Academy (11.5 JP) mencakup implementasi User Interface, penerapan perintah eksekusi bahasa pemrograman berbasis teks, grafik, dan multimedia, serta pengorganisasian fungsi dan sumber daya pemrograman.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Action -->
+                    <div class="p-6 pt-0">
+                        <button type="button"
+                                class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 group-hover:bg-gradient-to-r group-hover:from-amber-500 group-hover:to-cyan-600 group-hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
+                            <i data-lucide="eye" class="w-4 h-4"></i> Lihat Sertifikat
+                        </button>
+                    </div>
+                </div>
+                                <div x-show="certificateFilter === 'all' || certificateFilter === 'tech'"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     class="glass-panel rounded-3xl border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer"
+                     @mousemove="handleTilt($event)"
+                     @mouseleave="resetTilt($event)"
+                     @click="openCertModal({&quot;id&quot;:&quot;komdigi-keamanan-informasi-2026&quot;,&quot;title&quot;:&quot;Keamanan Informasi Dasar: Mengamankan Akun Digital dari Peretasan&quot;,&quot;issuer&quot;:&quot;BBLSDM Komdigi Medan \u2014 Micro Skill DTS 2026&quot;,&quot;date&quot;:&quot;22 November 2026&quot;,&quot;role&quot;:&quot;Peserta (2 JP)&quot;,&quot;category&quot;:&quot;tech&quot;,&quot;category_label&quot;:&quot;Teknologi &amp; Pemrograman&quot;,&quot;certificate_no&quot;:&quot;229123831040-2137\/MS\/BLSDM.Komdigi\/2026&quot;,&quot;file_url&quot;:&quot;certificates\/komdigi-keamanan-informasi-2026.pdf&quot;,&quot;is_pdf&quot;:true,&quot;description&quot;:&quot;Pelatihan Micro Skill Digital Talent Scholarship 2026 mencakup Deteksi Dini &amp; Mode Kunci, Prosedur Pemulihan Akun platform utama (Google, Instagram), serta Benteng Pertahanan Pasca-Serangan.&quot;})">
+
+                    <div>
+                        <!-- Certificate Preview Thumbnail -->
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
+                                                            <iframe src="certificates/komdigi-keamanan-informasi-2026.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
+                                        title="Keamanan Informasi Dasar: Mengamankan Akun Digital dari Peretasan"
+                                        class="w-full h-full pointer-events-none bg-white"
+                                        loading="lazy"></iframe>
+                            
+                            <!-- Category Badge -->
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
+                                    Teknologi &amp; Pemrograman
+                                </span>
+                            </div>
+
+                            <!-- Format / Date Badge -->
+                            <div class="absolute top-3 right-3">
+                                <span class="px-2.5 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-amber-300 font-mono text-[10px] font-bold uppercase shadow-lg">
+                                    PDF
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Certificate Info -->
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-cyan-400"></i> 22 November 2026
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-semibold">
+                                    Peserta (2 JP)
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
+                                Keamanan Informasi Dasar: Mengamankan Akun Digital dari Peretasan
+                            </h3>
+
+                            <p class="text-xs font-mono text-indigo-300 dark:text-indigo-300 html:not(.dark):text-indigo-600 flex items-start gap-1.5">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                                <span>BBLSDM Komdigi Medan — Micro Skill DTS 2026</span>
+                            </p>
+
+                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-xs leading-relaxed line-clamp-3 font-light">
+                                Pelatihan Micro Skill Digital Talent Scholarship 2026 mencakup Deteksi Dini &amp; Mode Kunci, Prosedur Pemulihan Akun platform utama (Google, Instagram), serta Benteng Pertahanan Pasca-Serangan.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Action -->
+                    <div class="p-6 pt-0">
+                        <button type="button"
+                                class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 group-hover:bg-gradient-to-r group-hover:from-amber-500 group-hover:to-cyan-600 group-hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
+                            <i data-lucide="eye" class="w-4 h-4"></i> Lihat Sertifikat
+                        </button>
+                    </div>
+                </div>
+                                <div x-show="certificateFilter === 'all' || certificateFilter === 'tech'"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     class="glass-panel rounded-3xl border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer"
+                     @mousemove="handleTilt($event)"
+                     @mouseleave="resetTilt($event)"
+                     @click="openCertModal({&quot;id&quot;:&quot;pekan-it-unsika-2024&quot;,&quot;title&quot;:&quot;Webinar PEKAN IT 2024: The Future Of Mobile Technology&quot;,&quot;issuer&quot;:&quot;HIMTIKA Fakultas Ilmu Komputer \u2014 UNSIKA&quot;,&quot;date&quot;:&quot;2024&quot;,&quot;role&quot;:&quot;Peserta&quot;,&quot;category&quot;:&quot;tech&quot;,&quot;category_label&quot;:&quot;Teknologi &amp; Pemrograman&quot;,&quot;certificate_no&quot;:&quot;-&quot;,&quot;file_url&quot;:&quot;certificates\/pekan-it-unsika-2024.jpg&quot;,&quot;is_pdf&quot;:false,&quot;description&quot;:&quot;Sertifikat penghargaan sebagai peserta Webinar PEKAN IT 2024 bertema \&quot;Beyond The Screen: The Future Of Mobile Technology and its Impact on Society\&quot; yang diselenggarakan oleh HIMTIKA Fakultas Ilmu Komputer.&quot;})">
+
+                    <div>
+                        <!-- Certificate Preview Thumbnail -->
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
+                                                            <img src="certificates/pekan-it-unsika-2024.jpg"
+                                     alt="Webinar PEKAN IT 2024: The Future Of Mobile Technology"
+                                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                            
+                            <!-- Category Badge -->
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
+                                    Teknologi &amp; Pemrograman
+                                </span>
+                            </div>
+
+                            <!-- Format / Date Badge -->
+                            <div class="absolute top-3 right-3">
+                                <span class="px-2.5 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-amber-300 font-mono text-[10px] font-bold uppercase shadow-lg">
+                                    IMG
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Certificate Info -->
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-cyan-400"></i> 2024
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-semibold">
+                                    Peserta
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
+                                Webinar PEKAN IT 2024: The Future Of Mobile Technology
+                            </h3>
+
+                            <p class="text-xs font-mono text-indigo-300 dark:text-indigo-300 html:not(.dark):text-indigo-600 flex items-start gap-1.5">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                                <span>HIMTIKA Fakultas Ilmu Komputer — UNSIKA</span>
+                            </p>
+
+                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-xs leading-relaxed line-clamp-3 font-light">
+                                Sertifikat penghargaan sebagai peserta Webinar PEKAN IT 2024 bertema &quot;Beyond The Screen: The Future Of Mobile Technology and its Impact on Society&quot; yang diselenggarakan oleh HIMTIKA Fakultas Ilmu Komputer.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Action -->
+                    <div class="p-6 pt-0">
+                        <button type="button"
+                                class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 group-hover:bg-gradient-to-r group-hover:from-amber-500 group-hover:to-cyan-600 group-hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
+                            <i data-lucide="eye" class="w-4 h-4"></i> Lihat Sertifikat
+                        </button>
+                    </div>
+                </div>
+                                <div x-show="certificateFilter === 'all' || certificateFilter === 'leadership'"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     class="glass-panel rounded-3xl border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer"
+                     @mousemove="handleTilt($event)"
+                     @mouseleave="resetTilt($event)"
+                     @click="openCertModal({&quot;id&quot;:&quot;takjil-ldk-ikmi-2025&quot;,&quot;title&quot;:&quot;Kegiatan Pembagian Takjil Ramadhan 1446 H \/ 2025 M&quot;,&quot;issuer&quot;:&quot;LDK IKMI Universitas Esa Unggul Kampus Bekasi&quot;,&quot;date&quot;:&quot;Ramadhan 1446 H \/ 2025&quot;,&quot;role&quot;:&quot;Peserta &amp; Ketua Pelaksana&quot;,&quot;category&quot;:&quot;leadership&quot;,&quot;category_label&quot;:&quot;Kepemimpinan &amp; Organisasi&quot;,&quot;certificate_no&quot;:&quot;-&quot;,&quot;file_url&quot;:&quot;certificates\/takjil-ldk-ikmi-2025.jpg&quot;,&quot;is_pdf&quot;:false,&quot;description&quot;:&quot;Sertifikat penghargaan dalam rangkaian Acara Bulan Ramadhan 1446 H \/ 2025 M yang diselenggarakan oleh UKM LDK IKMI Universitas Esa Unggul Kampus Bekasi.&quot;})">
+
+                    <div>
+                        <!-- Certificate Preview Thumbnail -->
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
+                                                            <img src="certificates/takjil-ldk-ikmi-2025.jpg"
+                                     alt="Kegiatan Pembagian Takjil Ramadhan 1446 H / 2025 M"
+                                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                            
+                            <!-- Category Badge -->
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
+                                    Kepemimpinan &amp; Organisasi
+                                </span>
+                            </div>
+
+                            <!-- Format / Date Badge -->
+                            <div class="absolute top-3 right-3">
+                                <span class="px-2.5 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-amber-300 font-mono text-[10px] font-bold uppercase shadow-lg">
+                                    IMG
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Certificate Info -->
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-cyan-400"></i> Ramadhan 1446 H / 2025
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-semibold">
+                                    Peserta &amp; Ketua Pelaksana
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
+                                Kegiatan Pembagian Takjil Ramadhan 1446 H / 2025 M
+                            </h3>
+
+                            <p class="text-xs font-mono text-indigo-300 dark:text-indigo-300 html:not(.dark):text-indigo-600 flex items-start gap-1.5">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                                <span>LDK IKMI Universitas Esa Unggul Kampus Bekasi</span>
+                            </p>
+
+                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-xs leading-relaxed line-clamp-3 font-light">
+                                Sertifikat penghargaan dalam rangkaian Acara Bulan Ramadhan 1446 H / 2025 M yang diselenggarakan oleh UKM LDK IKMI Universitas Esa Unggul Kampus Bekasi.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Action -->
+                    <div class="p-6 pt-0">
+                        <button type="button"
+                                class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 group-hover:bg-gradient-to-r group-hover:from-amber-500 group-hover:to-cyan-600 group-hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
+                            <i data-lucide="eye" class="w-4 h-4"></i> Lihat Sertifikat
+                        </button>
+                    </div>
+                </div>
                                 <div x-show="certificateFilter === 'all' || certificateFilter === 'leadership'"
                      x-transition:enter="transition ease-out duration-300"
                      x-transition:enter-start="opacity-0 scale-95"
