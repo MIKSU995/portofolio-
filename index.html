@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id" class="scroll-smooth" x-data="{ 
     darkMode: localStorage.getItem('theme') !== 'light',
     toggleTheme() {
@@ -9,7 +9,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="LV3XQJFbTfP8bXK5lBrhySzs8XtMSYov1hnXkcni">
+    <meta name="csrf-token" content="Fn9SXZpzuPNwzuagZaggFV8C1NvLomh7WAaSeAq9">
     <title>Fahmi Hartanto | 3D Web Developer & Informatics Student</title>
     <meta name="description" content="Portofolio 3D resmi Fahmi Hartanto - Mahasiswa S1 Teknik Informatika & Junior Web Developer berpengalaman dalam Laravel, PHP, MySQL, GIS, & 3D Interactive Web UI.">
     
@@ -58,7 +58,7 @@
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
     <!-- Custom CSS -->
-    <script type="module" src="http://[::1]:5174/@vite/client"></script><link rel="stylesheet" href="http://[::1]:5174/resources/css/app.css" /><script type="module" src="http://[::1]:5174/resources/js/app.js"></script>    <style>
+    <link rel="preload" as="style" href="public/build/assets/app-fGM81HsB.css" /><link rel="modulepreload" as="script" href="public/build/assets/app-DUr89oQr.js" /><link rel="stylesheet" href="public/build/assets/app-fGM81HsB.css" /><script type="module" src="public/build/assets/app-DUr89oQr.js"></script>    <style>
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
         
         body {
@@ -172,6 +172,9 @@
                 <a href="#projects" class="text-sm font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
                     <i data-lucide="folder-git-2" class="w-4 h-4 text-emerald-400"></i> Project
                 </a>
+                <a href="#certificates" class="text-sm font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                    <i data-lucide="award" class="w-4 h-4 text-amber-400"></i> Sertifikat
+                </a>
                 <a href="#contact" class="text-sm font-medium text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
                     <i data-lucide="mail" class="w-4 h-4 text-amber-400"></i> Kontak
                 </a>
@@ -240,6 +243,9 @@
             <a href="#projects" @click="mobileOpen = false" class="flex items-center gap-3 text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 hover:text-cyan-400 font-medium text-sm py-2">
                 <i data-lucide="folder-git-2" class="w-4 h-4 text-emerald-400"></i> Project
             </a>
+            <a href="#certificates" @click="mobileOpen = false" class="flex items-center gap-3 text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 hover:text-cyan-400 font-medium text-sm py-2">
+                <i data-lucide="award" class="w-4 h-4 text-amber-400"></i> Sertifikat
+            </a>
             <a href="#contact" @click="mobileOpen = false" class="flex items-center gap-3 text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 hover:text-cyan-400 font-medium text-sm py-2">
                 <i data-lucide="mail" class="w-4 h-4 text-amber-400"></i> Kontak
             </a>
@@ -259,9 +265,13 @@
 <div x-data="{ 
     modalOpen: false,
     selectedProject: null,
+    certModalOpen: false,
+    selectedCertificate: null,
+    certificateFilter: 'all',
     contactSubmitting: false,
     contactSuccess: false,
     contactMessage: '',
+    projectFilter: 'all',
     
     // Typewriter State
     roles: [&quot;Junior Web Developer&quot;,&quot;Informatics Student&quot;,&quot;GIS &amp; Web Developer&quot;,&quot;Organization Leader&quot;],
@@ -334,6 +344,17 @@
         this.modalOpen = false;
         document.body.classList.remove('overflow-hidden');
     },
+
+    openCertModal(cert) {
+        this.selectedCertificate = cert;
+        this.certModalOpen = true;
+        document.body.classList.add('overflow-hidden');
+    },
+
+    closeCertModal() {
+        this.certModalOpen = false;
+        document.body.classList.remove('overflow-hidden');
+    },
     
     submitContact(e) {
         e.preventDefault();
@@ -341,7 +362,7 @@
         
         const formData = new FormData(e.target);
         
-        fetch('contact', {
+        fetch('./contact', {
             method: 'POST',
             headers: {
                 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
@@ -377,7 +398,7 @@
                     <!-- 3D Environment Indicator Badge -->
                     <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-cyan-950/80 dark:bg-cyan-950/80 html:not(.dark):bg-cyan-100/90 border border-cyan-400/50 text-cyan-300 dark:text-cyan-300 html:not(.dark):text-cyan-800 text-xs font-mono tracking-wide shadow-xl shadow-cyan-500/25 backdrop-blur-md">
                         <i data-lucide="box" class="w-4 h-4 text-cyan-400 animate-spin" style="animation-duration: 8s;"></i>
-                        <span class="font-bold uppercase tracking-wider">Interactive 3D Web Environment</span>
+                        <span class="font-bold uppercase tracking-wider">3D WEB PORTOFOLIO</span>
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                     </div>
 
@@ -396,13 +417,13 @@
 
                     <!-- Summary Bio -->
                     <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
-                        Mahasiswa S1 Teknik Informatika dengan pengalaman sebagai Junior Developer dan minat pada pengembangan aplikasi web. Memiliki pengalaman dalam membangun project menggunakan framework pemrograman, mengelola database, serta mengimplementasikan fitur dan menyelesaikan masalah teknis. Aktif dalam organisasi dan memiliki pengalaman kepemimpinan, administrasi, serta koordinasi sebagai Sekretaris Jenderal dan Wakil Kepala Divisi Syiar UKM LDK IKMI. Memiliki kemampuan problem solving, komunikasi, kerja tim, dan kemauan untuk terus berkembang di bidang teknologi.
+                        Mahasiswa S1 Teknik Informatika dengan pengalaman sebagai Junior Developer dan minat pada pengembangan aplikasi web. Memiliki pengalaman dalam membangun project menggunakan framework pemrograman, mengelola database, serta mengimplementasikan fitur dan menyelesaikan masalah teknis. Aktif dalam organisasi dan memiliki pengalaman kepemimpinan, administrasi, serta koordinasi sebagai Sekretaris Umum dan Wakil Kepala Divisi Syiar UKM LDK IKMI. Memiliki kemampuan problem solving, komunikasi, kerja tim, dan kemauan untuk terus berkembang di bidang teknologi.
                     </p>
 
                     <!-- CTA Action Buttons -->
                     <div class="pt-4 flex flex-wrap items-center gap-4">
                         <a href="#projects" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-violet-600 text-white font-extrabold text-sm shadow-2xl shadow-cyan-500/40 hover:shadow-cyan-500/60 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3 group">
-                            <i data-lucide="layers" class="w-5 h-5 group-hover:rotate-45 transition-transform"></i> Jelajahi Project 3D (3 Project)
+                            <i data-lucide="layers" class="w-5 h-5 group-hover:rotate-45 transition-transform"></i> Jelajahi Project
                         </a>
                         <a href="#contact" class="px-8 py-4 rounded-2xl glass-panel text-slate-100 dark:text-slate-100 html:not(.dark):text-slate-800 font-bold text-sm hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3">
                             <i data-lucide="mail" class="w-5 h-5 text-cyan-400"></i> Hubungi Saya
@@ -452,7 +473,7 @@
                                     <div class="flex items-center justify-between">
                                         <div>
                                             <h3 class="text-sm font-extrabold text-white">Fahmi Hartanto</h3>
-                                            <p class="text-[11px] text-cyan-400 font-mono">Sekjen UKM LDK IKMI &bull; S1 Informatika</p>
+                                            <p class="text-[11px] text-cyan-400 font-mono">Seketaris Umum UKM LDK IKMI &bull; S1 Informatika</p>
                                         </div>
                                         <div class="w-9 h-9 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 shadow-lg">
                                             <i data-lucide="box" class="w-5 h-5"></i>
@@ -538,7 +559,7 @@
                             Saya adalah Mahasiswa S1 Teknik Informatika yang berfokus pada penguasaan ekosistem pengembangan web modern, sistem informasi GIS real-time, dan arsitektur database relasional. Sebagai seorang Junior Web Developer, saya terbiasa membangun solusi web yang tidak hanya estetik namun juga andal secara teknis.
                         </p>
                         <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 leading-relaxed text-sm sm:text-base font-light">
-                            Selain aktif dalam pengembangan software, saya memegang amanah kepemimpinan sebagai <strong class="text-cyan-400 font-semibold">Sekretaris Jenderal</strong> dan mantan <strong class="text-indigo-400 font-semibold">Wakil Kepala Divisi Syiar UKM LDK IKMI</strong>. Pengalaman ini menggembleng ketelitian administrasi, manajemen tim, dan komunikasi pemangku kepentingan.
+                            Selain aktif dalam pengembangan software, saya memegang amanah kepemimpinan sebagai <strong class="text-cyan-400 font-semibold">Sekretaris Umum</strong> dan mantan <strong class="text-indigo-400 font-semibold">Wakil Kepala Divisi Syiar UKM LDK IKMI</strong>. Pengalaman ini menggembleng ketelitian administrasi, manajemen tim, dan komunikasi pemangku kepentingan.
                         </p>
                     </div>
 
@@ -557,7 +578,7 @@
                         <div class="p-3.5 rounded-2xl bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-100 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
                             <i data-lucide="users" class="w-4 h-4 text-emerald-400 mb-1"></i>
                             <div class="text-xs font-bold text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800">Leadership</div>
-                            <div class="text-[10px] text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500 font-mono">Sekjen LDK IKMI</div>
+                            <div class="text-[10px] text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500 font-mono">Seketaris Umum UKM LDK IKMI</div>
                         </div>
                     </div>
                 </div>
@@ -581,7 +602,7 @@
                         </div>
                         <div class="flex items-center justify-between pb-3 border-b border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200">
                             <span class="text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500 flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-violet-400"></i> Peran Organisasi</span>
-                            <span class="font-bold text-slate-100 dark:text-slate-100 html:not(.dark):text-slate-900">Sekretaris Jenderal LDK</span>
+                            <span class="font-bold text-slate-100 dark:text-slate-100 html:not(.dark):text-slate-900">Sekretaris Umum LDK</span>
                         </div>
                         <div class="flex items-center justify-between pb-3 border-b border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200">
                             <span class="text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500 flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i> Lokasi Domisili</span>
@@ -828,6 +849,201 @@
         </div>
     </section>
 
+    <!-- EXPERIENCE & LEADERSHIP SECTION -->
+    <section id="experience" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-white border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 text-violet-400 font-mono text-xs uppercase tracking-wider shadow-md">
+                    <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Track Record & Kepemimpinan
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white dark:text-white html:not(.dark):text-slate-900 tracking-tight">
+                    Pengalaman & <span class="text-gradient">Organisasi</span>
+                </h2>
+                <p class="text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-600 text-sm max-w-xl mx-auto">
+                    Kombinasi pengalaman kepemimpinan organisasi, manajemen administrasi strategis, dan rekam jejak pengembangan software.
+                </p>
+                <div class="w-20 h-1 bg-gradient-to-r from-violet-500 to-indigo-500 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Experience Vertical Timeline -->
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Center Glowing Timeline Line -->
+                <div class="hidden md:block absolute left-1/2 top-4 bottom-4 w-1 -translate-x-1/2 bg-gradient-to-b from-cyan-500 via-indigo-500 to-violet-600 rounded-full opacity-40"></div>
+
+                <div class="space-y-10">
+                                        <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                        
+                        <!-- Timeline Node Circle -->
+                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-10 h-10 rounded-2xl bg-slate-950 border-2 border-indigo-400/60 shadow-xl shadow-indigo-500/30 items-center justify-center text-cyan-400 z-10 group-hover:scale-125 transition-transform duration-300">
+                                                            <i data-lucide="crown" class="w-5 h-5 text-amber-400"></i>
+                                                    </div>
+
+                        <!-- Card Left or Right Slicing -->
+                        <div class="w-full md:w-[calc(50%-2.5rem)]  md:mr-auto ">
+                            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 space-y-4 tilt-card cursor-pointer group-hover:border-cyan-500/40 transition-all duration-300"
+                                 @mousemove="handleTilt($event)" 
+                                 @mouseleave="resetTilt($event)">
+                                
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="px-3 py-1 rounded-full bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-semibold text-cyan-400 dark:text-cyan-400 html:not(.dark):text-cyan-700">
+                                        2024 - Sekarang
+                                    </span>
+                                    <span class="px-3 py-1 rounded-full bg-indigo-950/60 dark:bg-indigo-950/60 html:not(.dark):bg-indigo-100 border border-indigo-500/30 text-[11px] font-mono text-indigo-300 dark:text-indigo-300 html:not(.dark):text-indigo-800">
+                                        Kepemimpinan &amp; Administrasi
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors">
+                                        Sekretaris Umum
+                                    </h3>
+                                    <div class="text-sm font-semibold text-indigo-400 dark:text-indigo-400 html:not(.dark):text-indigo-600 font-mono mt-0.5">
+                                        UKM LDK IKMI
+                                    </div>
+                                </div>
+
+                                <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-xs sm:text-sm leading-relaxed font-light">
+                                    Memimpin tata kelola administrasi organisasi secara menyeluruh, mengoordinasikan antar divisi internal, menyusun dokumen strategis dan proposal program kerja, serta mengawal pencapaian target organisasi.
+                                </p>
+
+                                <div class="pt-2 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 space-y-2">
+                                    <h4 class="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-wider">Highlight Pencapaian:</h4>
+                                    <ul class="space-y-1.5">
+                                                                                <li class="flex items-start gap-2 text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                            <span>Mengoordinasikan alur kerja seluruh divisi internal organisasi</span>
+                                        </li>
+                                                                                <li class="flex items-start gap-2 text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                            <span>Mengelola arsip, legalitas, dan standarisasi surat-menyurat resmi</span>
+                                        </li>
+                                                                                <li class="flex items-start gap-2 text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                            <span>Fasilitator utama komunikasi antara pengurus harian dan pembina</span>
+                                        </li>
+                                                                            </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                                        <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                        
+                        <!-- Timeline Node Circle -->
+                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-10 h-10 rounded-2xl bg-slate-950 border-2 border-indigo-400/60 shadow-xl shadow-indigo-500/30 items-center justify-center text-cyan-400 z-10 group-hover:scale-125 transition-transform duration-300">
+                                                            <i data-lucide="megaphone" class="w-5 h-5 text-indigo-400"></i>
+                                                    </div>
+
+                        <!-- Card Left or Right Slicing -->
+                        <div class="w-full md:w-[calc(50%-2.5rem)]  md:ml-auto ">
+                            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 space-y-4 tilt-card cursor-pointer group-hover:border-cyan-500/40 transition-all duration-300"
+                                 @mousemove="handleTilt($event)" 
+                                 @mouseleave="resetTilt($event)">
+                                
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="px-3 py-1 rounded-full bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-semibold text-cyan-400 dark:text-cyan-400 html:not(.dark):text-cyan-700">
+                                        2023 - 2024
+                                    </span>
+                                    <span class="px-3 py-1 rounded-full bg-indigo-950/60 dark:bg-indigo-950/60 html:not(.dark):bg-indigo-100 border border-indigo-500/30 text-[11px] font-mono text-indigo-300 dark:text-indigo-300 html:not(.dark):text-indigo-800">
+                                        Manajemen Divisi &amp; Media
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors">
+                                        Wakil Kepala Divisi Syiar
+                                    </h3>
+                                    <div class="text-sm font-semibold text-indigo-400 dark:text-indigo-400 html:not(.dark):text-indigo-600 font-mono mt-0.5">
+                                        UKM LDK IKMI
+                                    </div>
+                                </div>
+
+                                <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-xs sm:text-sm leading-relaxed font-light">
+                                    Mendampingi Kepala Divisi dalam merancang, mempublikasikan, dan mengoordinasikan kegiatan penyiaran informasi edukatif, keagamaan, serta event sosial bagi mahasiswa.
+                                </p>
+
+                                <div class="pt-2 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 space-y-2">
+                                    <h4 class="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-wider">Highlight Pencapaian:</h4>
+                                    <ul class="space-y-1.5">
+                                                                                <li class="flex items-start gap-2 text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                            <span>Mengonsep kampanye edukasi digital &amp; event webinar mahasiswa</span>
+                                        </li>
+                                                                                <li class="flex items-start gap-2 text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                            <span>Mengkoordinasi tim publikasi, visual media, dan kepanitiaan acara</span>
+                                        </li>
+                                                                                <li class="flex items-start gap-2 text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                            <span>Meningkatkan engagement pesan syiar di platform media organisasi</span>
+                                        </li>
+                                                                            </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                                        <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                        
+                        <!-- Timeline Node Circle -->
+                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-10 h-10 rounded-2xl bg-slate-950 border-2 border-indigo-400/60 shadow-xl shadow-indigo-500/30 items-center justify-center text-cyan-400 z-10 group-hover:scale-125 transition-transform duration-300">
+                                                            <i data-lucide="code-2" class="w-5 h-5 text-emerald-400"></i>
+                                                    </div>
+
+                        <!-- Card Left or Right Slicing -->
+                        <div class="w-full md:w-[calc(50%-2.5rem)]  md:mr-auto ">
+                            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 space-y-4 tilt-card cursor-pointer group-hover:border-cyan-500/40 transition-all duration-300"
+                                 @mousemove="handleTilt($event)" 
+                                 @mouseleave="resetTilt($event)">
+                                
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="px-3 py-1 rounded-full bg-slate-900/90 dark:bg-slate-900/90 html:not(.dark):bg-slate-200 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 text-[11px] font-mono font-semibold text-cyan-400 dark:text-cyan-400 html:not(.dark):text-cyan-700">
+                                        2023 - Sekarang
+                                    </span>
+                                    <span class="px-3 py-1 rounded-full bg-indigo-950/60 dark:bg-indigo-950/60 html:not(.dark):bg-indigo-100 border border-indigo-500/30 text-[11px] font-mono text-indigo-300 dark:text-indigo-300 html:not(.dark):text-indigo-800">
+                                        Pengembangan Software
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors">
+                                        Junior Web Developer
+                                    </h3>
+                                    <div class="text-sm font-semibold text-indigo-400 dark:text-indigo-400 html:not(.dark):text-indigo-600 font-mono mt-0.5">
+                                        Freelance &amp; Academic Projects
+                                    </div>
+                                </div>
+
+                                <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-xs sm:text-sm leading-relaxed font-light">
+                                    Mengembangkan aplikasi web interaktif. Berfokus pada arsitektur kode yang rapi, performa responsif, integrasi GIS &amp; database MySQL, serta pemecahan masalah teknis.
+                                </p>
+
+                                <div class="pt-2 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 space-y-2">
+                                    <h4 class="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-wider">Highlight Pencapaian:</h4>
+                                    <ul class="space-y-1.5">
+                                                                                <li class="flex items-start gap-2 text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                            <span>Membangun System Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching</span>
+                                        </li>
+                                                                                <li class="flex items-start gap-2 text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                            <span>Membangun platform portal streaming &amp; rekomendasi film &quot;Bukan Cuma Nonton (Flixora)&quot;</span>
+                                        </li>
+                                                                                <li class="flex items-start gap-2 text-xs text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700">
+                                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                            <span>Merancang sistem portal informasi &amp; edukasi &quot;Palestine Knowledge Hub&quot;</span>
+                                        </li>
+                                                                            </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                                    </div>
+            </div>
+        </div>
+    </section>
+
     <!-- FEATURED PROJECTS SECTION (ALL 3 PROJECTS DISPLAYED IN 3D CARDS) -->
     <section id="projects" class="py-24 bg-[#060c1d]/95 dark:bg-[#060c1d]/95 html:not(.dark):bg-slate-100/70 border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -844,9 +1060,40 @@
                 <div class="w-24 h-1.5 bg-gradient-to-r from-emerald-500 via-cyan-500 to-indigo-500 mx-auto rounded-full"></div>
             </div>
 
+            <!-- Interactive Category Filter Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+                <button @click="projectFilter = 'all'" 
+                        :class="projectFilter === 'all' ? 'bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-extrabold shadow-lg shadow-cyan-500/30 scale-105' : 'glass-panel text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400'"
+                        class="px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2">
+                    <i data-lucide="grid" class="w-4 h-4 text-cyan-400"></i> Semua Proyek (3)
+                </button>
+                <button @click="projectFilter = 'gis'" 
+                        :class="projectFilter === 'gis' ? 'bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-extrabold shadow-lg shadow-cyan-500/30 scale-105' : 'glass-panel text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400'"
+                        class="px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i> GIS & AI Logistics
+                </button>
+                <button @click="projectFilter = 'laravel'" 
+                        :class="projectFilter === 'laravel' ? 'bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-extrabold shadow-lg shadow-cyan-500/30 scale-105' : 'glass-panel text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400'"
+                        class="px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2">
+                    <i data-lucide="film" class="w-4 h-4 text-indigo-400"></i> Flixora (Laravel 10)
+                </button>
+                <button @click="projectFilter = 'edu'" 
+                        :class="projectFilter === 'edu' ? 'bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-extrabold shadow-lg shadow-cyan-500/30 scale-105' : 'glass-panel text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400'"
+                        class="px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2">
+                    <i data-lucide="globe" class="w-4 h-4 text-amber-400"></i> Palestine Knowledge Hub
+                </button>
+            </div>
+
             <!-- Project Cards Grid (3 Projects) -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
-                                <div class="glass-panel rounded-3xl border-2 border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer  border-cyan-400/50 shadow-2xl shadow-cyan-500/20 "
+                                <div x-show="projectFilter === 'all' || 
+                            (projectFilter === 'gis' && 'disaster-response-gis' === 'disaster-response-gis') || 
+                            (projectFilter === 'laravel' && 'disaster-response-gis' === 'bukan-cuma-nonton') || 
+                            (projectFilter === 'edu' && 'disaster-response-gis' === 'palestine-hub')"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     class="glass-panel rounded-3xl border-2 border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer  border-cyan-400/50 shadow-2xl shadow-cyan-500/20 "
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     
@@ -907,7 +1154,7 @@
 
                     <!-- Action Button -->
                     <div class="p-6 pt-0">
-                        <button @click="openModal({&quot;id&quot;:&quot;disaster-response-gis&quot;,&quot;title&quot;:&quot;System Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching&quot;,&quot;category&quot;:&quot;GIS \/ AI \/ Web App&quot;,&quot;category_label&quot;:&quot;Command Center &amp; GIS Logistics&quot;,&quot;image&quot;:&quot;images\/projects\/disaster-response.png&quot;,&quot;description&quot;:&quot;Aplikasi web Command Center tanggap bencana end-to-end yang mengintegrasikan pemetaan wilayah GIS secara real-time, alokasi otomatis bantuan logistik (Auto-Matching Engine), serta sistem peringatan dini (Early Warning System). Sistem ini dirancang untuk mempercepat distribusi bantuan posko dan mempermudah pemantauan darurat dari satu dashboard terpadu.&quot;,&quot;long_description&quot;:&quot;Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching dirancang sebagai solusi penanggulangan bencana skala besar. Fitur unggulan meliputi pemetaan wilayah darurat berbasis GIS, algoritma Auto-Matching Engine untuk alokasi logistik otomatis dari donatur ke posko kritis, integrasi sistem peringatan dini BMKG (Early Warning System), Demand Forecasting 7-Hari berbasis AI Predictor, Fleet Tracking bantuan, serta portal crowdsourcing laporan kerusakan warga.&quot;,&quot;tech&quot;:[&quot;GIS Pemetaan&quot;,&quot;Auto-Matching Engine&quot;,&quot;AI Demand Forecasting&quot;,&quot;BMKG EWS API&quot;,&quot;PHP \/ JavaScript&quot;,&quot;Tailwind CSS&quot;,&quot;MySQL&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Real-Time GIS Mapping &amp; AI Logistics Demand Forecasting&quot;})" 
+                        <button @click="openModal({&quot;id&quot;:&quot;disaster-response-gis&quot;,&quot;title&quot;:&quot;System Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching&quot;,&quot;category&quot;:&quot;GIS \/ AI \/ Web App&quot;,&quot;category_label&quot;:&quot;Command Center &amp; GIS Logistics&quot;,&quot;image&quot;:&quot;http:\/\/localhost\/images\/projects\/disaster-response.png&quot;,&quot;description&quot;:&quot;Aplikasi web Command Center tanggap bencana end-to-end yang mengintegrasikan pemetaan wilayah GIS secara real-time, alokasi otomatis bantuan logistik (Auto-Matching Engine), serta sistem peringatan dini (Early Warning System). Sistem ini dirancang untuk mempercepat distribusi bantuan posko dan mempermudah pemantauan darurat dari satu dashboard terpadu.&quot;,&quot;long_description&quot;:&quot;Command Center Tanggap Bencana Berbasis GIS &amp; Real-Time Logistics Matching dirancang sebagai solusi penanggulangan bencana skala besar. Fitur unggulan meliputi pemetaan wilayah darurat berbasis GIS, algoritma Auto-Matching Engine untuk alokasi logistik otomatis dari donatur ke posko kritis, integrasi sistem peringatan dini BMKG (Early Warning System), Demand Forecasting 7-Hari berbasis AI Predictor, Fleet Tracking bantuan, serta portal crowdsourcing laporan kerusakan warga.&quot;,&quot;tech&quot;:[&quot;GIS Pemetaan&quot;,&quot;Auto-Matching Engine&quot;,&quot;AI Demand Forecasting&quot;,&quot;BMKG EWS API&quot;,&quot;PHP \/ JavaScript&quot;,&quot;Tailwind CSS&quot;,&quot;MySQL&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Real-Time GIS Mapping &amp; AI Logistics Demand Forecasting&quot;})" 
                                 type="button"
                                 class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
                             <i data-lucide="external-link" class="w-4 h-4"></i> Detail Project 3D
@@ -915,7 +1162,14 @@
                     </div>
 
                 </div>
-                                <div class="glass-panel rounded-3xl border-2 border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer "
+                                <div x-show="projectFilter === 'all' || 
+                            (projectFilter === 'gis' && 'bukan-cuma-nonton' === 'disaster-response-gis') || 
+                            (projectFilter === 'laravel' && 'bukan-cuma-nonton' === 'bukan-cuma-nonton') || 
+                            (projectFilter === 'edu' && 'bukan-cuma-nonton' === 'palestine-hub')"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     class="glass-panel rounded-3xl border-2 border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer "
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     
@@ -968,7 +1222,7 @@
 
                     <!-- Action Button -->
                     <div class="p-6 pt-0">
-                        <button @click="openModal({&quot;id&quot;:&quot;bukan-cuma-nonton&quot;,&quot;title&quot;:&quot;Bukan Cuma Nonton (Flixora)&quot;,&quot;category&quot;:&quot;Laravel&quot;,&quot;category_label&quot;:&quot;Web App \/ Laravel&quot;,&quot;image&quot;:&quot;images\/projects\/bukan-cuma-nonton.png&quot;,&quot;description&quot;:&quot;Platform katalog, pencarian, dan rekomendasi film modern dengan tampilan dark mode minimalist. Dilengkapi sistem pencarian cepat, rating interaktif, trailer viewer, dan detail rincian film.&quot;,&quot;long_description&quot;:&quot;Aplikasi web \&quot;Bukan Cuma Nonton (Flixora)\&quot; dibangun untuk memberikan pengalaman navigasi sinematik yang mulus. Menggunakan arsitektur Laravel untuk pengolahan data backend, integrasi API eksternal (TMDB API) untuk metadata film real-time, serta komponen UI responsif dengan Tailwind CSS dan Alpine.js.&quot;,&quot;tech&quot;:[&quot;Laravel 10&quot;,&quot;PHP 8.2&quot;,&quot;Tailwind CSS&quot;,&quot;Alpine.js&quot;,&quot;REST API&quot;,&quot;MySQL&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Real-Time Movie Search &amp; Dynamic Trailer Player&quot;})" 
+                        <button @click="openModal({&quot;id&quot;:&quot;bukan-cuma-nonton&quot;,&quot;title&quot;:&quot;Bukan Cuma Nonton (Flixora)&quot;,&quot;category&quot;:&quot;Laravel&quot;,&quot;category_label&quot;:&quot;Web App \/ Laravel&quot;,&quot;image&quot;:&quot;http:\/\/localhost\/images\/projects\/bukan-cuma-nonton.png&quot;,&quot;description&quot;:&quot;Platform katalog, pencarian, dan rekomendasi film modern dengan tampilan dark mode minimalist. Dilengkapi sistem pencarian cepat, rating interaktif, trailer viewer, dan detail rincian film.&quot;,&quot;long_description&quot;:&quot;Aplikasi web \&quot;Bukan Cuma Nonton (Flixora)\&quot; dibangun untuk memberikan pengalaman navigasi sinematik yang mulus. Menggunakan arsitektur Laravel untuk pengolahan data backend, integrasi API eksternal (TMDB API) untuk metadata film real-time, serta komponen UI responsif dengan Tailwind CSS dan Alpine.js.&quot;,&quot;tech&quot;:[&quot;Laravel 10&quot;,&quot;PHP 8.2&quot;,&quot;Tailwind CSS&quot;,&quot;Alpine.js&quot;,&quot;REST API&quot;,&quot;MySQL&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Real-Time Movie Search &amp; Dynamic Trailer Player&quot;})" 
                                 type="button"
                                 class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
                             <i data-lucide="external-link" class="w-4 h-4"></i> Detail Project 3D
@@ -976,7 +1230,14 @@
                     </div>
 
                 </div>
-                                <div class="glass-panel rounded-3xl border-2 border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer "
+                                <div x-show="projectFilter === 'all' || 
+                            (projectFilter === 'gis' && 'palestine-hub' === 'disaster-response-gis') || 
+                            (projectFilter === 'laravel' && 'palestine-hub' === 'bukan-cuma-nonton') || 
+                            (projectFilter === 'edu' && 'palestine-hub' === 'palestine-hub')"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     class="glass-panel rounded-3xl border-2 border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer "
                      @mousemove="handleTilt($event)" 
                      @mouseleave="resetTilt($event)">
                     
@@ -1026,7 +1287,7 @@
 
                     <!-- Action Button -->
                     <div class="p-6 pt-0">
-                        <button @click="openModal({&quot;id&quot;:&quot;palestine-hub&quot;,&quot;title&quot;:&quot;Palestine Knowledge Hub&quot;,&quot;category&quot;:&quot;Laravel&quot;,&quot;category_label&quot;:&quot;Educational &amp; Real-Time Portal&quot;,&quot;image&quot;:&quot;images\/projects\/palestine-hub.png&quot;,&quot;description&quot;:&quot;Portal edukasi &amp; berita terpadu yang mempublikasikan materi sejarah, artikel edukatif, peta berita interaktif, gallery multimedia, serta modul quiz interaktif.&quot;,&quot;long_description&quot;:&quot;Platform edukasi berbasis web yang dirancang khusus untuk mempublikasikan pengetahuan dan wawasan secara terstruktur. Fitur utama mencakup manajemen berita terintegrasi, resources repository, modul kuis interaktif, sitemap SEO otomatis, dan tampilan responsive.&quot;,&quot;tech&quot;:[&quot;Laravel&quot;,&quot;Blade Components&quot;,&quot;Tailwind CSS&quot;,&quot;MySQL&quot;,&quot;REST API&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Interactive Quizzes &amp; Real-Time News Updates&quot;})" 
+                        <button @click="openModal({&quot;id&quot;:&quot;palestine-hub&quot;,&quot;title&quot;:&quot;Palestine Knowledge Hub&quot;,&quot;category&quot;:&quot;Laravel&quot;,&quot;category_label&quot;:&quot;Educational &amp; Real-Time Portal&quot;,&quot;image&quot;:&quot;http:\/\/localhost\/images\/projects\/palestine-hub.png&quot;,&quot;description&quot;:&quot;Portal edukasi &amp; berita terpadu yang mempublikasikan materi sejarah, artikel edukatif, peta berita interaktif, gallery multimedia, serta modul quiz interaktif.&quot;,&quot;long_description&quot;:&quot;Platform edukasi berbasis web yang dirancang khusus untuk mempublikasikan pengetahuan dan wawasan secara terstruktur. Fitur utama mencakup manajemen berita terintegrasi, resources repository, modul kuis interaktif, sitemap SEO otomatis, dan tampilan responsive.&quot;,&quot;tech&quot;:[&quot;Laravel&quot;,&quot;Blade Components&quot;,&quot;Tailwind CSS&quot;,&quot;MySQL&quot;,&quot;REST API&quot;],&quot;demo_url&quot;:&quot;#&quot;,&quot;github_url&quot;:&quot;https:\/\/github.com\/MIKSU995\/portofolio-&quot;,&quot;featured&quot;:true,&quot;metrics&quot;:&quot;Interactive Quizzes &amp; Real-Time News Updates&quot;})" 
                                 type="button"
                                 class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
                             <i data-lucide="external-link" class="w-4 h-4"></i> Detail Project 3D
@@ -1094,9 +1355,609 @@
             </div>
 
             <!-- Modal Footer -->
-            <div class="p-6 border-t border-slate-800 bg-slate-950/70 flex items-center justify-end gap-3">
+            <div class="p-6 border-t border-slate-800 bg-slate-950/70 flex items-center justify-between gap-3">
+                <template x-if="selectedProject?.github_url">
+                    <a :href="selectedProject?.github_url" target="_blank" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-400 border border-slate-700 font-mono text-xs font-semibold flex items-center gap-2 transition-colors">
+                        <svg class="w-4 h-4 fill-current text-cyan-400" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                        </svg>
+                        Lihat Code Repository
+                    </a>
+                </template>
                 <button @click="closeModal()" type="button" class="px-6 py-2.5 rounded-xl bg-slate-900 text-slate-300 hover:text-white text-xs font-mono font-semibold">
-                    Tutup
+                    Tutup Modal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CERTIFICATES SECTION (CONSOLIDATED BY CATEGORY) -->
+    <section id="certificates" class="py-24 relative border-t border-slate-800/80 dark:border-slate-800/80 html:not(.dark):border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-white border border-amber-500/40 text-amber-400 font-mono text-xs font-bold uppercase tracking-wider shadow-lg">
+                    <i data-lucide="award" class="w-4 h-4 text-amber-400"></i> 7 Sertifikat Terverifikasi
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white dark:text-white html:not(.dark):text-slate-900 tracking-tight">
+                    Sertifikat & <span class="text-gradient">Penghargaan</span>
+                </h2>
+                <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-light">
+                    Kumpulan sertifikat pelatihan, organisasi, seminar nasional, dan kompetisi akademik yang dikelompokkan berdasarkan kategori.
+                </p>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-amber-500 via-cyan-500 to-indigo-500 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Interactive Category Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+                                                <button @click="certificateFilter = 'all'"
+                        type="button"
+                        :class="certificateFilter === 'all' ? 'bg-gradient-to-r from-amber-500 via-cyan-500 to-indigo-600 text-white font-extrabold shadow-lg shadow-cyan-500/30 scale-105' : 'glass-panel text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400'"
+                        class="px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2">
+                    <i data-lucide="award" class="w-4 h-4"></i>
+                    <span>Semua Sertifikat (7)</span>
+                </button>
+                                                <button @click="certificateFilter = 'leadership'"
+                        type="button"
+                        :class="certificateFilter === 'leadership' ? 'bg-gradient-to-r from-amber-500 via-cyan-500 to-indigo-600 text-white font-extrabold shadow-lg shadow-cyan-500/30 scale-105' : 'glass-panel text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400'"
+                        class="px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    <span>Kepemimpinan &amp; Organisasi (3)</span>
+                </button>
+                                                <button @click="certificateFilter = 'development'"
+                        type="button"
+                        :class="certificateFilter === 'development' ? 'bg-gradient-to-r from-amber-500 via-cyan-500 to-indigo-600 text-white font-extrabold shadow-lg shadow-cyan-500/30 scale-105' : 'glass-panel text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400'"
+                        class="px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2">
+                    <i data-lucide="mic" class="w-4 h-4"></i>
+                    <span>Pengembangan Diri &amp; Komunikasi (2)</span>
+                </button>
+                                                <button @click="certificateFilter = 'academic'"
+                        type="button"
+                        :class="certificateFilter === 'academic' ? 'bg-gradient-to-r from-amber-500 via-cyan-500 to-indigo-600 text-white font-extrabold shadow-lg shadow-cyan-500/30 scale-105' : 'glass-panel text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-700 hover:text-cyan-400'"
+                        class="px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2">
+                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                    <span>Akademik &amp; Kemahasiswaan (2)</span>
+                </button>
+                            </div>
+
+            <!-- Certificates Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+                                <div x-show="certificateFilter === 'all' || certificateFilter === 'leadership'"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     class="glass-panel rounded-3xl border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer"
+                     @mousemove="handleTilt($event)"
+                     @mouseleave="resetTilt($event)"
+                     @click="openCertModal({&quot;id&quot;:&quot;bootcamp-bem-ueu-2025&quot;,&quot;title&quot;:&quot;Bootcamp: Lead With Impact, Solve With Action&quot;,&quot;issuer&quot;:&quot;BEM Wilayah Bekasi \u2014 Universitas Esa Unggul&quot;,&quot;date&quot;:&quot;04 Oktober 2025&quot;,&quot;role&quot;:&quot;Peserta&quot;,&quot;category&quot;:&quot;leadership&quot;,&quot;category_label&quot;:&quot;Kepemimpinan &amp; Organisasi&quot;,&quot;certificate_no&quot;:&quot;-&quot;,&quot;file_url&quot;:&quot;http:\/\/localhost\/certificates\/bootcamp-bem-ueu-2025.jpg&quot;,&quot;is_pdf&quot;:false,&quot;description&quot;:&quot;Sertifikat penghargaan sebagai peserta dalam kegiatan Bootcamp bertema \&quot;Lead With Impact, Solve With Action\&quot; yang diselenggarakan oleh Badan Eksekutif Mahasiswa Universitas Esa Unggul Wilayah Bekasi.&quot;})">
+
+                    <div>
+                        <!-- Certificate Preview Thumbnail -->
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
+                                                            <img src="certificates/bootcamp-bem-ueu-2025.jpg"
+                                     alt="Bootcamp: Lead With Impact, Solve With Action"
+                                     loading="lazy"
+                                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                            
+                            <!-- Category Badge -->
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
+                                    Kepemimpinan &amp; Organisasi
+                                </span>
+                            </div>
+
+                            <!-- Format / Date Badge -->
+                            <div class="absolute top-3 right-3">
+                                <span class="px-2.5 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-amber-300 font-mono text-[10px] font-bold uppercase shadow-lg">
+                                    IMG
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Certificate Info -->
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-cyan-400"></i> 04 Oktober 2025
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-semibold">
+                                    Peserta
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
+                                Bootcamp: Lead With Impact, Solve With Action
+                            </h3>
+
+                            <p class="text-xs font-mono text-indigo-300 dark:text-indigo-300 html:not(.dark):text-indigo-600 flex items-start gap-1.5">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                                <span>BEM Wilayah Bekasi — Universitas Esa Unggul</span>
+                            </p>
+
+                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-xs leading-relaxed line-clamp-3 font-light">
+                                Sertifikat penghargaan sebagai peserta dalam kegiatan Bootcamp bertema &quot;Lead With Impact, Solve With Action&quot; yang diselenggarakan oleh Badan Eksekutif Mahasiswa Universitas Esa Unggul Wilayah Bekasi.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Action -->
+                    <div class="p-6 pt-0">
+                        <button type="button"
+                                class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 group-hover:bg-gradient-to-r group-hover:from-amber-500 group-hover:to-cyan-600 group-hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
+                            <i data-lucide="eye" class="w-4 h-4"></i> Lihat Sertifikat
+                        </button>
+                    </div>
+                </div>
+                                <div x-show="certificateFilter === 'all' || certificateFilter === 'leadership'"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     class="glass-panel rounded-3xl border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer"
+                     @mousemove="handleTilt($event)"
+                     @mouseleave="resetTilt($event)"
+                     @click="openCertModal({&quot;id&quot;:&quot;sekolah-kastrat-vol2-2025&quot;,&quot;title&quot;:&quot;Sekolah Kastrat Vol II: For The Voiceless, Against Injustice&quot;,&quot;issuer&quot;:&quot;BEM Wilayah Bekasi \u2014 Universitas Esa Unggul&quot;,&quot;date&quot;:&quot;19 Juli 2025&quot;,&quot;role&quot;:&quot;Peserta&quot;,&quot;category&quot;:&quot;leadership&quot;,&quot;category_label&quot;:&quot;Kepemimpinan &amp; Organisasi&quot;,&quot;certificate_no&quot;:&quot;-&quot;,&quot;file_url&quot;:&quot;http:\/\/localhost\/certificates\/sekolah-kastrat-vol2-2025.jpg&quot;,&quot;is_pdf&quot;:false,&quot;description&quot;:&quot;Sertifikat penghargaan sebagai peserta kegiatan Sekolah Kastrat Vol II bertema \&quot;For The Voiceless, Against Injustice\&quot; yang diselenggarakan oleh BEM Universitas Esa Unggul Kampus Bekasi.&quot;})">
+
+                    <div>
+                        <!-- Certificate Preview Thumbnail -->
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
+                                                            <img src="certificates/sekolah-kastrat-vol2-2025.jpg"
+                                     alt="Sekolah Kastrat Vol II: For The Voiceless, Against Injustice"
+                                     loading="lazy"
+                                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                            
+                            <!-- Category Badge -->
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
+                                    Kepemimpinan &amp; Organisasi
+                                </span>
+                            </div>
+
+                            <!-- Format / Date Badge -->
+                            <div class="absolute top-3 right-3">
+                                <span class="px-2.5 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-amber-300 font-mono text-[10px] font-bold uppercase shadow-lg">
+                                    IMG
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Certificate Info -->
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-cyan-400"></i> 19 Juli 2025
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-semibold">
+                                    Peserta
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
+                                Sekolah Kastrat Vol II: For The Voiceless, Against Injustice
+                            </h3>
+
+                            <p class="text-xs font-mono text-indigo-300 dark:text-indigo-300 html:not(.dark):text-indigo-600 flex items-start gap-1.5">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                                <span>BEM Wilayah Bekasi — Universitas Esa Unggul</span>
+                            </p>
+
+                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-xs leading-relaxed line-clamp-3 font-light">
+                                Sertifikat penghargaan sebagai peserta kegiatan Sekolah Kastrat Vol II bertema &quot;For The Voiceless, Against Injustice&quot; yang diselenggarakan oleh BEM Universitas Esa Unggul Kampus Bekasi.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Action -->
+                    <div class="p-6 pt-0">
+                        <button type="button"
+                                class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 group-hover:bg-gradient-to-r group-hover:from-amber-500 group-hover:to-cyan-600 group-hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
+                            <i data-lucide="eye" class="w-4 h-4"></i> Lihat Sertifikat
+                        </button>
+                    </div>
+                </div>
+                                <div x-show="certificateFilter === 'all' || certificateFilter === 'leadership'"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     class="glass-panel rounded-3xl border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer"
+                     @mousemove="handleTilt($event)"
+                     @mouseleave="resetTilt($event)"
+                     @click="openCertModal({&quot;id&quot;:&quot;nilai-kebangsaan-lemhannas-2024&quot;,&quot;title&quot;:&quot;Sosialisasi Nilai Kebangsaan: Pemuda sebagai Garda Terdepan&quot;,&quot;issuer&quot;:&quot;Alumni TOT Pemantapan Nilai Kebangsaan Angkatan 2 LEMHANNAS RI&quot;,&quot;date&quot;:&quot;26 Oktober 2024&quot;,&quot;role&quot;:&quot;Peserta (3 Jam Pelatihan)&quot;,&quot;category&quot;:&quot;leadership&quot;,&quot;category_label&quot;:&quot;Kepemimpinan &amp; Organisasi&quot;,&quot;certificate_no&quot;:&quot;02\/SNB\/TTL\/2024&quot;,&quot;file_url&quot;:&quot;http:\/\/localhost\/certificates\/nilai-kebangsaan-lemhannas-2024.pdf&quot;,&quot;is_pdf&quot;:true,&quot;description&quot;:&quot;Sertifikat Webinar Nasional Sosialisasi Nilai Kebangsaan bertema \&quot;Pemuda sebagai Garda Terdepan dalam Menguatkan Kebhinekaan Indonesia\&quot; selama 3 Jam Pelatihan.&quot;})">
+
+                    <div>
+                        <!-- Certificate Preview Thumbnail -->
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
+                                                            <iframe src="certificates/nilai-kebangsaan-lemhannas-2024.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
+                                        title="Sosialisasi Nilai Kebangsaan: Pemuda sebagai Garda Terdepan"
+                                        class="w-full h-full pointer-events-none bg-white"
+                                        loading="lazy"></iframe>
+                            
+                            <!-- Category Badge -->
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
+                                    Kepemimpinan &amp; Organisasi
+                                </span>
+                            </div>
+
+                            <!-- Format / Date Badge -->
+                            <div class="absolute top-3 right-3">
+                                <span class="px-2.5 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-amber-300 font-mono text-[10px] font-bold uppercase shadow-lg">
+                                    PDF
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Certificate Info -->
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-cyan-400"></i> 26 Oktober 2024
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-semibold">
+                                    Peserta (3 Jam Pelatihan)
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
+                                Sosialisasi Nilai Kebangsaan: Pemuda sebagai Garda Terdepan
+                            </h3>
+
+                            <p class="text-xs font-mono text-indigo-300 dark:text-indigo-300 html:not(.dark):text-indigo-600 flex items-start gap-1.5">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                                <span>Alumni TOT Pemantapan Nilai Kebangsaan Angkatan 2 LEMHANNAS RI</span>
+                            </p>
+
+                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-xs leading-relaxed line-clamp-3 font-light">
+                                Sertifikat Webinar Nasional Sosialisasi Nilai Kebangsaan bertema &quot;Pemuda sebagai Garda Terdepan dalam Menguatkan Kebhinekaan Indonesia&quot; selama 3 Jam Pelatihan.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Action -->
+                    <div class="p-6 pt-0">
+                        <button type="button"
+                                class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 group-hover:bg-gradient-to-r group-hover:from-amber-500 group-hover:to-cyan-600 group-hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
+                            <i data-lucide="eye" class="w-4 h-4"></i> Lihat Sertifikat
+                        </button>
+                    </div>
+                </div>
+                                <div x-show="certificateFilter === 'all' || certificateFilter === 'development'"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     class="glass-panel rounded-3xl border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer"
+                     @mousemove="handleTilt($event)"
+                     @mouseleave="resetTilt($event)"
+                     @click="openCertModal({&quot;id&quot;:&quot;public-speaking-2024&quot;,&quot;title&quot;:&quot;Basic Public Speaking: Effective Communication Skill&quot;,&quot;issuer&quot;:&quot;Speaking Official&quot;,&quot;date&quot;:&quot;23 - 25 Oktober 2024&quot;,&quot;role&quot;:&quot;Peserta (30 JPL)&quot;,&quot;category&quot;:&quot;development&quot;,&quot;category_label&quot;:&quot;Pengembangan Diri &amp; Komunikasi&quot;,&quot;certificate_no&quot;:&quot;C4\/SP\/SO\/X\/2024&quot;,&quot;file_url&quot;:&quot;http:\/\/localhost\/certificates\/public-speaking-2024.pdf&quot;,&quot;is_pdf&quot;:true,&quot;description&quot;:&quot;Sertifikat Webinar Nasional Basic Public Speaking (30 JPL) mencakup Pengantar Public Speaking, Teknik Pembukaan Presentasi, Content Mastery, Delivery Mastery, Ice Breaking, Profesional Public Speaker, dan Praktik.&quot;})">
+
+                    <div>
+                        <!-- Certificate Preview Thumbnail -->
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
+                                                            <iframe src="certificates/public-speaking-2024.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
+                                        title="Basic Public Speaking: Effective Communication Skill"
+                                        class="w-full h-full pointer-events-none bg-white"
+                                        loading="lazy"></iframe>
+                            
+                            <!-- Category Badge -->
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
+                                    Pengembangan Diri &amp; Komunikasi
+                                </span>
+                            </div>
+
+                            <!-- Format / Date Badge -->
+                            <div class="absolute top-3 right-3">
+                                <span class="px-2.5 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-amber-300 font-mono text-[10px] font-bold uppercase shadow-lg">
+                                    PDF
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Certificate Info -->
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-cyan-400"></i> 23 - 25 Oktober 2024
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-semibold">
+                                    Peserta (30 JPL)
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
+                                Basic Public Speaking: Effective Communication Skill
+                            </h3>
+
+                            <p class="text-xs font-mono text-indigo-300 dark:text-indigo-300 html:not(.dark):text-indigo-600 flex items-start gap-1.5">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                                <span>Speaking Official</span>
+                            </p>
+
+                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-xs leading-relaxed line-clamp-3 font-light">
+                                Sertifikat Webinar Nasional Basic Public Speaking (30 JPL) mencakup Pengantar Public Speaking, Teknik Pembukaan Presentasi, Content Mastery, Delivery Mastery, Ice Breaking, Profesional Public Speaker, dan Praktik.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Action -->
+                    <div class="p-6 pt-0">
+                        <button type="button"
+                                class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 group-hover:bg-gradient-to-r group-hover:from-amber-500 group-hover:to-cyan-600 group-hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
+                            <i data-lucide="eye" class="w-4 h-4"></i> Lihat Sertifikat
+                        </button>
+                    </div>
+                </div>
+                                <div x-show="certificateFilter === 'all' || certificateFilter === 'development'"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     class="glass-panel rounded-3xl border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer"
+                     @mousemove="handleTilt($event)"
+                     @mouseleave="resetTilt($event)"
+                     @click="openCertModal({&quot;id&quot;:&quot;kelas-literasi-ueu-2024&quot;,&quot;title&quot;:&quot;Kelas Literasi: Pemanfaatan E-Resources Perpustakaan&quot;,&quot;issuer&quot;:&quot;Perpustakaan Universitas Esa Unggul&quot;,&quot;date&quot;:&quot;09 November 2024&quot;,&quot;role&quot;:&quot;Peserta&quot;,&quot;category&quot;:&quot;development&quot;,&quot;category_label&quot;:&quot;Pengembangan Diri &amp; Komunikasi&quot;,&quot;certificate_no&quot;:&quot;001\/Perp\/KL\/XI\/2024&quot;,&quot;file_url&quot;:&quot;http:\/\/localhost\/certificates\/kelas-literasi-ueu-2024.png&quot;,&quot;is_pdf&quot;:false,&quot;description&quot;:&quot;Sertifikat peserta Kelas Literasi dengan tema \&quot;Pemanfaatan e-resources Perpustakaan Universitas Esa Unggul\&quot; untuk mendukung riset dan literasi akademik.&quot;})">
+
+                    <div>
+                        <!-- Certificate Preview Thumbnail -->
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
+                                                            <img src="certificates/kelas-literasi-ueu-2024.png"
+                                     alt="Kelas Literasi: Pemanfaatan E-Resources Perpustakaan"
+                                     loading="lazy"
+                                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                            
+                            <!-- Category Badge -->
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
+                                    Pengembangan Diri &amp; Komunikasi
+                                </span>
+                            </div>
+
+                            <!-- Format / Date Badge -->
+                            <div class="absolute top-3 right-3">
+                                <span class="px-2.5 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-amber-300 font-mono text-[10px] font-bold uppercase shadow-lg">
+                                    IMG
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Certificate Info -->
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-cyan-400"></i> 09 November 2024
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-semibold">
+                                    Peserta
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
+                                Kelas Literasi: Pemanfaatan E-Resources Perpustakaan
+                            </h3>
+
+                            <p class="text-xs font-mono text-indigo-300 dark:text-indigo-300 html:not(.dark):text-indigo-600 flex items-start gap-1.5">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                                <span>Perpustakaan Universitas Esa Unggul</span>
+                            </p>
+
+                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-xs leading-relaxed line-clamp-3 font-light">
+                                Sertifikat peserta Kelas Literasi dengan tema &quot;Pemanfaatan e-resources Perpustakaan Universitas Esa Unggul&quot; untuk mendukung riset dan literasi akademik.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Action -->
+                    <div class="p-6 pt-0">
+                        <button type="button"
+                                class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 group-hover:bg-gradient-to-r group-hover:from-amber-500 group-hover:to-cyan-600 group-hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
+                            <i data-lucide="eye" class="w-4 h-4"></i> Lihat Sertifikat
+                        </button>
+                    </div>
+                </div>
+                                <div x-show="certificateFilter === 'all' || certificateFilter === 'academic'"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     class="glass-panel rounded-3xl border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer"
+                     @mousemove="handleTilt($event)"
+                     @mouseleave="resetTilt($event)"
+                     @click="openCertModal({&quot;id&quot;:&quot;pre-university-ueu-2024&quot;,&quot;title&quot;:&quot;Pre University Program TA.2024\/2025&quot;,&quot;issuer&quot;:&quot;Universitas Esa Unggul&quot;,&quot;date&quot;:&quot;05 September 2024&quot;,&quot;role&quot;:&quot;Peserta&quot;,&quot;category&quot;:&quot;academic&quot;,&quot;category_label&quot;:&quot;Akademik &amp; Kemahasiswaan&quot;,&quot;certificate_no&quot;:&quot;-&quot;,&quot;file_url&quot;:&quot;http:\/\/localhost\/certificates\/pre-university-ueu-2024.png&quot;,&quot;is_pdf&quot;:false,&quot;description&quot;:&quot;Sertifikat peserta Pre University Program TA.2024\/2025 bertema \&quot;Enjoy Your Study With World Class University\&quot; bersama pembicara Sujiwo Tejo.&quot;})">
+
+                    <div>
+                        <!-- Certificate Preview Thumbnail -->
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
+                                                            <img src="certificates/pre-university-ueu-2024.png"
+                                     alt="Pre University Program TA.2024/2025"
+                                     loading="lazy"
+                                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                            
+                            <!-- Category Badge -->
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
+                                    Akademik &amp; Kemahasiswaan
+                                </span>
+                            </div>
+
+                            <!-- Format / Date Badge -->
+                            <div class="absolute top-3 right-3">
+                                <span class="px-2.5 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-amber-300 font-mono text-[10px] font-bold uppercase shadow-lg">
+                                    IMG
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Certificate Info -->
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-cyan-400"></i> 05 September 2024
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-semibold">
+                                    Peserta
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
+                                Pre University Program TA.2024/2025
+                            </h3>
+
+                            <p class="text-xs font-mono text-indigo-300 dark:text-indigo-300 html:not(.dark):text-indigo-600 flex items-start gap-1.5">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                                <span>Universitas Esa Unggul</span>
+                            </p>
+
+                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-xs leading-relaxed line-clamp-3 font-light">
+                                Sertifikat peserta Pre University Program TA.2024/2025 bertema &quot;Enjoy Your Study With World Class University&quot; bersama pembicara Sujiwo Tejo.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Action -->
+                    <div class="p-6 pt-0">
+                        <button type="button"
+                                class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 group-hover:bg-gradient-to-r group-hover:from-amber-500 group-hover:to-cyan-600 group-hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
+                            <i data-lucide="eye" class="w-4 h-4"></i> Lihat Sertifikat
+                        </button>
+                    </div>
+                </div>
+                                <div x-show="certificateFilter === 'all' || certificateFilter === 'academic'"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     class="glass-panel rounded-3xl border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200 overflow-hidden tilt-card flex flex-col justify-between group cursor-pointer"
+                     @mousemove="handleTilt($event)"
+                     @mouseleave="resetTilt($event)"
+                     @click="openCertModal({&quot;id&quot;:&quot;mtqmn-ueu-2025&quot;,&quot;title&quot;:&quot;Seleksi Lomba MTQMN Tingkat Universitas 2025 (Tilawatil Qur&#039;an)&quot;,&quot;issuer&quot;:&quot;Universitas Esa Unggul&quot;,&quot;date&quot;:&quot;Juli 2025&quot;,&quot;role&quot;:&quot;Peserta Tilawatil Qur&#039;an&quot;,&quot;category&quot;:&quot;academic&quot;,&quot;category_label&quot;:&quot;Akademik &amp; Kemahasiswaan&quot;,&quot;certificate_no&quot;:&quot;009\/Sert\/Warek-III\/PESERTA MTQMN-UEU\/VII\/2025&quot;,&quot;file_url&quot;:&quot;http:\/\/localhost\/certificates\/mtqmn-ueu-2025.jpg&quot;,&quot;is_pdf&quot;:false,&quot;description&quot;:&quot;Sertifikat peserta cabang Tilawatil Qur&#039;an pada seleksi Lomba Musabaqah Tilawatil Qur&#039;an Mahasiswa Nasional (MTQMN) Tingkat Universitas Esa Unggul Tahun 2025.&quot;})">
+
+                    <div>
+                        <!-- Certificate Preview Thumbnail -->
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-950 border-b border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-200">
+                                                            <img src="certificates/mtqmn-ueu-2025.jpg"
+                                     alt="Seleksi Lomba MTQMN Tingkat Universitas 2025 (Tilawatil Qur&#039;an)"
+                                     loading="lazy"
+                                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                            
+                            <!-- Category Badge -->
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
+                                    Akademik &amp; Kemahasiswaan
+                                </span>
+                            </div>
+
+                            <!-- Format / Date Badge -->
+                            <div class="absolute top-3 right-3">
+                                <span class="px-2.5 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 text-amber-300 font-mono text-[10px] font-bold uppercase shadow-lg">
+                                    IMG
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Certificate Info -->
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 dark:text-slate-400 html:not(.dark):text-slate-500">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-cyan-400"></i> Juli 2025
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-semibold">
+                                    Peserta Tilawatil Qur&#039;an
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-white dark:text-white html:not(.dark):text-slate-900 group-hover:text-cyan-400 transition-colors leading-snug">
+                                Seleksi Lomba MTQMN Tingkat Universitas 2025 (Tilawatil Qur&#039;an)
+                            </h3>
+
+                            <p class="text-xs font-mono text-indigo-300 dark:text-indigo-300 html:not(.dark):text-indigo-600 flex items-start gap-1.5">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                                <span>Universitas Esa Unggul</span>
+                            </p>
+
+                            <p class="text-slate-300 dark:text-slate-300 html:not(.dark):text-slate-600 text-xs leading-relaxed line-clamp-3 font-light">
+                                Sertifikat peserta cabang Tilawatil Qur&#039;an pada seleksi Lomba Musabaqah Tilawatil Qur&#039;an Mahasiswa Nasional (MTQMN) Tingkat Universitas Esa Unggul Tahun 2025.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Action -->
+                    <div class="p-6 pt-0">
+                        <button type="button"
+                                class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-slate-900 html:not(.dark):bg-slate-100 group-hover:bg-gradient-to-r group-hover:from-amber-500 group-hover:to-cyan-600 group-hover:text-white text-slate-200 dark:text-slate-200 html:not(.dark):text-slate-800 border border-slate-800 dark:border-slate-800 html:not(.dark):border-slate-300 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-md">
+                            <i data-lucide="eye" class="w-4 h-4"></i> Lihat Sertifikat
+                        </button>
+                    </div>
+                </div>
+                            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATE PREVIEW MODAL -->
+    <div x-show="certModalOpen"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0 scale-95"
+         x-transition:enter-end="opacity-100 scale-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100 scale-100"
+         x-transition:leave-end="opacity-0 scale-95"
+         class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 backdrop-blur-2xl bg-black/85">
+
+        <div @click.away="closeCertModal()"
+             class="glass-panel max-w-4xl w-full rounded-3xl border border-slate-700 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col justify-between">
+
+            <!-- Modal Header -->
+            <div class="p-5 sm:p-6 border-b border-slate-800 flex items-center justify-between bg-slate-950/70 gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 x-text="selectedCertificate?.title" class="font-extrabold text-base sm:text-lg text-white leading-tight truncate"></h3>
+                        <span x-text="selectedCertificate?.category_label" class="text-xs font-mono text-cyan-400"></span>
+                    </div>
+                </div>
+                <button @click="closeCertModal()" type="button" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 sm:p-6 space-y-5 overflow-y-auto">
+                <template x-if="selectedCertificate && !selectedCertificate.is_pdf">
+                    <img :src="selectedCertificate.file_url"
+                         :alt="selectedCertificate.title"
+                         class="w-full max-h-[60vh] object-contain rounded-2xl border border-slate-800 bg-slate-950 shadow-xl">
+                </template>
+                <template x-if="selectedCertificate && selectedCertificate.is_pdf">
+                    <iframe :src="selectedCertificate.file_url"
+                            :title="selectedCertificate.title"
+                            class="w-full h-[60vh] rounded-2xl border border-slate-800 bg-white shadow-xl"></iframe>
+                </template>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
+                    <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
+                        <div class="text-slate-400 uppercase text-[10px]">Penyelenggara</div>
+                        <div x-text="selectedCertificate?.issuer" class="text-slate-100 font-semibold mt-1"></div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
+                        <div class="text-slate-400 uppercase text-[10px]">Tanggal & Peran</div>
+                        <div class="text-slate-100 font-semibold mt-1">
+                            <span x-text="selectedCertificate?.date"></span> • <span x-text="selectedCertificate?.role" class="text-emerald-400"></span>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
+                        <div class="text-slate-400 uppercase text-[10px]">Nomor Sertifikat</div>
+                        <div x-text="selectedCertificate?.certificate_no" class="text-cyan-300 font-semibold mt-1 break-all"></div>
+                    </div>
+                </div>
+
+                <p x-text="selectedCertificate?.description" class="text-slate-300 text-sm leading-relaxed font-light"></p>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-5 sm:p-6 border-t border-slate-800 bg-slate-950/70 flex items-center justify-between gap-3">
+                <a :href="selectedCertificate?.file_url"
+                   target="_blank"
+                   class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-400 border border-slate-700 font-mono text-xs font-semibold flex items-center gap-2 transition-colors">
+                    <i data-lucide="external-link" class="w-4 h-4"></i> Buka File Asli
+                </a>
+                <button @click="closeCertModal()" type="button" class="px-6 py-2.5 rounded-xl bg-slate-900 text-slate-300 hover:text-white text-xs font-mono font-semibold">
+                    Tutup Modal
                 </button>
             </div>
         </div>
@@ -1403,5 +2264,3 @@
     </script>
 </body>
 </html>
-
-
