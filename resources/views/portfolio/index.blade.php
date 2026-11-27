@@ -715,7 +715,6 @@
                             @else
                                 <img src="{{ $cert['file_url'] }}"
                                      alt="{{ $cert['title'] }}"
-                                     loading="lazy"
                                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
                             @endif
 
